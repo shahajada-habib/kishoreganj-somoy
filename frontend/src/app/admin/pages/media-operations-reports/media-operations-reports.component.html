@@ -1,0 +1,62 @@
+<section class="cms-page reports-page">
+  <div class="reports-heading">
+    <div>
+      <span>{{ t('mediaOperations') }}</span>
+      <h2>{{ t('mediaOperationsReports') }}</h2>
+      <p>{{ t('mediaOperationsReportsGroupedHelp') }}</p>
+    </div>
+    <button type="button" class="operations-btn secondary" routerLink="/admin/media-operations">{{ t('backToMediaOperations') }}</button>
+  </div>
+
+  @if (loading()) {
+    <div class="operations-muted">{{ t('operationsLoading') }}</div>
+  }
+
+  <section class="reports-section">
+    <div class="reports-section-head">
+      <span>{{ t('advertisingRevenue') }}</span>
+      <h3>{{ t('advertisingRevenue') }}</h3>
+    </div>
+    <div class="reports-grid">
+      <article class="report-card">
+        <span>{{ t('activeAdClients') }}</span>
+        <strong>{{ activeAdClients() }}</strong>
+        <small class="report-hint">{{ t('activeAdClientsHint') }}</small>
+        @if (sectionError('adClients')) { <small class="report-error">{{ t('operationsSectionLoadError') }}</small> }
+      </article>
+      <article class="report-card">
+        <span>{{ t('runningAdBookings') }}</span>
+        <strong>{{ runningAdBookings() }}</strong>
+        <small class="report-hint">{{ t('runningAdBookingsHint') }}</small>
+        @if (sectionError('adBookings')) { <small class="report-error">{{ t('operationsSectionLoadError') }}</small> }
+      </article>
+    </div>
+  </section>
+
+  <section class="reports-section">
+    <div class="reports-section-head">
+      <span>{{ t('workflow') }}</span>
+      <h3>{{ t('commandCenter') }}</h3>
+    </div>
+    <div class="reports-grid">
+      <article class="report-card urgent">
+        <span>{{ t('approvalQueue') }}</span>
+        <strong>{{ approvalQueueCount() }}</strong>
+        <small class="report-hint">{{ t('approvalQueueHint') }}</small>
+        @if (sectionError('approvalQueue')) { <small class="report-error">{{ t('operationsSectionLoadError') }}</small> }
+      </article>
+      <article class="report-card urgent">
+        <span>{{ t('urgentReminders') }}</span>
+        <strong>{{ urgentReminders() }}</strong>
+        <small class="report-hint">{{ t('urgentRemindersHint') }}</small>
+        @if (sectionError('reminders')) { <small class="report-error">{{ t('operationsSectionLoadError') }}</small> }
+      </article>
+      <article class="report-card">
+        <span>{{ t('unreadNotifications') }}</span>
+        <strong>{{ unreadNotifications() }}</strong>
+        <small class="report-hint">{{ t('unreadNotificationsHint') }}</small>
+        @if (sectionError('notifications')) { <small class="report-error">{{ t('operationsSectionLoadError') }}</small> }
+      </article>
+    </div>
+  </section>
+</section>

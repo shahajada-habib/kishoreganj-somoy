@@ -1,0 +1,1302 @@
+.admin-shell {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0f172a;
+  color: var(--color-text);
+  font-family: var(--font-admin);
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-4) var(--space-3);
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  background:
+    radial-gradient(circle at top left, rgba(220, 38, 38, 0.18), transparent 34%),
+    linear-gradient(180deg, #0f172a 0%, #111827 100%);
+  color: #cbd5e1;
+}
+
+.cms-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-1) var(--space-4);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.72);
+}
+
+.cms-brand span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #dc2626, #991b1b);
+  color: #ffffff;
+  box-shadow: 0 14px 28px rgba(220, 38, 38, 0.28);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.cms-brand h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.cms-brand p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.admin-menu {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--space-4);
+  min-width: 0;
+}
+
+.admin-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  position: relative;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.admin-menu a span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-menu a:hover,
+.admin-menu a.active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.admin-menu a.active {
+  border-left-color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.admin-menu a:hover {
+  transform: translateX(1px);
+}
+
+.menu-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-menu a.active .menu-icon,
+.admin-menu a:hover .menu-icon {
+  border-color: rgba(220, 38, 38, 0.78);
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.cms-version {
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-main {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.055) 0, rgba(15, 23, 42, 0) 54px),
+    radial-gradient(circle at top right, rgba(220, 38, 38, 0.055), transparent 30%),
+    #f7f4ef;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  padding: 12px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.055);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-title {
+  min-width: 0;
+  flex: 0 1 220px;
+}
+
+.topbar-title > span {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-topbar h2 {
+  margin: 4px 0 0;
+  color: #111827;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+.topbar-search {
+  width: auto;
+  flex: 1 1 150px;
+  max-width: 260px;
+  min-width: 112px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.topbar-search span {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.topbar-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.topbar-search input:focus {
+  outline: 0;
+}
+
+.topbar-search:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.language-switch {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: #f9fafb;
+}
+
+.language-switch button {
+  min-width: 58px;
+  border: 0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b7280;
+  box-shadow: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.language-switch button:hover,
+.language-switch button.active {
+  background: #dc2626;
+  color: #ffffff;
+  transform: none;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.profile-button {
+  min-width: 72px;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.topbar-actions > .admin-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 7px 11px;
+  background: #111827;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.topbar-actions > .admin-btn:hover {
+  background: #dc2626;
+  box-shadow: none;
+  transform: none;
+}
+
+.topbar-actions > .admin-btn.secondary {
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #374151;
+}
+
+.topbar-actions > .admin-btn.secondary:hover {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.topbar-actions time {
+  flex: 0 1 auto;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-content {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(16px, 2vw, 28px);
+  background:
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 0, rgba(15, 23, 42, 0) 30px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 244, 239, 0) 210px),
+    #f7f4ef;
+  overflow-x: hidden;
+}
+
+:host ::ng-deep .cms-page {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+:host ::ng-deep .cms-heading,
+:host ::ng-deep .cms-panel,
+:host ::ng-deep .cms-stats article {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+:host ::ng-deep .cms-heading {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid #dc2626;
+}
+
+:host ::ng-deep .cms-heading::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.28), transparent);
+}
+
+:host ::ng-deep .cms-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep .cms-heading span {
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:host ::ng-deep .cms-heading h2 {
+  margin: 6px 0;
+  color: #111827;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: normal;
+}
+
+:host ::ng-deep .cms-heading p,
+:host ::ng-deep .panel-heading p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+:host ::ng-deep .cms-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+:host ::ng-deep .cms-stats article {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfaf8 100%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:host ::ng-deep .cms-stats article:hover {
+  border-color: rgba(220, 38, 38, 0.32);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09);
+  transform: translateY(-2px);
+}
+
+:host ::ng-deep .stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #fff2ef;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px #ffd8d1;
+}
+
+:host ::ng-deep .cms-stats strong {
+  display: block;
+  color: #111827;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+:host ::ng-deep .cms-stats span:not(.stat-icon) {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+:host ::ng-deep .cms-stats small,
+:host ::ng-deep .news-table small,
+:host ::ng-deep label small {
+  display: block;
+  margin-top: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+:host ::ng-deep .cms-panel {
+  padding: 18px;
+  position: relative;
+}
+
+:host ::ng-deep .cms-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.18), rgba(15, 23, 42, 0.08), transparent);
+}
+
+:host ::ng-deep .panel-heading {
+  margin-bottom: 14px;
+}
+
+:host ::ng-deep .panel-heading h3 {
+  margin: 0 0 6px;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+:host ::ng-deep .cms-actions,
+:host ::ng-deep .table-actions,
+:host ::ng-deep .form-actions,
+:host ::ng-deep .inline-form {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+:host ::ng-deep .dashboard-bottom-grid,
+:host ::ng-deep .website-info-grid,
+:host ::ng-deep .news-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+:host ::ng-deep .task-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:host ::ng-deep .task-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #374151;
+  font-weight: 700;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:host ::ng-deep .task-list li:hover {
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .task-list span {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+:host ::ng-deep .filter-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(160px, 220px) minmax(160px, 220px);
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+}
+
+:host ::ng-deep .cms-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+:host ::ng-deep .inline-form {
+  align-items: end;
+}
+
+:host ::ng-deep .cms-form label,
+:host ::ng-deep .inline-form label,
+:host ::ng-deep .config-card label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+:host ::ng-deep .cms-form span,
+:host ::ng-deep .inline-form span,
+:host ::ng-deep .config-card span {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:host ::ng-deep input,
+:host ::ng-deep select,
+:host ::ng-deep textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #374151;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+:host ::ng-deep input,
+:host ::ng-deep select {
+  min-height: 40px;
+}
+
+:host ::ng-deep textarea {
+  resize: vertical;
+}
+
+:host ::ng-deep .news-rich-editor {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #dcd6cc;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(23, 32, 38, 0.04);
+}
+
+:host ::ng-deep input:focus,
+:host ::ng-deep select:focus,
+:host ::ng-deep textarea:focus {
+  outline: 0;
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+:host ::ng-deep .full-width {
+  grid-column: 1 / -1;
+}
+
+:host ::ng-deep .profile-photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.04);
+}
+
+:host ::ng-deep .profile-photo-preview img,
+:host ::ng-deep .profile-photo-fallback {
+  width: 76px;
+  height: 76px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+:host ::ng-deep .profile-photo-preview img {
+  object-fit: cover;
+  border: 3px solid #fff7f5;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+:host ::ng-deep .profile-photo-fallback {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ead9d2;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.92), transparent 24%),
+    linear-gradient(145deg, #f7e9df 0%, #b42318 100%);
+  color: #7a1d14;
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.55), 0 8px 18px rgba(15, 23, 42, 0.1);
+}
+
+:host ::ng-deep .profile-photo-preview strong {
+  display: block;
+  color: #111827;
+  font-size: 14px;
+}
+
+:host ::ng-deep .profile-photo-preview p {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:host ::ng-deep .publish-button {
+  background: var(--color-primary);
+}
+
+:host ::ng-deep .section-config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+:host ::ng-deep .config-card {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fffdfb;
+}
+
+:host ::ng-deep .premium-config-card {
+  box-shadow: 0 10px 24px rgba(23, 32, 38, 0.055);
+}
+
+:host ::ng-deep .config-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+:host ::ng-deep .preview-badge {
+  display: inline-flex;
+  padding: var(--space-1) var(--space-2);
+  border-radius: 999px;
+  background: #fff2ef;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+:host ::ng-deep pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--space-1);
+  background: var(--color-text);
+  color: #f8faf9;
+  font-size: 13px;
+}
+
+:host ::ng-deep .admin-btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:host ::ng-deep .admin-btn:hover {
+  background: #dc2626;
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.16);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .admin-btn.secondary {
+  border-color: #d1d5db;
+  background: #ffffff;
+  color: #374151;
+}
+
+:host ::ng-deep .admin-btn.secondary:hover {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+:host ::ng-deep .admin-btn.danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+:host ::ng-deep .admin-btn.danger:hover {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+:host ::ng-deep .admin-btn.publish-button {
+  background: var(--color-primary);
+}
+
+:host ::ng-deep .activity-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:host ::ng-deep .activity-list li {
+  padding: 14px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:host ::ng-deep .activity-list li:hover {
+  border-color: rgba(220, 38, 38, 0.3);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .activity-list strong,
+:host ::ng-deep .activity-list span {
+  display: block;
+}
+
+:host ::ng-deep .activity-list span {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+:host ::ng-deep .table-panel {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+}
+
+:host ::ng-deep table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+:host ::ng-deep .news-table td:first-child {
+  min-width: 260px;
+  max-width: 420px;
+}
+
+:host ::ng-deep th,
+:host ::ng-deep td {
+  padding: 8px 11px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+}
+
+:host ::ng-deep th {
+  background: #f9fafb;
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:host ::ng-deep th:first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+:host ::ng-deep th:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+:host ::ng-deep tbody tr:hover {
+  background: #fff7f7;
+}
+
+:host ::ng-deep .empty-state {
+  display: none;
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  text-align: center;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #fffdfb 100%);
+}
+
+:host ::ng-deep .empty-state.visible {
+  display: block;
+}
+
+:host ::ng-deep .empty-state span {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto var(--space-2);
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 22px;
+}
+
+:host ::ng-deep .empty-state h3,
+:host ::ng-deep .empty-state p {
+  margin: 0;
+}
+
+:host ::ng-deep .empty-state p {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+:host ::ng-deep .logo-preview-card {
+  align-self: start;
+}
+
+:host ::ng-deep .logo-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fffdfb;
+}
+
+:host ::ng-deep .logo-preview > span {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #d92d20, var(--color-primary-dark));
+  color: var(--color-surface);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+:host ::ng-deep .logo-preview strong,
+:host ::ng-deep .logo-preview small {
+  display: block;
+}
+
+:host ::ng-deep .logo-preview small {
+  margin-top: 5px;
+  color: var(--color-muted);
+}
+
+:host ::ng-deep .social-links-section {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fffdfb;
+}
+
+:host ::ng-deep .status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:host ::ng-deep .published {
+  background: #e7f5ee;
+  color: #137047;
+}
+
+:host ::ng-deep .review {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+
+:host ::ng-deep .draft {
+  background: #eceff3;
+  color: #4b5563;
+}
+
+:host ::ng-deep .archived {
+  background: #f1f1f1;
+  color: #5f6368;
+}
+
+:host ::ng-deep .news-table strong {
+  display: block;
+  color: #111827;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+:host ::ng-deep .news-table small {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+:host ::ng-deep .news-table .table-actions {
+  align-items: center;
+  gap: 5px;
+}
+
+:host ::ng-deep .news-table td:last-child .table-actions {
+  max-width: 360px;
+}
+
+:host ::ng-deep .news-table .admin-btn {
+  min-height: 26px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+:host ::ng-deep .media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+:host ::ng-deep .media-grid > * {
+  min-width: 0;
+  border-color: #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 12px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:host ::ng-deep .media-grid > *:hover {
+  border-color: rgba(220, 38, 38, 0.32);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+:host ::ng-deep .media-card-image,
+:host ::ng-deep .media-preview-image {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+:host ::ng-deep .media-card-image {
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+
+:host ::ng-deep .media-grid strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #111827;
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+:host ::ng-deep .media-card-url {
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+:host ::ng-deep .media-action-feedback {
+  margin: 0 0 var(--space-3);
+  color: #137047;
+  font-weight: 700;
+}
+
+:host ::ng-deep .media-preview-image {
+  max-height: 320px;
+}
+
+:host ::ng-deep .media-upload-panel {
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1fr) auto;
+  align-items: end;
+  padding: 16px;
+}
+
+:host ::ng-deep .media-upload-panel .form-actions {
+  grid-column: auto;
+}
+
+:host ::ng-deep .media-upload-panel .admin-btn {
+  min-height: 40px;
+}
+
+@media (max-width: 1100px) {
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .topbar-search {
+    flex: 1 1 220px;
+    max-width: none;
+  }
+
+  :host ::ng-deep .cms-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :host ::ng-deep .dashboard-bottom-grid,
+  :host ::ng-deep .website-info-grid,
+  :host ::ng-deep .news-editor-layout,
+  :host ::ng-deep .filter-panel,
+  :host ::ng-deep .media-upload-panel {
+    grid-template-columns: 1fr;
+  }
+
+  :host ::ng-deep .media-upload-panel .form-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #e2ddd3;
+  }
+
+  .admin-menu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-menu a {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .admin-menu a {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: var(--space-3);
+  }
+
+  .topbar-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    white-space: normal;
+    gap: 7px;
+  }
+
+  .topbar-search {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .language-switch {
+    order: 2;
+  }
+
+  .role-badge,
+  .topbar-actions > .admin-btn,
+  .profile-button {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+
+  .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .admin-content {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .admin-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :host ::ng-deep .cms-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  :host ::ng-deep .cms-stats {
+    grid-template-columns: 1fr;
+  }
+
+  :host ::ng-deep .cms-form,
+  :host ::ng-deep .section-config-grid,
+  :host ::ng-deep .media-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :host ::ng-deep .table-panel {
+    padding: 10px;
+    overflow-x: visible;
+  }
+
+  :host ::ng-deep table {
+    min-width: 0;
+    border-collapse: separate;
+  }
+
+  :host ::ng-deep thead {
+    display: none;
+  }
+
+  :host ::ng-deep tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  :host ::ng-deep tbody tr {
+    display: grid;
+    gap: 0;
+    padding: 10px 12px;
+    border: 1px solid #eee9e1;
+    border-radius: var(--space-2);
+    background: var(--color-surface);
+    box-shadow: 0 10px 22px rgba(23, 32, 38, 0.055);
+  }
+
+  :host ::ng-deep tbody tr:hover {
+    background: var(--color-surface);
+  }
+
+  :host ::ng-deep td {
+    display: grid;
+    grid-template-columns: minmax(88px, 32%) minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    padding: 7px 0;
+    border-bottom: 1px solid #eee9e1;
+  }
+
+  :host ::ng-deep td:last-child {
+    border-bottom: 0;
+  }
+
+  :host ::ng-deep td::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  :host ::ng-deep td > * {
+    min-width: 0;
+  }
+
+  :host ::ng-deep .table-actions {
+    justify-content: flex-start;
+  }
+
+  :host ::ng-deep .table-actions .admin-btn {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  :host ::ng-deep .news-table td:first-child {
+    min-width: 0;
+    max-width: none;
+  }
+
+  :host ::ng-deep .news-table td:last-child .table-actions {
+    max-width: none;
+  }
+
+  :host ::ng-deep .news-table .admin-btn {
+    flex: 0 1 auto;
+  }
+
+  :host ::ng-deep .media-grid > * {
+    padding: 10px;
+  }
+
+  :host ::ng-deep .media-upload-panel {
+    padding: 12px;
+  }
+}

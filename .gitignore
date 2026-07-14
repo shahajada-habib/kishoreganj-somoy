@@ -1,0 +1,30 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output ----
+target/
+dist/
+.angular/
+
+# ---- User uploads / runtime media ----
+uploads/
+
+# ---- Environment / secrets ----
+.env
+.env.*
+*.env
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# ---- OS ----
+.DS_Store
+Thumbs.db

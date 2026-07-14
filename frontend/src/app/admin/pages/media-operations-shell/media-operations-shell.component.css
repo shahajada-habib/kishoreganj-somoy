@@ -1,0 +1,584 @@
+/* ════════════════════════════════════════════════
+   MEDIA OPERATIONS — TOP-NAV WORKSPACE
+   No double sidebar. Full content width.
+════════════════════════════════════════════════ */
+
+.ops-workspace {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 120px);
+  background: #f7f4ef;
+  border: 1px solid #e2ded6;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.07);
+}
+
+/* ── HEADER BAR ── */
+.ops-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-bottom: 1px solid rgba(220, 38, 38, 0.5);
+  padding: 0 20px 0 16px;
+  min-height: 56px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Brand */
+.ops-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-right: 24px;
+}
+
+.ops-brand-icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ops-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ops-brand-text strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ops-brand-text small {
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Group tabs */
+.ops-group-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 56px;
+  padding: 10px 0;
+}
+
+.ops-group-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ops-group-tab {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+  line-height: 1;
+}
+
+.bangla-mode .ops-group-tab {
+  font-size: 13.5px;
+}
+
+.ops-group-tab:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+}
+
+.ops-group-tab.active {
+  background: rgba(220, 38, 38, 0.18);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #dc2626;
+}
+
+/* Version label */
+.ops-version {
+  flex-shrink: 0;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* ── SUB-NAV STRIP ── */
+.ops-sub-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  min-height: 40px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ops-sub-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ops-sub-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 40px;
+  border-bottom: 2px solid transparent;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+  border-radius: 4px 4px 0 0;
+}
+
+.bangla-mode .ops-sub-item {
+  font-size: 13.5px;
+}
+
+.ops-sub-item:hover {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.ops-sub-item.active {
+  color: #dc2626;
+  border-bottom-color: #dc2626;
+  font-weight: 700;
+  background: #fef2f2;
+}
+
+/* ── MAIN CONTENT ── */
+.ops-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #f7f4ef;
+}
+
+/* Pass-through styles for inner pages */
+.ops-main ::ng-deep .cms-page {
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.ops-main ::ng-deep .operations-page,
+.ops-main ::ng-deep .reports-page {
+  gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ops-main ::ng-deep .operations-heading,
+.ops-main ::ng-deep .reports-heading {
+  margin: 20px clamp(14px, 2vw, 24px) 0;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #dc2626;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  padding: 28px 32px;
+}
+
+.ops-main ::ng-deep .operations-heading-row,
+.ops-main ::ng-deep .reports-heading-row {
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ops-main ::ng-deep .operations-heading span,
+.ops-main ::ng-deep .reports-heading span {
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bangla-mode .ops-main ::ng-deep .operations-heading span,
+.bangla-mode .ops-main ::ng-deep .reports-heading span {
+  letter-spacing: 0;
+}
+
+.ops-main ::ng-deep .operations-heading h2,
+.ops-main ::ng-deep .reports-heading h2 {
+  color: #111827;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ops-main ::ng-deep .operations-heading p,
+.ops-main ::ng-deep .reports-heading p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ops-main ::ng-deep .operations-btn.primary {
+  border-radius: 6px;
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 20px;
+}
+
+.ops-main ::ng-deep .operations-btn.primary:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.ops-main ::ng-deep .operations-toolbar,
+.ops-main ::ng-deep .operations-form-panel,
+.ops-main ::ng-deep .operations-list-panel,
+.ops-main ::ng-deep .reports-section,
+.ops-main ::ng-deep .cms-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+.ops-main ::ng-deep .operations-form-panel,
+.ops-main ::ng-deep .operations-list-panel,
+.ops-main ::ng-deep .reports-section,
+.ops-main ::ng-deep .cms-panel {
+  padding: 24px;
+}
+
+.ops-main ::ng-deep .operations-toolbar {
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+}
+
+.ops-main ::ng-deep .operations-form-panel {
+  background: #f9fafb;
+}
+
+.ops-main ::ng-deep .operations-form-panel,
+.ops-main ::ng-deep .operations-list-panel,
+.ops-main ::ng-deep .operations-toolbar,
+.ops-main ::ng-deep .reports-section {
+  margin-inline: clamp(14px, 2vw, 24px);
+}
+
+.ops-main ::ng-deep .operations-toolbar,
+.ops-main ::ng-deep .operations-form,
+.ops-main ::ng-deep .operations-list-panel,
+.ops-main ::ng-deep .reports-section,
+.ops-main ::ng-deep .reports-grid,
+.ops-main ::ng-deep .reports-summary-grid,
+.ops-main ::ng-deep article[class$='-card'],
+.ops-main ::ng-deep .assignment-row,
+.ops-main ::ng-deep .activity-row {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ops-main ::ng-deep .operations-section-head span,
+.ops-main ::ng-deep .form-panel-head span,
+.ops-main ::ng-deep .reports-section-head span {
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bangla-mode .ops-main ::ng-deep .operations-section-head span,
+.bangla-mode .ops-main ::ng-deep .form-panel-head span,
+.bangla-mode .ops-main ::ng-deep .reports-section-head span {
+  letter-spacing: 0;
+}
+
+.ops-main ::ng-deep .operations-section-head h3,
+.ops-main ::ng-deep .form-panel-head h3,
+.ops-main ::ng-deep .reports-section-head h3 {
+  color: #1f2937;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ops-main ::ng-deep input,
+.ops-main ::ng-deep select,
+.ops-main ::ng-deep textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #374151;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ops-main ::ng-deep input,
+.ops-main ::ng-deep select {
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+.ops-main ::ng-deep textarea {
+  padding: 10px 12px;
+}
+
+.ops-main ::ng-deep input:focus,
+.ops-main ::ng-deep select:focus,
+.ops-main ::ng-deep textarea:focus {
+  border-color: #dc2626;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.ops-main ::ng-deep .operations-toolbar label span,
+.ops-main ::ng-deep .operations-form label span {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ops-main ::ng-deep .operations-btn.secondary {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  box-shadow: none;
+}
+
+.ops-main ::ng-deep .operations-btn.secondary:hover:not(:disabled) {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.ops-main ::ng-deep .operations-toolbar .operations-btn.secondary {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.ops-main ::ng-deep .operations-toolbar .operations-btn.secondary:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.ops-main ::ng-deep article[class$='-card'],
+.ops-main ::ng-deep .assignment-row,
+.ops-main ::ng-deep .activity-row {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.ops-main ::ng-deep article[class$='-card']:hover,
+.ops-main ::ng-deep .assignment-row:hover,
+.ops-main ::ng-deep .activity-row:hover {
+  border-color: #dc2626;
+  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.09);
+  transform: translateY(-1px);
+}
+
+.ops-main ::ng-deep article[class$='-card'] h3,
+.ops-main ::ng-deep article[class$='-card'] h4,
+.ops-main ::ng-deep .assignment-row h3,
+.ops-main ::ng-deep .activity-row h3 {
+  color: #111827;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ops-main ::ng-deep article[class$='-card'] p,
+.ops-main ::ng-deep article[class$='-card'] small,
+.ops-main ::ng-deep .assignment-row p,
+.ops-main ::ng-deep .assignment-row small,
+.ops-main ::ng-deep .activity-row p,
+.ops-main ::ng-deep .activity-row small {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ops-main ::ng-deep .ops-badge {
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ops-main ::ng-deep .staff-active,
+.ops-main ::ng-deep .ad-payment-paid,
+.ops-main ::ng-deep .assignment-completed { background: #d1fae5; color: #065f46; }
+
+.ops-main ::ng-deep .staff-inactive,
+.ops-main ::ng-deep .assignment-draft,
+.ops-main ::ng-deep .ad-publish-draft { background: #f3f4f6; color: #374151; }
+
+.ops-main ::ng-deep .assignment-cancelled,
+.ops-main ::ng-deep .ad-payment-unpaid,
+.ops-main ::ng-deep .ad-publish-cancelled { background: #fee2e2; color: #991b1b; }
+
+.ops-main ::ng-deep .priority-high,
+.ops-main ::ng-deep .priority-urgent,
+.ops-main ::ng-deep .ad-payment-partial { background: #fef3c7; color: #92400e; }
+
+.ops-main ::ng-deep .ad-publish-scheduled,
+.ops-main ::ng-deep .ad-publish-running,
+.ops-main ::ng-deep .assignment-assigned,
+.ops-main ::ng-deep .assignment-in-progress,
+.ops-main ::ng-deep .assignment-submitted { background: #dbeafe; color: #1e40af; }
+
+.ops-main ::ng-deep .empty-state.visible {
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #6b7280;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.035);
+}
+
+.ops-main ::ng-deep .empty-state.visible span {
+  color: #9ca3af;
+  font-size: 42px;
+}
+
+/* ── DARK MODE ── */
+:host-context(.admin-dark) .ops-workspace {
+  background: #0f172a;
+  border-color: rgba(255,255,255,0.07);
+}
+
+:host-context(.admin-dark) .ops-header {
+  background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+  border-bottom-color: rgba(220, 38, 38, 0.4);
+}
+
+:host-context(.admin-dark) .ops-sub-nav {
+  background: #1e293b;
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+
+:host-context(.admin-dark) .ops-sub-item {
+  color: #94a3b8;
+}
+
+:host-context(.admin-dark) .ops-sub-item:hover {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+:host-context(.admin-dark) .ops-sub-item.active {
+  color: #fca5a5;
+  border-bottom-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+:host-context(.admin-dark) .ops-main {
+  background: #0f172a;
+}
+
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-heading,
+:host-context(.admin-dark) .ops-main ::ng-deep .reports-heading,
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-toolbar,
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-form-panel,
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-list-panel,
+:host-context(.admin-dark) .ops-main ::ng-deep .reports-section,
+:host-context(.admin-dark) .ops-main ::ng-deep .cms-panel {
+  background: #1e293b;
+  border-color: rgba(255,255,255,0.08);
+  box-shadow: none;
+}
+
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-heading h2,
+:host-context(.admin-dark) .ops-main ::ng-deep .reports-heading h2,
+:host-context(.admin-dark) .ops-main ::ng-deep .operations-section-head h3,
+:host-context(.admin-dark) .ops-main ::ng-deep .form-panel-head h3 {
+  color: #f1f5f9;
+}
+
+:host-context(.admin-dark) .ops-main ::ng-deep input,
+:host-context(.admin-dark) .ops-main ::ng-deep select,
+:host-context(.admin-dark) .ops-main ::ng-deep textarea {
+  background: #0f172a;
+  border-color: rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+
+:host-context(.admin-dark) .ops-main ::ng-deep article[class$='-card'],
+:host-context(.admin-dark) .ops-main ::ng-deep .assignment-row,
+:host-context(.admin-dark) .ops-main ::ng-deep .activity-row {
+  background: #1e293b;
+  border-color: rgba(255,255,255,0.07);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .ops-header {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+    min-height: auto;
+  }
+
+  .ops-brand { margin-right: 0; }
+  .ops-version { display: none; }
+
+  .ops-group-tabs {
+    width: 100%;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .ops-group-tab {
+    padding: 0 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .ops-sub-nav {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ops-brand-text small { display: none; }
+  .ops-group-tab { padding: 0 8px; font-size: 11.5px; }
+}

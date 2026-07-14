@@ -1,0 +1,208 @@
+<section class="cms-page operations-overview-page">
+  <div class="overview-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">{{ t('mediaOperations') }}</span>
+      <h2>{{ t('mediaOperations') }}</h2>
+      <p>{{ t('newsroomCommandCenterSubtitle') }}</p>
+      <small>{{ todayLabel() }}</small>
+    </div>
+    <div class="hero-status-card">
+      <span>{{ t('commandCenterStatus') }}</span>
+      <div class="status-metrics">
+        <div><strong>{{ activeAdClientCount() }}</strong><small>{{ t('activeAdClients') }}</small></div>
+        <div><strong>{{ runningAdBookingCount() }}</strong><small>{{ t('runningAdBookings') }}</small></div>
+        <div><strong>{{ unreadNotificationCount() }}</strong><small>{{ t('unreadNotifications') }}</small></div>
+      </div>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="operations-alert overview-alert">{{ t('operationsLoadError') }}</div>
+  } @else if (loading()) {
+    <div class="operations-muted overview-alert">{{ t('operationsLoading') }}</div>
+  }
+
+  <section class="overview-block">
+    <div class="block-head">
+      <span>{{ t('overview') }}</span>
+      <h3>{{ t('todayOperationalPulse') }}</h3>
+    </div>
+    <div class="kpi-grid">
+      <article class="kpi-card accent-red">
+        <div><strong>{{ activeAdClientCount() }}</strong><span>{{ t('activeAdClients') }}</span></div>
+        <i>◆</i>
+      </article>
+      <article class="kpi-card accent-dark">
+        <div><strong>{{ runningAdBookingCount() }}</strong><span>{{ t('runningAdBookings') }}</span></div>
+        <i>◎</i>
+      </article>
+      <article class="kpi-card accent-amber">
+        <div><strong>{{ unpaidAdBookingCount() }}</strong><span>{{ t('adPaymentUnpaid') }}</span></div>
+        <i>◉</i>
+      </article>
+      <article class="kpi-card accent-amber">
+        <div><strong>{{ approvalQueueCount() }}</strong><span>{{ t('approvalQueue') }}</span></div>
+        <i>◈</i>
+      </article>
+      <article class="kpi-card accent-red">
+        <div><strong>{{ urgentReminderCount() }}</strong><span>{{ t('urgentReminders') }}</span></div>
+        <i>◆</i>
+      </article>
+      <article class="kpi-card accent-dark">
+        <div><strong>{{ unreadNotificationCount() }}</strong><span>{{ t('unreadNotifications') }}</span></div>
+        <i>◎</i>
+      </article>
+    </div>
+  </section>
+
+  <section class="overview-block quick-actions-block">
+    <div class="block-head">
+      <span>{{ t('commandCenter') }}</span>
+      <h3>{{ t('quickActions') }}</h3>
+    </div>
+    <div class="quick-action-grid">
+      <a routerLink="/admin/media-operations/ad-clients" class="quick-action-card">
+        <span>{{ t('addAdClient') }}</span>
+        <small>{{ t('advertisementClients') }}</small>
+      </a>
+      <a routerLink="/admin/media-operations/ad-bookings" class="quick-action-card">
+        <span>{{ t('addAdBooking') }}</span>
+        <small>{{ t('adBookingsCampaigns') }}</small>
+      </a>
+      <a routerLink="/admin/media-operations/approvals" class="quick-action-card">
+        <span>{{ t('approvalQueue') }}</span>
+        <small>{{ t('commandCenter') }}</small>
+      </a>
+      <a routerLink="/admin/media-operations/reminders" class="quick-action-card">
+        <span>{{ t('urgentReminders') }}</span>
+        <small>{{ t('workflow') }}</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="overview-block">
+    <div class="block-head">
+      <span>{{ t('analyticsOverview') }}</span>
+      <h3>{{ t('operationsAnalytics') }}</h3>
+    </div>
+    <div class="analytics-grid">
+      <article class="analytics-card">
+        <div class="analytics-head">
+          <span>{{ t('advertisingRevenue') }}</span>
+          <strong>{{ activeAdClientCount() + runningAdBookingCount() }}</strong>
+        </div>
+        <div class="bar-list">
+          <div class="bar-row">
+            <span>{{ t('activeAdClients') }}</span>
+            <strong>{{ activeAdClientCount() }}</strong>
+            <div class="bar-track"><i class="fill-dark" [style.width]="barWidth(activeAdClientCount(), advertisingOverviewMax())"></i></div>
+          </div>
+          <div class="bar-row">
+            <span>{{ t('runningAdBookings') }}</span>
+            <strong>{{ runningAdBookingCount() }}</strong>
+            <div class="bar-track"><i class="fill-red" [style.width]="barWidth(runningAdBookingCount(), advertisingOverviewMax())"></i></div>
+          </div>
+          <div class="bar-row">
+            <span>{{ t('adPaymentUnpaid') }}</span>
+            <strong>{{ unpaidAdBookingCount() }}</strong>
+            <div class="bar-track"><i class="fill-amber" [style.width]="barWidth(unpaidAdBookingCount(), advertisingOverviewMax())"></i></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="analytics-card">
+        <div class="analytics-head">
+          <span>{{ t('workflowOverview') }}</span>
+          <strong>{{ approvalQueueCount() + urgentReminderCount() + unreadNotificationCount() }}</strong>
+        </div>
+        <div class="pill-list">
+          <span><i class="pill-red"></i>{{ t('approvalQueue') }} <strong>{{ approvalQueueCount() }}</strong></span>
+          <span><i class="pill-amber"></i>{{ t('urgentReminders') }} <strong>{{ urgentReminderCount() }}</strong></span>
+          <span><i class="pill-blue"></i>{{ t('unreadNotifications') }} <strong>{{ unreadNotificationCount() }}</strong></span>
+        </div>
+      </article>
+
+      <article class="analytics-card">
+        <div class="analytics-head">
+          <span>{{ t('recentAdBookings') }}</span>
+          <strong>{{ recentAdBookings().length }}</strong>
+        </div>
+        @if (recentAdBookings().length > 0) {
+          <div class="snapshot-list">
+            @for (booking of recentAdBookings(); track booking.id) {
+              <div>
+                <strong>{{ booking.title }}</strong>
+                <span class="badge" [class]="adPublishStatusClass(booking.publishStatus)">{{ adPublishStatusLabel(booking.publishStatus) }}</span>
+                <span>{{ adClientName(booking.adClientId) }}</span>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="panel-empty">{{ t('allClear') }}</div>
+        }
+      </article>
+    </div>
+  </section>
+
+  <section class="overview-block">
+    <div class="block-head">
+      <span>{{ t('commandCenter') }}</span>
+      <h3>{{ t('commandCenterSnapshot') }}</h3>
+    </div>
+    <div class="command-grid">
+      <article class="snapshot-panel">
+        <header><span>{{ t('recentOperationsActivity') }}</span><strong>{{ recentActivity().length }}</strong></header>
+        @if (activityLoadError()) {
+          <div class="panel-empty">{{ t('operationsSectionLoadError') }}</div>
+        } @else if (recentActivity().length > 0) {
+          <div class="snapshot-list">
+            @for (item of recentActivity(); track item.id) {
+              <div><strong>{{ item.title }}</strong><span>{{ item.moduleName }}</span></div>
+            }
+          </div>
+        } @else {
+          <div class="panel-empty">{{ t('allClear') }}</div>
+        }
+      </article>
+
+      <article class="snapshot-panel">
+        <header><span>{{ t('pendingApprovalsPreview') }}</span><strong>{{ approvalQueue().length }}</strong></header>
+        @if (approvalQueue().length > 0) {
+          <div class="snapshot-list">
+            @for (item of approvalQueue().slice(0, 5); track item.id) {
+              <div><strong>{{ item.title }}</strong><span>{{ item.moduleName }}</span></div>
+            }
+          </div>
+        } @else {
+          <div class="panel-empty">{{ t('allClear') }}</div>
+        }
+      </article>
+
+      <article class="snapshot-panel">
+        <header><span>{{ t('remindersDueSoon') }}</span><strong>{{ recentReminders().length }}</strong></header>
+        @if (recentReminders().length > 0) {
+          <div class="snapshot-list">
+            @for (reminder of recentReminders().slice(0, 5); track reminder.id) {
+              <div><strong>{{ reminder.title }}</strong><span>{{ formatReminderDate(reminder.dueDate) }}</span></div>
+            }
+          </div>
+        } @else {
+          <div class="panel-empty">{{ t('allClear') }}</div>
+        }
+      </article>
+
+      <article class="snapshot-panel">
+        <header><span>{{ t('recentNotifications') }}</span><strong>{{ recentNotifications().length }}</strong></header>
+        @if (recentNotifications().length > 0) {
+          <div class="snapshot-list">
+            @for (notification of recentNotifications().slice(0, 5); track notification.id) {
+              <div><strong>{{ notification.title }}</strong><span>{{ notificationTypeLabel(notification.notificationType) }}</span></div>
+            }
+          </div>
+        } @else {
+          <div class="panel-empty">{{ t('allClear') }}</div>
+        }
+      </article>
+    </div>
+  </section>
+</section>

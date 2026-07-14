@@ -1,0 +1,48 @@
+<section class="ops-workspace" [class.bangla-mode]="i18n.language() === 'bn'">
+
+  <!-- ── TOP HEADER BAR ── -->
+  <header class="ops-header">
+    <div class="ops-brand">
+      <span class="ops-brand-icon">🎬</span>
+      <div class="ops-brand-text">
+        <strong>{{ t('mediaOperations') }}</strong>
+        <small>{{ t('newsroomCommandCenter') }}</small>
+      </div>
+    </div>
+
+    <nav class="ops-group-tabs" role="tablist" aria-label="Operations sections">
+      @for (group of navGroups; track group.title) {
+        <button
+          type="button"
+          role="tab"
+          class="ops-group-tab"
+          [class.active]="activeGroupTitle() === group.title"
+          [attr.aria-selected]="activeGroupTitle() === group.title"
+          (click)="setGroup(group.title)">
+          {{ t(group.title) }}
+        </button>
+      }
+    </nav>
+
+    <span class="ops-version">{{ t('mediaOperationsVersion') }}</span>
+  </header>
+
+  <!-- ── SUB-ITEM STRIP ── -->
+  <nav class="ops-sub-nav" aria-label="Section pages">
+    @for (item of activeGroupItems(); track item.link) {
+      <a
+        class="ops-sub-item"
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.exact ?? false }">
+        {{ t(item.label) }}
+      </a>
+    }
+  </nav>
+
+  <!-- ── PAGE CONTENT ── -->
+  <main class="ops-main">
+    <router-outlet></router-outlet>
+  </main>
+
+</section>
