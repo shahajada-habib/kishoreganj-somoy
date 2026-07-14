@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
   apiBaseUrl: '',
-  siteUrl: 'https://alochitosongbad.com'
+  siteUrl: 'https://kishoregonjsomoy.com'
 };

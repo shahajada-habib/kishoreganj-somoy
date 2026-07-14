@@ -14,7 +14,7 @@ const DESK_LABELS: Record<string, string> = {
   'Chief Reporter': 'প্রধান প্রতিবেদক',
   Correspondent: 'সংবাদদাতা',
   'Photo Journalist': 'আলোকচিত্র সাংবাদিক',
-  'Alochito Songbad Desk': 'আলোচিত সংবাদ ডেস্ক'
+  'Kishoreganj Somoy Desk': 'কিশোরগঞ্জ সময় ডেস্ক'
 };
 
 @Pipe({

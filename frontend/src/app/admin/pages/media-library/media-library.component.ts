@@ -9,7 +9,7 @@ import { ConfirmDialogService } from '../../services/confirm-dialog.service';
 import { MediaItem, MediaLibraryService } from '../../services/media-library.service';
 import { ToastService } from '../../services/toast.service';
 
-const SELECTED_MEDIA_STORAGE_KEY = 'alochito_selected_article_image';
+const SELECTED_MEDIA_STORAGE_KEY = 'kishoreganj_selected_article_image';
 const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif';
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const ALLOWED_IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];

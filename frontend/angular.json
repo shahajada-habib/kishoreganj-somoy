@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "alochito-songbad-frontend": {
+    "kishoreganj-somoy-frontend": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/alochito-songbad-frontend",
+            "outputPath": "dist/kishoreganj-somoy-frontend",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -38,8 +38,8 @@
               "allowedHosts": [
                 "localhost",
                 "127.0.0.1",
-                "alochitosongbad.com",
-                "www.alochitosongbad.com"
+                "kishoregonjsomoy.com",
+                "www.kishoregonjsomoy.com"
               ]
             },
             "ssr": {
@@ -79,10 +79,10 @@
                                              },
           "configurations": {
             "production": {
-              "buildTarget": "alochito-songbad-frontend:build:production"
+              "buildTarget": "kishoreganj-somoy-frontend:build:production"
             },
             "development": {
-              "buildTarget": "alochito-songbad-frontend:build:development"
+              "buildTarget": "kishoreganj-somoy-frontend:build:development"
             }
           },
           "defaultConfiguration": "development"

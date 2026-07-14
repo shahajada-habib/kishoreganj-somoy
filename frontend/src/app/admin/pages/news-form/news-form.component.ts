@@ -13,8 +13,8 @@ import { NewsFormValue, NewsService, NewsStatus } from '../../services/news.serv
 import { ReporterOption, TeamService } from '../../services/team.service';
 import { ToastService } from '../../services/toast.service';
 
-const SELECTED_MEDIA_STORAGE_KEY = 'alochito_selected_article_image';
-const NEWS_PREVIEW_STORAGE_KEY = 'alochito_news_preview';
+const SELECTED_MEDIA_STORAGE_KEY = 'kishoreganj_selected_article_image';
+const NEWS_PREVIEW_STORAGE_KEY = 'kishoreganj_news_preview';
 const UNSAVED_CHANGES_MESSAGE = 'You have unsaved changes. Are you sure you want to leave?';
 const CUSTOM_REPORTER_SELECTION = 'custom';
 
@@ -589,7 +589,7 @@ export class NewsFormComponent {
 
   private isDeskSource(value: string): boolean {
     return [
-      'Alochito Songbad Desk',
+      'Kishoreganj Somoy Desk',
       'National Desk',
       'Political Desk',
       'International Desk',

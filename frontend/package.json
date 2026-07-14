@@ -1,5 +1,5 @@
 {
-  "name": "alochito-songbad-frontend",
+  "name": "kishoreganj-somoy-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,8 +7,8 @@
     "build": "ng build",
     "build:ssr": "ng build",
     "test": "ng test",
-    "serve:ssr": "node dist/alochito-songbad-frontend/server/server.mjs",
-    "serve:ssr:alochito-songbad-frontend": "node dist/alochito-songbad-frontend/server/server.mjs"
+    "serve:ssr": "node dist/kishoreganj-somoy-frontend/server/server.mjs",
+    "serve:ssr:kishoreganj-somoy-frontend": "node dist/kishoreganj-somoy-frontend/server/server.mjs"
   },
   "dependencies": {
     "@angular/animations": "^20.0.0",

@@ -44,7 +44,7 @@
 }
 
 /* Future real logo image support:
-   Add <img class="brand-image" src="/brand/logo.png" alt="আলোচিত সংবাদ"> in the header.
+   Add <img class="brand-image" src="/brand/logo.png" alt="কিশোরগঞ্জ সময়"> in the header.
    Keep .brand-mark and .brand text visible as the fallback until that asset is approved. */
 .brand-image {
   width: auto;

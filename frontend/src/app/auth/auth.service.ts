@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 
-const SESSION_STORAGE_KEY = 'alochito_admin_session';
+const SESSION_STORAGE_KEY = 'kishoreganj_admin_session';
 const TOKEN_STORAGE_KEY = 'token';
 const USERNAME_STORAGE_KEY = 'username';
 const ROLE_STORAGE_KEY = 'role';

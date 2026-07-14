@@ -11,8 +11,8 @@ import { formatNewsDate, formatViewCount, getReadingTime, stripHtml } from '../.
 import { BanglaDatePipe } from '../../../shared/pipes/bangla-date.pipe';
 import { DeskLabelPipe } from '../../../shared/pipes/desk-label.pipe';
 
-const NEWS_PREVIEW_STORAGE_KEY = 'alochito_news_preview';
-const SITE_NAME = 'আলোচিত সংবাদ';
+const NEWS_PREVIEW_STORAGE_KEY = 'kishoreganj_news_preview';
+const SITE_NAME = 'কিশোরগঞ্জ সময়';
 const JSON_LD_ID = 'article-json-ld';
 const LOCAL_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
 
@@ -302,7 +302,7 @@ export class NewsDetailComponent {
       imageAlt: news.imageAlt || '',
       slug: this.cleanSlug(news.slug || news.title || `news-${news.id}`),
       bylineLabel: news.reporterName ? 'প্রতিবেদক' : news.source ? 'ডেস্ক' : 'সংবাদ',
-      reporter: news.authorDisplayName || news.reporterName || news.source || 'আলোচিত সংবাদ',
+      reporter: news.authorDisplayName || news.reporterName || news.source || 'কিশোরগঞ্জ সময়',
       authorUsername: news.authorUsername || '',
       authorDisplayName: news.authorDisplayName || '',
       authorDesignation: news.authorDesignation || '',

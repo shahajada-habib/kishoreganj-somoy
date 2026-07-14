@@ -86,7 +86,7 @@ export class JournalistProfileComponent {
         this.profileImageFailed.set(false);
         this.profile.set(profile);
         const name = profile.displayName || profile.username;
-        this.title.setTitle(`${name} - আলোচিত সংবাদ`);
+        this.title.setTitle(`${name} - কিশোরগঞ্জ সময়`);
         this.meta.updateTag({ name: 'description', content: (profile.bio || name).slice(0, 160) });
         if (profile.profileImageUrl) {
           this.meta.updateTag({ property: 'og:image', content: profile.profileImageUrl });
@@ -94,7 +94,7 @@ export class JournalistProfileComponent {
       },
       error: () => {
         this.notFound.set(true);
-        this.title.setTitle('সাংবাদিক পাওয়া যায়নি - আলোচিত সংবাদ');
+        this.title.setTitle('সাংবাদিক পাওয়া যায়নি - কিশোরগঞ্জ সময়');
       }
     });
   }

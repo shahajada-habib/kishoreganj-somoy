@@ -30,7 +30,7 @@ export class JournalistsListComponent {
     (typeof process !== 'undefined' ? process.env['API_ORIGIN'] || 'http://localhost:8080' : '');
 
   constructor() {
-    this.title.setTitle('আমাদের সাংবাদিক দল - আলোচিত সংবাদ');
+    this.title.setTitle('আমাদের সাংবাদিক দল - কিশোরগঞ্জ সময়');
     this.http.get<Journalist[]>(`${this.apiBaseUrl}/api/public/journalists`).subscribe({
       next: (items) => this.journalists.set(items),
       error: () => this.journalists.set([])

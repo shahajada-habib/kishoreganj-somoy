@@ -16,7 +16,7 @@ type _BanglaMustMatchEnglish = AssertNoMissingKeys<MissingBanglaKey>;
 export type TranslationKey = BanglaTranslationKey;
 type TranslationMap = Record<TranslationKey, string>;
 
-const STORAGE_KEY = 'alochito-admin-language';
+const STORAGE_KEY = 'kishoreganj-admin-language';
 const TRANSLATIONS: Record<AdminLanguage, TranslationMap> = {
   bn: BN_TRANSLATIONS,
   en: EN_TRANSLATIONS
