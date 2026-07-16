@@ -43,9 +43,8 @@
   transition: transform 180ms ease;
 }
 
-/* Future real logo image support:
-   Add <img class="brand-image" src="/brand/logo.png" alt="কিশোরগঞ্জ সময়"> in the header.
-   Keep .brand-mark and .brand text visible as the fallback until that asset is approved. */
+/* Header brand logo (src/assets/brand/logo.svg, served at /assets/brand/logo.svg).
+   .brand-mark (CSS text mark) is still used for the footer/login/CMS avatars. */
 .brand-image {
   width: auto;
   height: 52px;
