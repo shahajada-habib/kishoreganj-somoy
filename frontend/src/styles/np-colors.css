@@ -1,0 +1,113 @@
+/* =====================================================================
+   Kishoreganj Somoy — Design System: Color tokens (light + dark)
+   ---------------------------------------------------------------------
+   Additive + namespaced (--np-*). Dark mode overrides ONLY redefine
+   --np-* custom properties under :root[data-theme="dark"], so toggling
+   the theme never affects existing admin/CMS/login styles (which use
+   --color-*). Base brand: #8B1E3F maroon, #D4AF37 gold.
+   ===================================================================== */
+:root {
+  /* Brand */
+  --np-brand: #8b1e3f;
+  --np-brand-dark: #6f142f;
+  --np-brand-contrast: #ffffff;
+  --np-accent: #d4af37;
+  --np-accent-dark: #b3922a;
+  --np-accent-contrast: #2a2010;
+
+  /* Surfaces / backgrounds */
+  --np-bg-primary: #faf8f4;
+  --np-bg-elevated: #ffffff;
+  --np-bg-subtle: #f2ede4;
+  --np-bg-inset: #ede6da;
+
+  /* Text */
+  --np-text-primary: #1a1416;
+  --np-text-secondary: #4a4145;
+  --np-text-muted: #7a7076;
+  --np-text-inverse: #faf8f4;
+
+  /* Borders / lines */
+  --np-border: #e6ddd2;
+  --np-border-strong: #d2c6b6;
+
+  /* Interactive */
+  --np-link: #8b1e3f;
+  --np-link-hover: #6f142f;
+  --np-focus: #d4af37;
+
+  /* Semantic */
+  --np-danger: #c0392b;
+  --np-success: #137047;
+  --np-warning: #9a5b00;
+  --np-info: #1e5b9d;
+
+  /* Elevation (full box-shadow values) */
+  --np-shadow-sm: 0 1px 2px rgba(26, 20, 22, 0.06), 0 1px 3px rgba(26, 20, 22, 0.08);
+  --np-shadow-md: 0 4px 12px rgba(26, 20, 22, 0.08), 0 2px 4px rgba(26, 20, 22, 0.06);
+  --np-shadow-lg: 0 12px 28px rgba(26, 20, 22, 0.12), 0 4px 10px rgba(26, 20, 22, 0.08);
+
+  /* Category badge palette (bg + text) */
+  --np-cat-national-bg: #fbe9ec;   --np-cat-national-text: #8b1e3f;
+  --np-cat-politics-bg: #e9eefb;   --np-cat-politics-text: #1e3a8b;
+  --np-cat-international-bg: #e7f3ee; --np-cat-international-text: #137047;
+  --np-cat-sports-bg: #fef0d9;     --np-cat-sports-text: #9a5b00;
+  --np-cat-entertainment-bg: #f6e9fb; --np-cat-entertainment-text: #6b2c8b;
+  --np-cat-economy-bg: #e6f4f4;    --np-cat-economy-text: #0f6b6b;
+  --np-cat-technology-bg: #eceef2; --np-cat-technology-text: #37475c;
+  --np-cat-opinion-bg: #faf0e0;    --np-cat-opinion-text: #8a5a1a;
+}
+
+/* -------------------------------- Dark mode -------------------------------- */
+:root[data-theme="dark"] {
+  --np-brand: #d05677;
+  --np-brand-dark: #8b1e3f;
+  --np-brand-contrast: #ffffff;
+  --np-accent: #e0c25a;
+  --np-accent-dark: #c2a441;
+  --np-accent-contrast: #17120a;
+
+  --np-bg-primary: #16121a;
+  --np-bg-elevated: #211a24;
+  --np-bg-subtle: #1c1620;
+  --np-bg-inset: #271f2b;
+
+  --np-text-primary: #f4eef0;
+  --np-text-secondary: #c8bec4;
+  --np-text-muted: #9a8f96;
+  --np-text-inverse: #16121a;
+
+  --np-border: #342b38;
+  --np-border-strong: #46394c;
+
+  --np-link: #e6a6b8;
+  --np-link-hover: #f0c3cf;
+  --np-focus: #e0c25a;
+
+  --np-danger: #f08a7f;
+  --np-success: #5cc79a;
+  --np-warning: #e0b25a;
+  --np-info: #7fb2e6;
+
+  --np-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+  --np-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --np-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.45);
+
+  --np-cat-national-bg: #3a1622;   --np-cat-national-text: #f0a6b8;
+  --np-cat-politics-bg: #182444;   --np-cat-politics-text: #a8c0f0;
+  --np-cat-international-bg: #123028; --np-cat-international-text: #6fd0a8;
+  --np-cat-sports-bg: #3a2a12;     --np-cat-sports-text: #e6b866;
+  --np-cat-entertainment-bg: #2e1838; --np-cat-entertainment-text: #d0a6e6;
+  --np-cat-economy-bg: #10302f;    --np-cat-economy-text: #66c7c7;
+  --np-cat-technology-bg: #202634; --np-cat-technology-text: #a6b6cc;
+  --np-cat-opinion-bg: #33260f;    --np-cat-opinion-text: #e0b878;
+}
+
+/* Optional page-surface helper: opt-in only (used by new public pages /
+   style guide). Never applied to <body> globally, so existing pages keep
+   their current background. */
+.np-app-surface {
+  background: var(--np-bg-primary);
+  color: var(--np-text-primary);
+  font-family: var(--np-font-body);
+}
