@@ -2,6 +2,22 @@
 <html lang="bn">
   <head>
     <meta charset="utf-8">
+    <!-- Theme pre-hydration: set data-theme before paint so users who prefer
+         dark do not see a light→dark flash. Must mirror ThemeService
+         (storage key 'np-theme' + prefers-color-scheme fallback). -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('np-theme');
+          var theme = (stored === 'dark' || stored === 'light')
+            ? stored
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     <title>কিশোরগঞ্জ সময়</title>
     <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1">
