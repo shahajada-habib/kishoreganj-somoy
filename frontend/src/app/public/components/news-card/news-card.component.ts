@@ -1,0 +1,147 @@
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { BylineComponent } from '../byline/byline.component';
+import { CategoryBadgeComponent, NpCategoryKey } from '../category-badge/category-badge.component';
+
+export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact';
+
+/**
+ * News teaser card. Composes CategoryBadge + Byline. Layout is driven by
+ * the `variant` input via a data-variant attribute:
+ *  - default:    vertical image-top card
+ *  - featured:   large hero-style card (bigger title, taller media)
+ *  - horizontal: image beside content (collapses to column on mobile)
+ *  - compact:    text-only list row (no image)
+ */
+@Component({
+  selector: 'np-news-card',
+  standalone: true,
+  imports: [RouterLink, CategoryBadgeComponent, BylineComponent],
+  template: `
+    <article class="np-news-card" [attr.data-variant]="variant()">
+      @if (imageUrl() && variant() !== 'compact') {
+        <a class="np-news-card__media" [routerLink]="href()" tabindex="-1" aria-hidden="true">
+          <img [src]="imageUrl()" [alt]="imageAlt()" loading="lazy">
+        </a>
+      }
+      <div class="np-news-card__body">
+        @if (categoryLabel()) {
+          <np-category-badge [label]="categoryLabel()" [category]="categoryKey()" [link]="categoryLink()" />
+        }
+        <h3 class="np-news-card__title">
+          <a [routerLink]="href()">{{ title() }}</a>
+        </h3>
+        @if (excerpt() && variant() !== 'compact') {
+          <p class="np-news-card__excerpt">{{ excerpt() }}</p>
+        }
+        <np-byline [author]="author()" [date]="date()" [readTime]="readTime()" />
+      </div>
+    </article>
+  `,
+  styles: [`
+    .np-news-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--np-bg-elevated);
+      border: 1px solid var(--np-border);
+      border-radius: var(--np-radius-lg);
+      overflow: hidden;
+      transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+    }
+
+    .np-news-card:hover {
+      box-shadow: var(--np-shadow-md);
+      border-color: var(--np-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .np-news-card__media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--np-bg-subtle);
+    }
+
+    .np-news-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .np-news-card__body {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--np-space-2);
+      padding: var(--np-space-4);
+    }
+
+    .np-news-card__title {
+      margin: 0;
+      font-family: var(--np-font-heading);
+      font-size: var(--np-size-h3);
+      font-weight: var(--np-weight-semibold);
+      line-height: var(--np-leading-snug);
+    }
+
+    .np-news-card__title a {
+      color: var(--np-text-primary);
+      text-decoration: none;
+    }
+
+    .np-news-card__title a:hover { color: var(--np-brand); }
+
+    .np-news-card__excerpt {
+      margin: 0;
+      font-family: var(--np-font-body);
+      font-size: var(--np-size-body);
+      line-height: var(--np-leading-normal);
+      color: var(--np-text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* -------- featured -------- */
+    .np-news-card[data-variant="featured"] .np-news-card__media { aspect-ratio: 21 / 9; }
+    .np-news-card[data-variant="featured"] .np-news-card__body { padding: var(--np-space-5); gap: var(--np-space-3); }
+    .np-news-card[data-variant="featured"] .np-news-card__title { font-size: var(--np-size-h2); font-weight: var(--np-weight-bold); }
+    .np-news-card[data-variant="featured"] .np-news-card__excerpt { font-size: var(--np-size-body-lg); }
+
+    /* -------- horizontal -------- */
+    .np-news-card[data-variant="horizontal"] { flex-direction: row; }
+    .np-news-card[data-variant="horizontal"] .np-news-card__media {
+      flex: 0 0 42%;
+      aspect-ratio: 4 / 3;
+    }
+    .np-news-card[data-variant="horizontal"] .np-news-card__body { flex: 1 1 auto; justify-content: center; }
+
+    @media (max-width: 640px) {
+      .np-news-card[data-variant="horizontal"] { flex-direction: column; }
+      .np-news-card[data-variant="horizontal"] .np-news-card__media { flex-basis: auto; aspect-ratio: 16 / 9; }
+    }
+
+    /* -------- compact (no image) -------- */
+    .np-news-card[data-variant="compact"] { background: transparent; border: 0; border-radius: 0; }
+    .np-news-card[data-variant="compact"]:hover { box-shadow: none; transform: none; }
+    .np-news-card[data-variant="compact"] .np-news-card__body { padding: var(--np-space-3) 0; gap: var(--np-space-1); }
+    .np-news-card[data-variant="compact"] .np-news-card__title { font-size: var(--np-size-body-lg); }
+  `]
+})
+export class NewsCardComponent {
+  readonly title = input.required<string>();
+  readonly href = input<string | unknown[]>('');
+  readonly imageUrl = input<string>('');
+  readonly imageAlt = input<string>('');
+  readonly categoryLabel = input<string>('');
+  readonly categoryKey = input<NpCategoryKey | ''>('');
+  readonly categoryLink = input<string | unknown[] | null>(null);
+  readonly author = input<string>('কিশোরগঞ্জ সময়');
+  readonly date = input<string>('');
+  readonly readTime = input<number | null>(null);
+  readonly excerpt = input<string>('');
+  readonly variant = input<NpNewsCardVariant>('default');
+}
