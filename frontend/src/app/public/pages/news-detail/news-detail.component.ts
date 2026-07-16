@@ -597,7 +597,7 @@ export class NewsDetailComponent {
       return process.env['SITE_URL'].replace(/\/+$/, '');
     }
 
-    return (environment.siteUrl || 'http://localhost:4210').replace(/\/+$/, '');
+    return (environment.siteUrl || 'http://localhost:4310').replace(/\/+$/, '');
   }
 
   private toIsoDate(value: string): string {

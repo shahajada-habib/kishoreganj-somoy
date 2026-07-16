@@ -22,7 +22,7 @@ public class CorsConfig implements WebMvcConfigurer {
 
     private final String allowedOrigins;
 
-    public CorsConfig(@Value("${app.cors.allowed-origins:http://localhost:4210}") String allowedOrigins) {
+    public CorsConfig(@Value("${app.cors.allowed-origins:http://localhost:4310}") String allowedOrigins) {
         this.allowedOrigins = allowedOrigins;
         log.info("Configured CORS origins: {}", origins());
     }
@@ -58,6 +58,6 @@ public class CorsConfig implements WebMvcConfigurer {
                 .filter((origin) -> !origin.isBlank())
                 .collect(Collectors.toList());
 
-        return origins.isEmpty() ? List.of("http://localhost:4210") : origins;
+        return origins.isEmpty() ? List.of("http://localhost:4310") : origins;
     }
 }

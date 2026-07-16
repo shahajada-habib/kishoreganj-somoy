@@ -112,11 +112,11 @@ class NewsSecurityIntegrationTests {
     @Test
     void authLoginPreflightAllowsAngularOrigin() throws Exception {
         mockMvc.perform(options("/api/auth/login")
-                        .header("Origin", "http://localhost:4210")
+                        .header("Origin", "http://localhost:4310")
                         .header("Access-Control-Request-Method", "POST")
                         .header("Access-Control-Request-Headers", "content-type"))
                 .andExpect(status().isOk())
-                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4210"))
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4310"))
                 .andExpect(header().string("Access-Control-Allow-Methods", containsString("POST")))
                 .andExpect(header().string("Access-Control-Allow-Headers", containsString("content-type")))
                 .andExpect(header().string("Access-Control-Allow-Credentials", "true"));

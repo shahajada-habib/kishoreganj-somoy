@@ -218,7 +218,7 @@ export class DashboardComponent {
   }
 
   protected publicArticleUrl(article: DashboardArticle): string {
-    const origin = (environment.siteUrl || 'http://localhost:4210').replace(/\/+$/, '');
+    const origin = (environment.siteUrl || 'http://localhost:4310').replace(/\/+$/, '');
     return `${origin}/news/${article.slug}`;
   }
 
