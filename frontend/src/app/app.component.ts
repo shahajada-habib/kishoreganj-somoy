@@ -23,6 +23,14 @@ export class AppComponent {
     return this.router.url.startsWith('/admin');
   }
 
+  /**
+   * Routes that render their own header and footer (the design-system
+   * public pages) and so must not get the global chrome as well.
+   */
+  protected hasOwnChrome(): boolean {
+    return this.router.url.split('?')[0].startsWith('/v2');
+  }
+
   @HostListener('window:scroll')
   protected onWindowScroll(): void {
     this.isHeaderScrolled = window.scrollY > 8;

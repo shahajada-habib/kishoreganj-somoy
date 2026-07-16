@@ -1,0 +1,184 @@
+/* =====================================================================
+   Public homepage (wireframe: Home Page, PC pages 1-2 / Mobile page 1-2)
+   The desktop hero is a four-column grid; every block collapses to a
+   single column on mobile, matching Design_Mobile_View.
+   ===================================================================== */
+
+/* The host carries .np-app-surface; make it fill the viewport so the
+   themed background covers short pages too. */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.np-home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-6);
+  padding-block: var(--np-space-5);
+}
+
+.np-home__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-4);
+}
+
+.np-home__ticker { margin-top: var(--np-space-3); }
+
+.np-home__ad { margin-block: var(--np-space-2); }
+.np-home__ad--top { margin-top: var(--np-space-4); }
+
+.np-home__empty {
+  padding: var(--np-space-6);
+  text-align: center;
+  font-family: var(--np-font-body);
+  color: var(--np-text-muted);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
+  background: var(--np-bg-subtle);
+}
+
+/* ---------- Hero row 1: lead (2 cols) + two medium cards ---------- */
+.np-hero__top {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--np-space-4);
+}
+
+.np-hero__lead { grid-column: span 2; }
+
+/* ---------- Hero rows 2-3: six cards + caption-only aside ---------- */
+.np-hero__mid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: var(--np-space-4);
+  margin-top: var(--np-space-4);
+}
+
+.np-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--np-space-4);
+}
+
+.np-hero__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-2);
+  padding: var(--np-space-3) var(--np-space-4);
+  border: 1px solid var(--np-border);
+  border-radius: var(--np-radius-lg);
+  background: var(--np-bg-subtle);
+  align-self: start;
+}
+
+.np-hero__aside-title {
+  margin: 0;
+  padding-bottom: var(--np-space-2);
+  border-bottom: 2px solid var(--np-border);
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-body-lg);
+  font-weight: var(--np-weight-bold);
+  color: var(--np-text-primary);
+}
+
+.np-hero__aside-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.np-hero__aside-list li + li { border-top: 1px solid var(--np-border); }
+
+/* ---------- Hero row 4: two columns of caption + photo ---------- */
+.np-hero__rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--np-space-4);
+  margin-top: var(--np-space-4);
+}
+
+/* ---------- Most read: horizontal scroller ---------- */
+.np-scroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: var(--np-space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--np-space-2);
+  scrollbar-width: thin;
+}
+
+.np-scroller__item { scroll-snap-align: start; }
+
+/* ---------- Category section: lead + two lists ---------- */
+.np-category {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--np-space-4);
+  align-items: start;
+}
+
+.np-category__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-3);
+}
+
+/* ---------- Loading skeleton ---------- */
+.np-hero__skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--np-space-4);
+}
+
+.np-skeleton-card {
+  height: 220px;
+  border-radius: var(--np-radius-lg);
+  background: linear-gradient(90deg, var(--np-bg-subtle) 25%, var(--np-bg-inset) 50%, var(--np-bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: np-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes np-skeleton-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-skeleton-card { animation: none; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .np-hero__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .np-hero__lead { grid-column: span 2; }
+
+  .np-hero__mid { grid-template-columns: 1fr; }
+  .np-hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .np-category { grid-template-columns: 1fr 1fr; }
+  .np-category__lead { grid-column: span 2; }
+
+  .np-hero__skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Mobile: single column throughout ---------- */
+@media (max-width: 767px) {
+  .np-home { gap: var(--np-space-5); }
+
+  .np-hero__top,
+  .np-hero__grid,
+  .np-hero__rows,
+  .np-category,
+  .np-hero__skeleton { grid-template-columns: 1fr; }
+
+  .np-hero__lead,
+  .np-category__lead { grid-column: auto; }
+
+  .np-scroller { grid-auto-columns: minmax(78%, 1fr); }
+}

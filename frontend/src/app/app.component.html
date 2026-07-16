@@ -1,4 +1,4 @@
-@if (!isAdminRoute()) {
+@if (!isAdminRoute() && !hasOwnChrome()) {
 <header class="site-header" [class.scrolled]="isHeaderScrolled">
   <div class="header-top">
     <a class="brand" [routerLink]="['/']">
@@ -52,7 +52,7 @@
   <router-outlet></router-outlet>
 </main>
 
-@if (!isAdminRoute()) {
+@if (!isAdminRoute() && !hasOwnChrome()) {
 <footer class="site-footer">
   <div class="page footer-inner">
     <section class="footer-brand">

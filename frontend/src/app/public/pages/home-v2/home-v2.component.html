@@ -1,0 +1,206 @@
+<np-site-header [categories]="categories()" />
+
+<!-- Leaderboard: homepage top, directly under the header -->
+<div class="np-container np-home__ad np-home__ad--top">
+  <np-ad-slot variant="leaderboard" slotId="home-top-leaderboard" />
+</div>
+
+<div class="np-container np-home__ticker">
+  <np-breaking-news-ticker [items]="ticker()" />
+</div>
+
+<main class="np-container np-home">
+  <!-- ============ Hero grid (wireframe items 1-19) ============ -->
+  <section class="np-home__section" aria-label="প্রধান সংবাদ">
+    @if (loading()) {
+      <div class="np-hero__skeleton">
+        @for (card of skeletonCards; track $index) {
+          <div class="np-skeleton-card" aria-hidden="true"></div>
+        }
+      </div>
+    } @else if (lead()) {
+      <!-- Row 1: lead spanning two columns + two medium cards -->
+      <div class="np-hero__top">
+        <div class="np-hero__lead">
+          <np-news-card
+            variant="featured"
+            [title]="lead()!.title"
+            [href]="lead()!.href"
+            [imageUrl]="lead()!.imageUrl"
+            [imageAlt]="lead()!.imageAlt"
+            [excerpt]="lead()!.excerpt"
+            [categoryLabel]="lead()!.categoryName"
+            [categoryKey]="lead()!.categoryKey"
+            [categoryLink]="lead()!.categoryLink"
+            [author]="lead()!.author"
+            [date]="lead()!.publishDate"
+            [readTime]="lead()!.readTime" />
+        </div>
+
+        @for (story of heroMedium(); track story.id) {
+          <np-news-card
+            [title]="story.title"
+            [href]="story.href"
+            [imageUrl]="story.imageUrl"
+            [imageAlt]="story.imageAlt"
+            [categoryLabel]="story.categoryName"
+            [categoryKey]="story.categoryKey"
+            [categoryLink]="story.categoryLink"
+            [author]="story.author"
+            [date]="story.publishDate" />
+        }
+      </div>
+
+      <!-- Rows 2-3: six-card grid with the caption-only list beside it -->
+      <div class="np-hero__mid">
+        <div class="np-hero__grid">
+          @for (story of heroGrid(); track story.id) {
+            <np-news-card
+              [title]="story.title"
+              [href]="story.href"
+              [imageUrl]="story.imageUrl"
+              [imageAlt]="story.imageAlt"
+              [categoryLabel]="story.categoryName"
+              [categoryKey]="story.categoryKey"
+              [categoryLink]="story.categoryLink"
+              [author]="story.author"
+              [date]="story.publishDate" />
+          }
+        </div>
+
+        @if (heroCaptions().length) {
+          <aside class="np-hero__aside" aria-label="আরও সংবাদ">
+            <h2 class="np-hero__aside-title">আরও সংবাদ</h2>
+            <ul class="np-hero__aside-list">
+              @for (story of heroCaptions(); track story.id) {
+                <li>
+                  <np-news-card
+                    variant="compact"
+                    [title]="story.title"
+                    [href]="story.href"
+                    [categoryLabel]="story.categoryName"
+                    [categoryKey]="story.categoryKey"
+                    [categoryLink]="story.categoryLink"
+                    [author]="story.author"
+                    [date]="story.publishDate" />
+                </li>
+              }
+            </ul>
+          </aside>
+        }
+      </div>
+
+      <!-- Row 4: two columns of caption + photo cards -->
+      @if (heroRows().length) {
+        <div class="np-hero__rows">
+          @for (story of heroRows(); track story.id) {
+            <np-news-card
+              variant="horizontal"
+              [title]="story.title"
+              [href]="story.href"
+              [imageUrl]="story.imageUrl"
+              [imageAlt]="story.imageAlt"
+              [categoryLabel]="story.categoryName"
+              [categoryKey]="story.categoryKey"
+              [categoryLink]="story.categoryLink"
+              [author]="story.author"
+              [date]="story.publishDate" />
+          }
+        </div>
+      }
+    } @else {
+      <p class="np-home__empty">এই মুহূর্তে প্রকাশিত কোনো সংবাদ নেই।</p>
+    }
+  </section>
+
+  <!-- ============ Most read ============ -->
+  @if (mostRead().length) {
+    <section class="np-home__section" aria-label="সর্বাধিক পঠিত">
+      <np-section-header title="সর্বাধিক পঠিত" eyebrow="Most Read" seeAllLabel="সব দেখুন" seeAllLink="/news" />
+      <div class="np-scroller">
+        @for (story of mostRead(); track story.id) {
+          <div class="np-scroller__item">
+            <np-news-card
+              [title]="story.title"
+              [href]="story.href"
+              [imageUrl]="story.imageUrl"
+              [imageAlt]="story.imageAlt"
+              [categoryLabel]="story.categoryName"
+              [categoryKey]="story.categoryKey"
+              [categoryLink]="story.categoryLink"
+              [author]="story.author"
+              [date]="story.publishDate" />
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- In-feed banner: between the hero and the first category section -->
+  <div class="np-home__ad">
+    <np-ad-slot variant="in-feed" slotId="home-infeed-1" />
+  </div>
+
+  <!-- ============ Category sections ============ -->
+  @for (section of sections(); track section.name) {
+    <section class="np-home__section" [attr.aria-label]="section.name">
+      <np-section-header [title]="section.name" seeAllLabel="সব দেখুন" [seeAllLink]="section.link" />
+
+      <div class="np-category">
+        @if (section.lead) {
+          <div class="np-category__lead">
+            <np-news-card
+              variant="featured"
+              [title]="section.lead.title"
+              [href]="section.lead.href"
+              [imageUrl]="section.lead.imageUrl"
+              [imageAlt]="section.lead.imageAlt"
+              [excerpt]="section.lead.excerpt"
+              [categoryLabel]="section.lead.categoryName"
+              [categoryKey]="section.lead.categoryKey"
+              [categoryLink]="section.lead.categoryLink"
+              [author]="section.lead.author"
+              [date]="section.lead.publishDate"
+              [readTime]="section.lead.readTime" />
+          </div>
+        }
+
+        <div class="np-category__list">
+          @for (story of section.left; track story.id) {
+            <np-news-card
+              variant="horizontal"
+              [title]="story.title"
+              [href]="story.href"
+              [imageUrl]="story.imageUrl"
+              [imageAlt]="story.imageAlt"
+              [categoryLabel]="story.categoryName"
+              [categoryKey]="story.categoryKey"
+              [categoryLink]="story.categoryLink"
+              [author]="story.author"
+              [date]="story.publishDate" />
+          }
+        </div>
+
+        @if (section.right.length) {
+          <div class="np-category__list">
+            @for (story of section.right; track story.id) {
+              <np-news-card
+                variant="horizontal"
+                [title]="story.title"
+                [href]="story.href"
+                [imageUrl]="story.imageUrl"
+                [imageAlt]="story.imageAlt"
+                [categoryLabel]="story.categoryName"
+                [categoryKey]="story.categoryKey"
+                [categoryLink]="story.categoryLink"
+                [author]="story.author"
+                [date]="story.publishDate" />
+            }
+          </div>
+        }
+      </div>
+    </section>
+  }
+</main>
+
+<np-site-footer [categories]="categories()" />
