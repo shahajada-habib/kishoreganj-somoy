@@ -1,0 +1,85 @@
+/* =====================================================================
+   Kishoreganj Somoy — Design System: Layout (grid, flex, spacing)
+   ---------------------------------------------------------------------
+   Additive + namespaced (.np-* classes, --np-space-* tokens).
+   Breakpoints: desktop > 1024px, tablet 768–1024px, mobile < 768px.
+   Spacing scale on a 4px base: 4 / 8 / 16 / 24 / 32 / 48 / 64.
+   ===================================================================== */
+:root {
+  --np-space-1: 4px;
+  --np-space-2: 8px;
+  --np-space-3: 16px;
+  --np-space-4: 24px;
+  --np-space-5: 32px;
+  --np-space-6: 48px;
+  --np-space-7: 64px;
+
+  --np-radius-sm: 6px;
+  --np-radius-md: 10px;
+  --np-radius-lg: 16px;
+  --np-radius-pill: 999px;
+
+  --np-container-max: 1200px;
+}
+
+/* Centered page container with responsive gutters */
+.np-container {
+  width: 100%;
+  max-width: var(--np-container-max);
+  margin-inline: auto;
+  padding-inline: var(--np-space-4);
+}
+
+@media (max-width: 767px) {
+  .np-container {
+    padding-inline: var(--np-space-3);
+  }
+}
+
+/* Grid primitives */
+.np-grid {
+  display: grid;
+  gap: var(--np-space-4);
+}
+
+.np-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.np-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.np-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* Auto-responsive grid: fills as many columns as fit at >= min width */
+.np-grid-auto {
+  display: grid;
+  gap: var(--np-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+/* Tablet: cap dense grids at 2 columns */
+@media (max-width: 1024px) {
+  .np-grid-3,
+  .np-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile: single column */
+@media (max-width: 767px) {
+  .np-grid-2,
+  .np-grid-3,
+  .np-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Flex primitives */
+.np-flex { display: flex; }
+.np-flex-col { display: flex; flex-direction: column; }
+.np-flex-wrap { flex-wrap: wrap; }
+.np-items-center { align-items: center; }
+.np-items-start { align-items: flex-start; }
+.np-justify-between { justify-content: space-between; }
+.np-justify-center { justify-content: center; }
+.np-flex-1 { flex: 1 1 0%; }
+
+/* Gap utilities (map to spacing scale) */
+.np-gap-1 { gap: var(--np-space-1); }
+.np-gap-2 { gap: var(--np-space-2); }
+.np-gap-3 { gap: var(--np-space-3); }
+.np-gap-4 { gap: var(--np-space-4); }
+.np-gap-5 { gap: var(--np-space-5); }
+.np-gap-6 { gap: var(--np-space-6); }

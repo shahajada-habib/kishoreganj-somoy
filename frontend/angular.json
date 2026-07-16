@@ -37,7 +37,8 @@
             "styles": [
               "src/styles.css",
               "src/styles/np-typography.css",
-              "src/styles/np-colors.css"
+              "src/styles/np-colors.css",
+              "src/styles/np-layout.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
