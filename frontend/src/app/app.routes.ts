@@ -29,6 +29,10 @@ export const routes: Routes = [
     loadComponent: () => import('./public/pages/home/home.component').then((m) => m.HomeComponent)
   },
   {
+    path: 'style-guide',
+    loadComponent: () => import('./public/pages/style-guide/style-guide.component').then((m) => m.StyleGuideComponent)
+  },
+  {
     path: 'news',
     loadComponent: () => import('./public/pages/news-list/news-list.component').then((m) => m.NewsListComponent)
   },

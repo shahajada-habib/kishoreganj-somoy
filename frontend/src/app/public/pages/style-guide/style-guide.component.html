@@ -1,0 +1,144 @@
+<div class="np-app-surface sg-page">
+  <div class="np-container sg-inner">
+
+    <header class="sg-topbar">
+      <div>
+        <span class="np-caption sg-kicker">ডিজাইন সিস্টেম ফাউন্ডেশন</span>
+        <h1 class="np-h1">কিশোরগঞ্জ সময় — স্টাইল গাইড</h1>
+      </div>
+      <np-theme-toggle />
+    </header>
+
+    <!-- Typography -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Foundation" title="টাইপোগ্রাফি" />
+      <div class="sg-stack">
+        <p class="np-h1">শিরোনাম H1 — সবার আগে সত্য খবর</p>
+        <p class="np-h2">শিরোনাম H2 — কিশোরগঞ্জের সর্বশেষ সংবাদ</p>
+        <p class="np-h3">শিরোনাম H3 — বিভাগীয় প্রতিবেদন</p>
+        <p class="np-body-lg">বড় বডি টেক্সট (lead) — This is a lead paragraph mixing বাংলা and English 1234.</p>
+        <p class="np-body">সাধারণ বডি টেক্সট — এটি একটি সাধারণ অনুচ্ছেদ যেখানে বাংলা ও English 5678 একসাথে দেখা যাচ্ছে।</p>
+        <p class="np-caption">ক্যাপশন / মেটা টেক্সট — CAPTION TEXT</p>
+      </div>
+    </section>
+
+    <!-- Colors -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Foundation" title="কালার টোকেন" />
+      <div class="sg-swatches">
+        @for (s of brandSwatches; track s.varName) {
+          <div class="sg-swatch">
+            <span class="sg-swatch__chip" [style.background]="'var(' + s.varName + ')'"></span>
+            <span class="np-caption">{{ s.name }}</span>
+          </div>
+        }
+      </div>
+      <div class="sg-swatches">
+        @for (s of semanticSwatches; track s.varName) {
+          <div class="sg-swatch">
+            <span class="sg-swatch__chip" [style.background]="'var(' + s.varName + ')'"></span>
+            <span class="np-caption">{{ s.name }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Category badges -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Component" title="ক্যাটাগরি ব্যাজ" />
+      <div class="sg-badges">
+        @for (c of categories; track c.key) {
+          <np-category-badge [label]="c.label" [category]="c.key" />
+        }
+      </div>
+    </section>
+
+    <!-- Byline -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Component" title="বাইলাইন" />
+      <div class="sg-stack">
+        <np-byline author="রফিকুল ইসলাম" date="2026-07-14" [readTime]="4" />
+        <np-byline author="সালমা আক্তার" date="2026-07-13" />
+      </div>
+    </section>
+
+    <!-- Breaking ticker -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Component" title="ব্রেকিং নিউজ টিকার" />
+      <np-breaking-news-ticker [items]="tickerItems" />
+    </section>
+
+    <!-- Section header with link -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Component" title="সেকশন হেডার" seeAllLabel="সব দেখুন" seeAllLink="/news" />
+    </section>
+
+    <!-- News cards: default grid -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Component" title="নিউজ কার্ড — ডিফল্ট" seeAllLabel="সব দেখুন" seeAllLink="/news" />
+      <div class="np-grid np-grid-3">
+        @for (card of cards; track card.title) {
+          <np-news-card
+            [title]="card.title"
+            href="/news"
+            [imageUrl]="placeholder(card.color)"
+            imageAlt="ডেমো ছবি"
+            [categoryLabel]="card.category"
+            [categoryKey]="card.categoryKey"
+            [author]="card.author"
+            [date]="card.date"
+            [readTime]="card.readTime"
+            [excerpt]="card.excerpt" />
+        }
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Variant" title="নিউজ কার্ড — ফিচার্ড" />
+      <np-news-card
+        variant="featured"
+        [title]="cards[0].title"
+        href="/news"
+        [imageUrl]="placeholder(cards[0].color)"
+        imageAlt="ডেমো ছবি"
+        [categoryLabel]="cards[0].category"
+        [categoryKey]="cards[0].categoryKey"
+        [author]="cards[0].author"
+        [date]="cards[0].date"
+        [readTime]="cards[0].readTime"
+        [excerpt]="cards[0].excerpt" />
+    </section>
+
+    <!-- Horizontal + compact -->
+    <section class="sg-section">
+      <np-section-header eyebrow="Variant" title="নিউজ কার্ড — হরাইজন্টাল ও কম্প্যাক্ট" />
+      <div class="np-grid np-grid-2">
+        <np-news-card
+          variant="horizontal"
+          [title]="cards[1].title"
+          href="/news"
+          [imageUrl]="placeholder(cards[1].color)"
+          imageAlt="ডেমো ছবি"
+          [categoryLabel]="cards[1].category"
+          [categoryKey]="cards[1].categoryKey"
+          [author]="cards[1].author"
+          [date]="cards[1].date"
+          [excerpt]="cards[1].excerpt" />
+        <div class="sg-compact-list">
+          @for (card of cards; track card.title) {
+            <np-news-card
+              variant="compact"
+              [title]="card.title"
+              href="/news"
+              [categoryLabel]="card.category"
+              [categoryKey]="card.categoryKey"
+              [author]="card.author"
+              [date]="card.date" />
+          }
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
