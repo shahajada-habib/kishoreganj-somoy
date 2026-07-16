@@ -1,0 +1,83 @@
+/* =====================================================================
+   Kishoreganj Somoy — Design System: Typography
+   ---------------------------------------------------------------------
+   Foundation only. Everything here is namespaced (--np-* tokens and
+   .np-* classes) so it is ADDITIVE and cannot override the existing
+   admin / CMS / login styles that rely on --font-* / bare element rules.
+   Bengali-first fallback chains: a Bengali face handles Bengali glyphs,
+   a Latin face (Inter) handles English/digits.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root {
+  /* Font families (Bengali + English fallback chains) */
+  --np-font-body: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --np-font-ui: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  --np-font-heading: 'Tiro Bangla', 'Inter', Georgia, serif;
+
+  /* Weights */
+  --np-weight-regular: 400;
+  --np-weight-medium: 500;
+  --np-weight-semibold: 600;
+  --np-weight-bold: 700;
+
+  /* Type scale (fluid, responsive via clamp) */
+  --np-size-h1: clamp(1.9rem, 1.35rem + 2.3vw, 2.75rem);
+  --np-size-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+  --np-size-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+  --np-size-body-lg: 1.125rem;   /* 18px */
+  --np-size-body: 1rem;          /* 16px */
+  --np-size-caption: 0.8125rem;  /* 13px */
+
+  /* Line heights */
+  --np-leading-tight: 1.2;
+  --np-leading-snug: 1.35;
+  --np-leading-normal: 1.65;
+}
+
+/* Typography utility classes (opt-in, namespaced) */
+.np-h1 {
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h1);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-leading-tight);
+  margin: 0;
+}
+
+.np-h2 {
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h2);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-leading-snug);
+  margin: 0;
+}
+
+.np-h3 {
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h3);
+  font-weight: var(--np-weight-semibold);
+  line-height: var(--np-leading-snug);
+  margin: 0;
+}
+
+.np-body-lg {
+  font-family: var(--np-font-body);
+  font-size: var(--np-size-body-lg);
+  font-weight: var(--np-weight-regular);
+  line-height: var(--np-leading-normal);
+}
+
+.np-body {
+  font-family: var(--np-font-body);
+  font-size: var(--np-size-body);
+  font-weight: var(--np-weight-regular);
+  line-height: var(--np-leading-normal);
+}
+
+.np-caption {
+  font-family: var(--np-font-ui);
+  font-size: var(--np-size-caption);
+  font-weight: var(--np-weight-medium);
+  line-height: var(--np-leading-snug);
+  letter-spacing: 0.01em;
+}

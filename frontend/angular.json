@@ -35,7 +35,8 @@
               "quill-delta"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/styles/np-typography.css"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
