@@ -82,7 +82,6 @@ public class NewsService {
     public NewsResponseDto createNews(NewsRequestDto request) {
         News news = toEntity(request);
         news.setId(null);
-        news.setViewCount(0);
         news.setCreatedBy(currentUserService.username());
         prepareForSave(news);
         ensureCanCreateStatus(news.getStatus());
@@ -287,6 +286,10 @@ public class NewsService {
         target.setFeatured(source.isFeatured());
         target.setScheduledAt(parseDateTime(source.getScheduledAt(), "scheduledAt"));
         target.setPublishDate(parseDateTime(source.getPublishDate(), "publishDate"));
+        // Honour the DTO's viewCount (create previously forced 0 and update
+        // dropped it), so "most read" can rank on real numbers. Negative
+        // values are clamped back to 0 in prepareForSave.
+        target.setViewCount(source.getViewCount());
     }
 
     private void prepareForSave(News news) {
