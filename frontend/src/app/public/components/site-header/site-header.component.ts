@@ -1,4 +1,4 @@
-import { Component, HostListener, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -76,13 +76,30 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             <a [routerLink]="['/']" routerLinkActive="np-header__nav-link--active"
                [routerLinkActiveOptions]="{ exact: true }" class="np-header__nav-link">প্রচ্ছদ</a>
             <a routerLink="/news" routerLinkActive="np-header__nav-link--active" class="np-header__nav-link">সর্বশেষ</a>
-            @for (category of categories(); track category.id) {
+            @for (category of visibleCategories(); track category.id) {
               <a class="np-header__nav-link"
                  [routerLink]="['/category', category.name]"
                  routerLinkActive="np-header__nav-link--active">{{ category.name }}</a>
             }
             <a routerLink="/journalists" routerLinkActive="np-header__nav-link--active" class="np-header__nav-link">আমাদের টিম</a>
           </div>
+
+          @if (moreCategories().length) {
+            <details class="np-header__more" #moreMenu>
+              <summary class="np-header__nav-link np-header__more-toggle">
+                আরও <span aria-hidden="true">▾</span>
+              </summary>
+              <div class="np-header__more-menu" role="menu">
+                @for (category of moreCategories(); track category.id) {
+                  <a class="np-header__more-link"
+                     role="menuitem"
+                     [routerLink]="['/category', category.name]"
+                     routerLinkActive="np-header__more-link--active"
+                     (click)="moreMenu.open = false">{{ category.name }}</a>
+                }
+              </div>
+            </details>
+          }
         </div>
       </nav>
     </header>
@@ -287,6 +304,63 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       border-bottom-color: var(--np-brand);
     }
 
+    /* -------- "আরও" overflow menu -------- */
+    .np-header__more {
+      position: relative;
+      flex: 0 0 auto;
+      margin-left: auto;
+    }
+
+    .np-header__more-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--np-space-1);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .np-header__more-toggle::-webkit-details-marker { display: none; }
+
+    .np-header__more[open] .np-header__more-toggle { color: var(--np-brand); }
+
+    .np-header__more-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 2px;
+      padding: var(--np-space-2);
+      background: var(--np-bg-elevated);
+      border: 1px solid var(--np-border);
+      border-radius: var(--np-radius-md);
+      box-shadow: var(--np-shadow-md);
+    }
+
+    .np-header__more-link {
+      padding: 8px 12px;
+      border-radius: var(--np-radius-sm);
+      font-family: var(--np-font-ui);
+      font-size: 0.875rem;
+      font-weight: var(--np-weight-medium);
+      color: var(--np-text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .np-header__more-link:hover {
+      background: var(--np-bg-subtle);
+      color: var(--np-brand);
+    }
+
+    .np-header__more-link--active { color: var(--np-brand); }
+
+    @media (max-width: 640px) {
+      .np-header__more-menu { grid-template-columns: 1fr; right: -8px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .np-header__brand-mini { transition: none; }
     }
@@ -310,9 +384,21 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 })
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly auth = inject(AuthService);
 
   readonly categories = input<NpCategory[]>([]);
+
+  /** How many categories stay directly visible in the nav bar. */
+  private static readonly VISIBLE_NAV_CATEGORIES = 8;
+
+  protected readonly visibleCategories = computed(() =>
+    this.categories().slice(0, SiteHeaderComponent.VISIBLE_NAV_CATEGORIES)
+  );
+
+  protected readonly moreCategories = computed(() =>
+    this.categories().slice(SiteHeaderComponent.VISIBLE_NAV_CATEGORIES)
+  );
 
   protected searchTerm = '';
   protected readonly scrolled = signal(false);
@@ -327,6 +413,15 @@ export class SiteHeaderComponent {
   @HostListener('window:scroll')
   protected onScroll(): void {
     this.scrolled.set(window.scrollY > 120);
+  }
+
+  /** Close the "আরও" menu when clicking anywhere outside it. */
+  @HostListener('document:click', ['$event'])
+  protected onDocumentClick(event: Event): void {
+    const open = this.host.nativeElement.querySelector('details.np-header__more[open]');
+    if (open && !open.contains(event.target as Node)) {
+      open.removeAttribute('open');
+    }
   }
 
   protected submitSearch(): void {

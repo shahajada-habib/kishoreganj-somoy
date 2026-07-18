@@ -78,6 +78,15 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 240ms ease;
+    }
+
+    /* Subtle zoom alongside the card's existing shadow + lift on hover. */
+    .np-news-card:hover .np-news-card__media img { transform: scale(1.04); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .np-news-card__media img { transition: none; }
+      .np-news-card:hover .np-news-card__media img { transform: none; }
     }
 
     /* Body grows to fill the remaining card height so every card in a row
