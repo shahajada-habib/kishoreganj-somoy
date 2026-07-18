@@ -4,11 +4,9 @@
    single column on mobile, matching Design_Mobile_View.
    ===================================================================== */
 
-/* The host carries .np-app-surface; make it fill the viewport so the
-   themed background covers short pages too. */
+/* Themed background comes from the app shell's .np-app-surface wrapper. */
 :host {
   display: block;
-  min-height: 100vh;
 }
 
 .np-home {

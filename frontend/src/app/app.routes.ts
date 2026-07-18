@@ -26,11 +26,18 @@ export const routes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./public/pages/home/home.component').then((m) => m.HomeComponent)
+    loadComponent: () => import('./public/pages/home-v2/home-v2.component').then((m) => m.HomeV2Component)
   },
   {
+    // Old address of the redesigned homepage, kept so bookmarks survive.
     path: 'v2',
-    loadComponent: () => import('./public/pages/home-v2/home-v2.component').then((m) => m.HomeV2Component)
+    redirectTo: '',
+    pathMatch: 'full'
+  },
+  {
+    // Pre-redesign homepage, parked for side-by-side comparison.
+    path: 'legacy-home',
+    loadComponent: () => import('./public/pages/home/home.component').then((m) => m.HomeComponent)
   },
   {
     path: 'style-guide',

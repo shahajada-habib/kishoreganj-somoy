@@ -1,46 +1,45 @@
-<section class="page news-page">
-  <div class="page-heading">
-    <span>সংবাদ বিভাগ</span>
-    <h1>{{ categoryTitle() }}</h1>
-    <p>কিশোরগঞ্জ সময়ে প্রকাশিত এই বিভাগের সর্বশেষ খবরগুলো দেখুন।</p>
-  </div>
+<section class="np-container np-category-page">
+  <np-section-header [title]="title()" eyebrow="সংবাদ বিভাগ" seeAllLabel="সর্বশেষ" seeAllLink="/news" />
 
-  @if (isLoading()) {
-    <div class="news-grid">
-      @for (_ of skeletonCards; track $index) {
-        <article class="news-card skeleton-list-card">
-          <div class="skeleton-box skeleton-list-image"></div>
-          <div>
-            <span class="skeleton-line skeleton-label"></span>
-            <span class="skeleton-line skeleton-heading"></span>
-            <span class="skeleton-line skeleton-heading short"></span>
-            <span class="skeleton-line skeleton-copy"></span>
-            <span class="skeleton-line skeleton-meta"></span>
-          </div>
-        </article>
+  @if (loading()) {
+    <div class="np-category-page__grid" aria-hidden="true">
+      @for (card of skeletonCards; track $index) {
+        <div class="np-skeleton-card"></div>
       }
     </div>
-  } @else if (hasNews()) {
-    <div class="news-grid">
-      @for (item of news(); track item.slug) {
-        <article class="news-card">
-          <img [src]="item.image" [alt]="item.title">
-          <div>
-            <a class="category-link" [routerLink]="['/category', item.category]">{{ item.category }}</a>
-            <h2>
-              <a [routerLink]="['/news', item.slug]">{{ item.title }}</a>
-            </h2>
-            <p>{{ item.summary }}</p>
-            <time>{{ item.time }} | {{ item.readingTime }} | {{ item.viewLabel }}</time>
-          </div>
-        </article>
-      }
+  } @else if (lead()) {
+    <div class="np-category-page__lead">
+      <np-news-card
+        variant="featured"
+        [title]="lead()!.title"
+        [href]="lead()!.href"
+        [imageUrl]="lead()!.imageUrl"
+        [imageAlt]="lead()!.imageAlt"
+        [excerpt]="lead()!.excerpt"
+        [categoryLabel]="lead()!.categoryName"
+        [categoryKey]="lead()!.categoryKey"
+        [author]="lead()!.author"
+        [date]="lead()!.publishDate"
+        [readTime]="lead()!.readTime" />
     </div>
+
+    @if (rest().length) {
+      <div class="np-category-page__grid">
+        @for (story of rest(); track story.id) {
+          <np-news-card
+            [title]="story.title"
+            [href]="story.href"
+            [imageUrl]="story.imageUrl"
+            [imageAlt]="story.imageAlt"
+            [excerpt]="story.excerpt"
+            [categoryLabel]="story.categoryName"
+            [categoryKey]="story.categoryKey"
+            [author]="story.author"
+            [date]="story.publishDate" />
+        }
+      </div>
+    }
   } @else {
-    <div class="news-empty-state">
-      <span aria-hidden="true"></span>
-      <strong>এই মুহূর্তে কোনো সংবাদ নেই</strong>
-      <p>এই বিভাগে নতুন সংবাদ প্রকাশ হলে এখানে দেখা যাবে।</p>
-    </div>
+    <p class="np-category-page__empty">এই বিভাগে নতুন সংবাদ প্রকাশ হলে এখানে দেখা যাবে।</p>
   }
 </section>

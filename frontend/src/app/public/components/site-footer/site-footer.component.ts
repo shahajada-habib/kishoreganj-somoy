@@ -16,7 +16,7 @@ import { NpCategory } from '../../services/public-news.service';
     <footer class="np-footer">
       <div class="np-container np-footer__main">
         <section class="np-footer__brand">
-          <a class="np-footer__brand-link" [routerLink]="['/v2']">
+          <a class="np-footer__brand-link" [routerLink]="['/']">
             <img src="/assets/brand/logo.svg" alt="" width="48" height="48" aria-hidden="true">
             <span>
               <strong>কিশোরগঞ্জ সময়</strong>
@@ -83,7 +83,7 @@ import { NpCategory } from '../../services/public-news.service';
         <div class="np-container np-footer__categories">
           <h2 class="np-footer__heading">সব বিভাগ</h2>
           <nav class="np-footer__category-links" aria-label="সব বিভাগ">
-            <a [routerLink]="['/v2']">প্রচ্ছদ</a>
+            <a [routerLink]="['/']">প্রচ্ছদ</a>
             <a routerLink="/news">সর্বশেষ</a>
             @for (category of categories(); track category.id) {
               <a [routerLink]="['/category', category.name]">{{ category.name }}</a>

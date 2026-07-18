@@ -10,8 +10,9 @@ const NEWS_URL = `${environment.apiBaseUrl}/api/public/news`;
 const CATEGORIES_URL = `${environment.apiBaseUrl}/api/public/categories/active`;
 const BREAKING_URL = `${environment.apiBaseUrl}/api/public/breaking-news/active`;
 
-/** How many published stories the homepage pulls in one go. */
-const HOME_FEED_SIZE = 60;
+/** How many published stories the homepage pulls in one go. Must cover a
+ * hero (19) plus up to 9 stories for each of the ~20 category sections. */
+const HOME_FEED_SIZE = 200;
 
 export interface NpCategory {
   id: number;

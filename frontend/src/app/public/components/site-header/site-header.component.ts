@@ -2,6 +2,7 @@ import { Component, HostListener, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
+import { AuthService } from '../../../auth/auth.service';
 import { buildPublicDateLine } from '../../../shared/bangla-date.util';
 import { NpCategory } from '../../services/public-news.service';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
@@ -33,7 +34,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             </span>
           </div>
 
-          <a class="np-header__brand" [routerLink]="['/v2']">
+          <a class="np-header__brand" [routerLink]="['/']">
             <img src="/assets/brand/logo.svg" alt="" width="46" height="46" aria-hidden="true">
             <span class="np-header__brand-text">
               <strong>কিশোরগঞ্জ সময়</strong>
@@ -55,19 +56,24 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
               </button>
             </form>
             <np-theme-toggle />
+            @if (auth.isAuthenticated()) {
+              <a class="np-header__account" routerLink="/admin">CMS →</a>
+            } @else {
+              <a class="np-header__account" routerLink="/login">লগইন</a>
+            }
           </div>
         </div>
       </div>
 
       <nav class="np-header__nav" aria-label="সংবাদ বিভাগ">
         <div class="np-container np-header__nav-inner">
-          <a class="np-header__brand-mini" [routerLink]="['/v2']" aria-hidden="true" tabindex="-1">
+          <a class="np-header__brand-mini" [routerLink]="['/']" aria-hidden="true" tabindex="-1">
             <img src="/assets/brand/logo.svg" alt="" width="28" height="28">
             <strong>কিশোরগঞ্জ সময়</strong>
           </a>
 
           <div class="np-header__nav-links">
-            <a [routerLink]="['/v2']" routerLinkActive="np-header__nav-link--active"
+            <a [routerLink]="['/']" routerLinkActive="np-header__nav-link--active"
                [routerLinkActiveOptions]="{ exact: true }" class="np-header__nav-link">প্রচ্ছদ</a>
             <a routerLink="/news" routerLinkActive="np-header__nav-link--active" class="np-header__nav-link">সর্বশেষ</a>
             @for (category of categories(); track category.id) {
@@ -199,6 +205,18 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
     .np-header__search button:hover { background: var(--np-brand-dark); }
 
+    .np-header__account {
+      flex: 0 0 auto;
+      font-family: var(--np-font-ui);
+      font-size: var(--np-size-caption);
+      font-weight: var(--np-weight-semibold);
+      color: var(--np-link);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .np-header__account:hover { color: var(--np-link-hover); text-decoration: underline; }
+
     /* -------- nav row (sticky) -------- */
     .np-header__nav {
       position: sticky;
@@ -292,6 +310,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 })
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
+  protected readonly auth = inject(AuthService);
 
   readonly categories = input<NpCategory[]>([]);
 

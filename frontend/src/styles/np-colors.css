@@ -110,4 +110,18 @@
   background: var(--np-bg-primary);
   color: var(--np-text-primary);
   font-family: var(--np-font-body);
+
+  /* Legacy-token bridge: pages that still style with the old --color-*
+     semantic tokens become theme-aware automatically when rendered inside
+     the design-system surface. Admin renders outside this class, so its
+     colours are untouched. */
+  --color-primary: var(--np-brand);
+  --color-primary-dark: var(--np-brand-dark);
+  --color-text: var(--np-text-primary);
+  --color-text-secondary: var(--np-text-secondary);
+  --color-muted: var(--np-text-muted);
+  --color-border: var(--np-border);
+  --color-background: var(--np-bg-primary);
+  --color-surface: var(--np-bg-elevated);
+  --color-surface-soft: var(--np-bg-subtle);
 }
