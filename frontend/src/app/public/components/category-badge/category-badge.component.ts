@@ -1,20 +1,33 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+/** Category slugs that carry a colour in the family palette (np-colors.css). */
 export type NpCategoryKey =
   | 'national'
   | 'politics'
   | 'international'
+  | 'capital'
   | 'sports'
+  | 'campus-politics'
   | 'entertainment'
+  | 'literature'
   | 'economy'
+  | 'job-news'
+  | 'agriculture-environment'
+  | 'religion'
   | 'technology'
-  | 'opinion';
+  | 'education'
+  | 'law-court'
+  | 'crimes'
+  | 'opinion'
+  | 'interview'
+  | 'feature'
+  | 'tips-tutorial';
 
 /**
- * Category label pill. Colour comes from the --np-cat-* token palette,
- * picked by the `category` key via a data attribute. Renders as a router
- * link when `link` is provided, otherwise a plain span.
+ * Category label pill. Colour comes from the family palette via the
+ * [data-category] mapping in np-colors.css (--np-badge-bg/-text). Renders
+ * as a router link when `link` is provided, otherwise a plain span.
  */
 @Component({
   selector: 'np-category-badge',
@@ -40,22 +53,14 @@ export type NpCategoryKey =
       letter-spacing: 0.01em;
       text-decoration: none;
       white-space: nowrap;
-      /* Neutral fallback when no/unknown category key */
-      background: var(--np-bg-subtle);
-      color: var(--np-text-secondary);
+      /* Family colour comes from the [data-category] mapping in
+         np-colors.css; the fallbacks cover an unknown/blank category. */
+      background: var(--np-badge-bg, var(--np-bg-subtle));
+      color: var(--np-badge-text, var(--np-text-secondary));
       transition: filter 160ms ease;
     }
 
     a.np-category-badge:hover { filter: brightness(0.96); }
-
-    .np-category-badge[data-category="national"]      { background: var(--np-cat-national-bg);      color: var(--np-cat-national-text); }
-    .np-category-badge[data-category="politics"]      { background: var(--np-cat-politics-bg);      color: var(--np-cat-politics-text); }
-    .np-category-badge[data-category="international"] { background: var(--np-cat-international-bg); color: var(--np-cat-international-text); }
-    .np-category-badge[data-category="sports"]        { background: var(--np-cat-sports-bg);        color: var(--np-cat-sports-text); }
-    .np-category-badge[data-category="entertainment"] { background: var(--np-cat-entertainment-bg); color: var(--np-cat-entertainment-text); }
-    .np-category-badge[data-category="economy"]       { background: var(--np-cat-economy-bg);       color: var(--np-cat-economy-text); }
-    .np-category-badge[data-category="technology"]    { background: var(--np-cat-technology-bg);    color: var(--np-cat-technology-text); }
-    .np-category-badge[data-category="opinion"]       { background: var(--np-cat-opinion-bg);       color: var(--np-cat-opinion-text); }
   `]
 })
 export class CategoryBadgeComponent {

@@ -141,7 +141,7 @@
 
   <!-- ============ Category sections ============ -->
   @for (section of sections(); track section.name) {
-    <section class="np-home__section" [attr.aria-label]="section.name">
+    <section class="np-home__section" [attr.aria-label]="section.name" [attr.data-category]="section.slug">
       <np-section-header [title]="section.name" seeAllLabel="সব দেখুন" [seeAllLink]="section.link" />
 
       <div class="np-category">

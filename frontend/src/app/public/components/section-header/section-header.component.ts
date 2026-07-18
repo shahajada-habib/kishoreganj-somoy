@@ -59,7 +59,8 @@ import { RouterLink } from '@angular/router';
       color: var(--np-text-primary);
     }
 
-    /* Brand accent bar */
+    /* Accent bar: picks up the category family colour from an ancestor's
+       [data-category] (--np-badge-accent), falling back to the brand. */
     .np-section-header__title::before {
       content: "";
       position: absolute;
@@ -68,7 +69,7 @@ import { RouterLink } from '@angular/router';
       bottom: 0.15em;
       width: 4px;
       border-radius: var(--np-radius-pill);
-      background: var(--np-brand);
+      background: var(--np-badge-accent, var(--np-brand));
     }
 
     .np-section-header__link {

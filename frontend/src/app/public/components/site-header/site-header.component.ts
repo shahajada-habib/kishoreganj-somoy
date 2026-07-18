@@ -78,6 +78,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             <a routerLink="/news" routerLinkActive="np-header__nav-link--active" class="np-header__nav-link">সর্বশেষ</a>
             @for (category of visibleCategories(); track category.id) {
               <a class="np-header__nav-link"
+                 [attr.data-category]="category.slug"
                  [routerLink]="['/category', category.name]"
                  routerLinkActive="np-header__nav-link--active">{{ category.name }}</a>
             }
@@ -93,6 +94,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
                 @for (category of moreCategories(); track category.id) {
                   <a class="np-header__more-link"
                      role="menuitem"
+                     [attr.data-category]="category.slug"
                      [routerLink]="['/category', category.name]"
                      routerLinkActive="np-header__more-link--active"
                      (click)="moreMenu.open = false">{{ category.name }}</a>
@@ -299,9 +301,11 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
     .np-header__nav-link:hover { color: var(--np-brand); }
 
+    /* Active link tints to the category's family colour (falls back to
+       brand for প্রচ্ছদ / সর্বশেষ / আমাদের টিম, which carry no category). */
     .np-header__nav-link--active {
-      color: var(--np-brand);
-      border-bottom-color: var(--np-brand);
+      color: var(--np-badge-accent, var(--np-brand));
+      border-bottom-color: var(--np-badge-accent, var(--np-brand));
     }
 
     /* -------- "আরও" overflow menu -------- */
@@ -355,7 +359,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       color: var(--np-brand);
     }
 
-    .np-header__more-link--active { color: var(--np-brand); }
+    .np-header__more-link--active { color: var(--np-badge-accent, var(--np-brand)); }
 
     @media (max-width: 640px) {
       .np-header__more-menu { grid-template-columns: 1fr; right: -8px; }

@@ -1,4 +1,4 @@
-<section class="np-container np-category-page">
+<section class="np-container np-category-page" [attr.data-category]="slug()">
   <np-section-header [title]="title()" eyebrow="সংবাদ বিভাগ" seeAllLabel="সর্বশেষ" seeAllLink="/news" />
 
   @if (loading()) {

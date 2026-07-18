@@ -41,16 +41,28 @@ export interface NpStory {
   breaking: boolean;
 }
 
-/** Category slugs that have a badge colour in the --np-cat-* palette. */
+/** Category slugs that carry a family colour (see np-colors.css). */
 const BADGE_KEYS: readonly NpCategoryKey[] = [
   'national',
   'politics',
   'international',
+  'capital',
   'sports',
+  'campus-politics',
   'entertainment',
+  'literature',
   'economy',
+  'job-news',
+  'agriculture-environment',
+  'religion',
   'technology',
-  'opinion'
+  'education',
+  'law-court',
+  'crimes',
+  'opinion',
+  'interview',
+  'feature',
+  'tips-tutorial'
 ];
 
 /**

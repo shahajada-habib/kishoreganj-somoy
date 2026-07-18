@@ -35,6 +35,11 @@ export class CategoryComponent implements OnInit {
 
   protected readonly title = computed(() => this.name() || 'সংবাদ বিভাগ');
 
+  /** Slug of the current category, for the family-colour accent. */
+  protected readonly slug = computed(
+    () => this.feed.categories().find((category) => category.name === this.name())?.slug ?? ''
+  );
+
   protected readonly stories = computed<NpStory[]>(() =>
     this.feed.stories().filter((story) => story.categoryName === this.name())
   );

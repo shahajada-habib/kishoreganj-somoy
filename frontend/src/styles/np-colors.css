@@ -47,15 +47,24 @@
   --np-shadow-md: 0 4px 12px rgba(26, 20, 22, 0.08), 0 2px 4px rgba(26, 20, 22, 0.06);
   --np-shadow-lg: 0 12px 28px rgba(26, 20, 22, 0.12), 0 4px 10px rgba(26, 20, 22, 0.08);
 
-  /* Category badge palette (bg + text) */
-  --np-cat-national-bg: #fbe9ec;   --np-cat-national-text: #8b1e3f;
-  --np-cat-politics-bg: #e9eefb;   --np-cat-politics-text: #1e3a8b;
-  --np-cat-international-bg: #e7f3ee; --np-cat-international-text: #137047;
-  --np-cat-sports-bg: #fef0d9;     --np-cat-sports-text: #9a5b00;
-  --np-cat-entertainment-bg: #f6e9fb; --np-cat-entertainment-text: #6b2c8b;
-  --np-cat-economy-bg: #e6f4f4;    --np-cat-economy-text: #0f6b6b;
-  --np-cat-technology-bg: #eceef2; --np-cat-technology-text: #37475c;
-  --np-cat-opinion-bg: #faf0e0;    --np-cat-opinion-text: #8a5a1a;
+  /* --------------------------------------------------------------------
+     Category colour system — a curated 10-family palette. Each family has
+     bg (pill fill), text (pill label / on-tint), and accent (mid vivid,
+     used for nav underlines and section-heading bars). Categories map to
+     a family in the [data-category] block below, so the badge pill, the
+     header nav active state, and the category-page heading all pull the
+     same colour from one source.
+     -------------------------------------------------------------------- */
+  --np-fam-maroon-bg: #fbe9ec; --np-fam-maroon-text: #8b1e3f; --np-fam-maroon-accent: #b3243f;
+  --np-fam-blue-bg:   #e7eefc; --np-fam-blue-text:   #1a3a7a; --np-fam-blue-accent:   #2a5db0;
+  --np-fam-teal-bg:   #e0f2ee; --np-fam-teal-text:   #10554a; --np-fam-teal-accent:   #16897a;
+  --np-fam-purple-bg: #f1e8fb; --np-fam-purple-text: #5b2a86; --np-fam-purple-accent: #7a3fb0;
+  --np-fam-amber-bg:  #fbf0dc; --np-fam-amber-text:  #86560f; --np-fam-amber-accent:  #b9801a;
+  --np-fam-green-bg:  #e8f4e0; --np-fam-green-text:  #35651a; --np-fam-green-accent:  #4e9a2e;
+  --np-fam-cyan-bg:   #e0f0f4; --np-fam-cyan-text:   #0f4f5e; --np-fam-cyan-accent:   #1a89a0;
+  --np-fam-slate-bg:  #eaedf1; --np-fam-slate-text:  #334155; --np-fam-slate-accent:  #556173;
+  --np-fam-rose-bg:   #fce8ee; --np-fam-rose-text:   #8a234b; --np-fam-rose-accent:   #c04070;
+  --np-fam-indigo-bg: #eae9fb; --np-fam-indigo-text: #33308a; --np-fam-indigo-accent: #4f4bb0;
 }
 
 /* -------------------------------- Dark mode -------------------------------- */
@@ -93,14 +102,66 @@
   --np-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.4);
   --np-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.45);
 
-  --np-cat-national-bg: #3a1622;   --np-cat-national-text: #f0a6b8;
-  --np-cat-politics-bg: #182444;   --np-cat-politics-text: #a8c0f0;
-  --np-cat-international-bg: #123028; --np-cat-international-text: #6fd0a8;
-  --np-cat-sports-bg: #3a2a12;     --np-cat-sports-text: #e6b866;
-  --np-cat-entertainment-bg: #2e1838; --np-cat-entertainment-text: #d0a6e6;
-  --np-cat-economy-bg: #10302f;    --np-cat-economy-text: #66c7c7;
-  --np-cat-technology-bg: #202634; --np-cat-technology-text: #a6b6cc;
-  --np-cat-opinion-bg: #33260f;    --np-cat-opinion-text: #e0b878;
+  --np-fam-maroon-bg: #3a1622; --np-fam-maroon-text: #f0a6b8; --np-fam-maroon-accent: #d05677;
+  --np-fam-blue-bg:   #182444; --np-fam-blue-text:   #a8c0f0; --np-fam-blue-accent:   #6f8fe0;
+  --np-fam-teal-bg:   #123028; --np-fam-teal-text:   #6fd0a8; --np-fam-teal-accent:   #3fb08a;
+  --np-fam-purple-bg: #2e1838; --np-fam-purple-text: #d0a6e6; --np-fam-purple-accent: #a86fd0;
+  --np-fam-amber-bg:  #3a2a12; --np-fam-amber-text:  #e6b866; --np-fam-amber-accent:  #d09a3f;
+  --np-fam-green-bg:  #16301a; --np-fam-green-text:  #9ad078; --np-fam-green-accent:  #6fb04e;
+  --np-fam-cyan-bg:   #10302f; --np-fam-cyan-text:   #66c7c7; --np-fam-cyan-accent:   #3fa8b0;
+  --np-fam-slate-bg:  #202634; --np-fam-slate-text:  #a6b6cc; --np-fam-slate-accent:  #7f93b0;
+  --np-fam-rose-bg:   #33121f; --np-fam-rose-text:   #e6a6bd; --np-fam-rose-accent:   #d0678f;
+  --np-fam-indigo-bg: #1c1a3a; --np-fam-indigo-text: #b0ace6; --np-fam-indigo-accent: #7a6fd0;
+}
+
+/* --------------------------------------------------------------------
+   Category → family mapping. Any element tagged data-category="<slug>"
+   exposes --np-badge-bg / --np-badge-text / --np-badge-accent, which the
+   badge pill, nav active underline, and section-heading bar consume.
+   Custom properties inherit through Angular's emulated encapsulation, so
+   tagging an ancestor is enough. Main 5 + economy/jobs get logical vivid
+   hues; the rest are paired across the remaining families without
+   repeating a hue for adjacent categories.
+   -------------------------------------------------------------------- */
+[data-category="national"],
+[data-category="politics"] {
+  --np-badge-bg: var(--np-fam-maroon-bg); --np-badge-text: var(--np-fam-maroon-text); --np-badge-accent: var(--np-fam-maroon-accent);
+}
+[data-category="international"],
+[data-category="capital"] {
+  --np-badge-bg: var(--np-fam-blue-bg); --np-badge-text: var(--np-fam-blue-text); --np-badge-accent: var(--np-fam-blue-accent);
+}
+[data-category="sports"],
+[data-category="campus-politics"] {
+  --np-badge-bg: var(--np-fam-teal-bg); --np-badge-text: var(--np-fam-teal-text); --np-badge-accent: var(--np-fam-teal-accent);
+}
+[data-category="entertainment"],
+[data-category="literature"] {
+  --np-badge-bg: var(--np-fam-purple-bg); --np-badge-text: var(--np-fam-purple-text); --np-badge-accent: var(--np-fam-purple-accent);
+}
+[data-category="economy"],
+[data-category="job-news"] {
+  --np-badge-bg: var(--np-fam-amber-bg); --np-badge-text: var(--np-fam-amber-text); --np-badge-accent: var(--np-fam-amber-accent);
+}
+[data-category="agriculture-environment"],
+[data-category="religion"] {
+  --np-badge-bg: var(--np-fam-green-bg); --np-badge-text: var(--np-fam-green-text); --np-badge-accent: var(--np-fam-green-accent);
+}
+[data-category="technology"],
+[data-category="education"] {
+  --np-badge-bg: var(--np-fam-cyan-bg); --np-badge-text: var(--np-fam-cyan-text); --np-badge-accent: var(--np-fam-cyan-accent);
+}
+[data-category="law-court"],
+[data-category="crimes"] {
+  --np-badge-bg: var(--np-fam-slate-bg); --np-badge-text: var(--np-fam-slate-text); --np-badge-accent: var(--np-fam-slate-accent);
+}
+[data-category="opinion"],
+[data-category="interview"] {
+  --np-badge-bg: var(--np-fam-rose-bg); --np-badge-text: var(--np-fam-rose-text); --np-badge-accent: var(--np-fam-rose-accent);
+}
+[data-category="feature"],
+[data-category="tips-tutorial"] {
+  --np-badge-bg: var(--np-fam-indigo-bg); --np-badge-text: var(--np-fam-indigo-text); --np-badge-accent: var(--np-fam-indigo-accent);
 }
 
 /* Optional page-surface helper: opt-in only (used by new public pages /

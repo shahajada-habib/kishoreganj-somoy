@@ -9,6 +9,7 @@ import { NpStory, PublicNewsService } from '../../services/public-news.service';
 /** A category block: heading plus the stories the wireframe lays out. */
 interface NpCategorySection {
   name: string;
+  slug: string;
   link: string;
   lead: NpStory | null;
   left: NpStory[];
@@ -70,6 +71,7 @@ export class HomeV2Component implements OnInit {
 
         return {
           name: category.name,
+          slug: category.slug,
           link: `/category/${category.name}`,
           lead: own[0] ?? null,
           left: own.slice(1, 5),
