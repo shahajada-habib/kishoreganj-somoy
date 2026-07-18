@@ -18,7 +18,7 @@ interface NpCategorySection {
 }
 
 /** Categories shown on the homepage, in wireframe order. */
-const HOME_SECTION_SLUGS = ['national', 'politics', 'international'];
+const HOME_SECTION_SLUGS = ['national', 'politics', 'international', 'sports', 'entertainment'];
 
 /**
  * Public homepage, built to the client's Design_PC_View / Design_Mobile_View

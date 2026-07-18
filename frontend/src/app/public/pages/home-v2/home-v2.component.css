@@ -44,9 +44,12 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--np-space-4);
+  align-items: stretch;
 }
 
-.np-hero__lead { grid-column: span 2; }
+/* Flex wrapper so the featured card fills the stretched cell height. */
+.np-hero__lead { grid-column: span 2; display: flex; }
+.np-hero__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
 
 /* ---------- Hero rows 2-3: six cards + caption-only aside ---------- */
 .np-hero__mid {
@@ -60,6 +63,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--np-space-4);
+  align-items: stretch;
 }
 
 .np-hero__aside {
@@ -99,6 +103,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--np-space-4);
   margin-top: var(--np-space-4);
+  align-items: stretch;
 }
 
 /* ---------- Most read: horizontal scroller ---------- */
@@ -111,9 +116,12 @@
   scroll-snap-type: x mandatory;
   padding-bottom: var(--np-space-2);
   scrollbar-width: thin;
+  align-items: stretch;
 }
 
-.np-scroller__item { scroll-snap-align: start; }
+/* Flex so the card fills the stretched track height (equal-height row). */
+.np-scroller__item { scroll-snap-align: start; display: flex; }
+.np-scroller__item > np-news-card { flex: 1 1 auto; min-width: 0; }
 
 /* ---------- Category section: lead + two lists ---------- */
 .np-category {

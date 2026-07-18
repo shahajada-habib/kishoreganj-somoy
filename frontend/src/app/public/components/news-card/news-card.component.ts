@@ -40,9 +40,18 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
     </article>
   `,
   styles: [`
+    /* The host is the grid/flex item. Make it fill the stretched cell so
+       the card inside can grow to the row height -- otherwise a shorter
+       headline leaves a shorter card and the row looks ragged. */
+    :host {
+      display: block;
+      height: 100%;
+    }
+
     .np-news-card {
       display: flex;
       flex-direction: column;
+      height: 100%;
       background: var(--np-bg-elevated);
       border: 1px solid var(--np-border);
       border-radius: var(--np-radius-lg);
@@ -58,6 +67,7 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
 
     .np-news-card__media {
       display: block;
+      flex: 0 0 auto;
       aspect-ratio: 16 / 9;
       overflow: hidden;
       background: var(--np-bg-subtle);
@@ -70,10 +80,14 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
       display: block;
     }
 
+    /* Body grows to fill the remaining card height so every card in a row
+       ends at the same bottom edge regardless of title length. */
     .np-news-card__body {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      flex: 1 1 auto;
+      min-height: 0;
       gap: var(--np-space-2);
       padding: var(--np-space-4);
     }
@@ -84,6 +98,11 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
       font-size: var(--np-size-h3);
       font-weight: var(--np-weight-semibold);
       line-height: var(--np-leading-snug);
+      /* Clamp long headlines so a runaway title cannot blow out the row. */
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .np-news-card__title a {
@@ -105,6 +124,9 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
       overflow: hidden;
     }
 
+    /* Anchor the byline to the bottom of the grown body. */
+    .np-news-card__body > np-byline { margin-top: auto; }
+
     /* -------- featured -------- */
     .np-news-card[data-variant="featured"] .np-news-card__media { aspect-ratio: 21 / 9; }
     .np-news-card[data-variant="featured"] .np-news-card__body { padding: var(--np-space-5); gap: var(--np-space-3); }
@@ -115,20 +137,34 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
     .np-news-card[data-variant="horizontal"] { flex-direction: row; }
     .np-news-card[data-variant="horizontal"] .np-news-card__media {
       flex: 0 0 42%;
-      aspect-ratio: 4 / 3;
+      align-self: stretch;
+      /* Let the media fill the card height instead of a fixed ratio so
+         paired cards with different title lengths still line up. */
+      aspect-ratio: auto;
+      min-height: 100%;
     }
     .np-news-card[data-variant="horizontal"] .np-news-card__body { flex: 1 1 auto; justify-content: center; }
+    .np-news-card[data-variant="horizontal"] .np-news-card__body > np-byline { margin-top: var(--np-space-2); }
 
     @media (max-width: 640px) {
       .np-news-card[data-variant="horizontal"] { flex-direction: column; }
-      .np-news-card[data-variant="horizontal"] .np-news-card__media { flex-basis: auto; aspect-ratio: 16 / 9; }
+      .np-news-card[data-variant="horizontal"] .np-news-card__media {
+        flex-basis: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+      }
+      .np-news-card[data-variant="horizontal"] .np-news-card__body { justify-content: flex-start; }
     }
 
     /* -------- compact (no image) -------- */
     .np-news-card[data-variant="compact"] { background: transparent; border: 0; border-radius: 0; }
     .np-news-card[data-variant="compact"]:hover { box-shadow: none; transform: none; }
     .np-news-card[data-variant="compact"] .np-news-card__body { padding: var(--np-space-3) 0; gap: var(--np-space-1); }
-    .np-news-card[data-variant="compact"] .np-news-card__title { font-size: var(--np-size-body-lg); }
+    .np-news-card[data-variant="compact"] .np-news-card__title {
+      font-size: var(--np-size-body-lg);
+      -webkit-line-clamp: 2;
+    }
+    .np-news-card[data-variant="compact"] .np-news-card__body > np-byline { margin-top: var(--np-space-1); }
   `]
 })
 export class NewsCardComponent {
