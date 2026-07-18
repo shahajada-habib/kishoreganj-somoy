@@ -34,6 +34,7 @@ export interface NpStory {
   imageUrl: string;
   imageAlt: string;
   author: string;
+  authorLink: string | null;
   publishDate: string;
   readTime: number | null;
   viewCount: number;
@@ -155,6 +156,9 @@ export class PublicNewsService {
       imageUrl: news.imageUrl || '',
       imageAlt: news.imageAlt || news.title,
       author: news.authorDisplayName || news.reporterName || 'কিশোরগঞ্জ সময়',
+      // Links to the public journalist profile only when the story has a
+      // real author account; generic reporter bylines stay plain text.
+      authorLink: news.authorUsername ? `/journalist/${encodeURIComponent(news.authorUsername)}` : null,
       publishDate: news.publishDate || news.createdAt || '',
       readTime: this.toReadTime(news),
       viewCount: news.viewCount ?? 0,

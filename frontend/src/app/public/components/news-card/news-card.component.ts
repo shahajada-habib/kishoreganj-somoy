@@ -44,7 +44,7 @@ const NP_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
         @if (excerpt() && variant() !== 'compact' && variant() !== 'line') {
           <p class="np-news-card__excerpt">{{ excerpt() }}</p>
         }
-        <np-byline [author]="author()" [date]="date()" [readTime]="readTime()" />
+        <np-byline [author]="author()" [authorLink]="authorLink()" [date]="date()" [readTime]="readTime()" />
       </div>
     </article>
   `,
@@ -233,6 +233,7 @@ export class NewsCardComponent {
   readonly categoryKey = input<NpCategoryKey | ''>('');
   readonly categoryLink = input<string | unknown[] | null>(null);
   readonly author = input<string>('কিশোরগঞ্জ সময়');
+  readonly authorLink = input<string | unknown[] | null>(null);
   readonly date = input<string>('');
   readonly readTime = input<number | null>(null);
   readonly excerpt = input<string>('');
