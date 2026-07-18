@@ -1,10 +1,13 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { BylineComponent } from '../byline/byline.component';
 import { CategoryBadgeComponent, NpCategoryKey } from '../category-badge/category-badge.component';
 
-export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact';
+export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact' | 'line';
+
+/** Branded fallback shown when a story has no image or the image fails. */
+const NP_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
 
 /**
  * News teaser card. Composes CategoryBadge + Byline. Layout is driven by
@@ -13,6 +16,12 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
  *  - featured:   large hero-style card (bigger title, taller media)
  *  - horizontal: image beside content (collapses to column on mobile)
  *  - compact:    text-only list row (no image)
+ *  - line:       borderless list row — small thumbnail + 2-line headline +
+ *                meta, separated by a thin bottom divider (no box chrome)
+ *
+ * Any variant with an image falls back to a branded placeholder when the
+ * story has no image or the image fails to load, so cards never render a
+ * blank or broken-image slot.
  */
 @Component({
   selector: 'np-news-card',
@@ -20,9 +29,9 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
   imports: [RouterLink, CategoryBadgeComponent, BylineComponent],
   template: `
     <article class="np-news-card" [attr.data-variant]="variant()">
-      @if (imageUrl() && variant() !== 'compact') {
+      @if (variant() !== 'compact') {
         <a class="np-news-card__media" [routerLink]="href()" tabindex="-1" aria-hidden="true">
-          <img [src]="imageUrl()" [alt]="imageAlt()" loading="lazy">
+          <img [src]="resolvedImage()" [alt]="imageAlt()" loading="lazy" (error)="onImageError()">
         </a>
       }
       <div class="np-news-card__body">
@@ -32,7 +41,7 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
         <h3 class="np-news-card__title">
           <a [routerLink]="href()">{{ title() }}</a>
         </h3>
-        @if (excerpt() && variant() !== 'compact') {
+        @if (excerpt() && variant() !== 'compact' && variant() !== 'line') {
           <p class="np-news-card__excerpt">{{ excerpt() }}</p>
         }
         <np-byline [author]="author()" [date]="date()" [readTime]="readTime()" />
@@ -174,6 +183,45 @@ export type NpNewsCardVariant = 'default' | 'featured' | 'horizontal' | 'compact
       -webkit-line-clamp: 2;
     }
     .np-news-card[data-variant="compact"] .np-news-card__body > np-byline { margin-top: var(--np-space-1); }
+
+    /* -------- line (borderless list row) -------- */
+    .np-news-card[data-variant="line"] {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--np-space-3);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--np-border);
+      border-radius: 0;
+      padding: var(--np-space-3) 0;
+    }
+    .np-news-card[data-variant="line"]:hover {
+      box-shadow: none;
+      transform: none;
+      border-color: var(--np-border);
+    }
+    .np-news-card[data-variant="line"] .np-news-card__media {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 72px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--np-radius-sm);
+    }
+    .np-news-card[data-variant="line"]:hover .np-news-card__media img { transform: none; }
+    .np-news-card[data-variant="line"] .np-news-card__body {
+      padding: 0;
+      gap: var(--np-space-1);
+      justify-content: flex-start;
+    }
+    .np-news-card[data-variant="line"] .np-news-card__title {
+      font-size: var(--np-size-body);
+      font-weight: var(--np-weight-semibold);
+      -webkit-line-clamp: 2;
+    }
+    .np-news-card[data-variant="line"] .np-news-card__body > np-byline {
+      margin-top: 2px;
+      font-size: var(--np-size-caption);
+    }
   `]
 })
 export class NewsCardComponent {
@@ -189,4 +237,15 @@ export class NewsCardComponent {
   readonly readTime = input<number | null>(null);
   readonly excerpt = input<string>('');
   readonly variant = input<NpNewsCardVariant>('default');
+
+  /** Flips to the placeholder once a real image 404s / fails to decode. */
+  private readonly imageFailed = signal(false);
+
+  protected readonly resolvedImage = computed(() =>
+    this.imageFailed() || !this.imageUrl() ? NP_PLACEHOLDER_IMAGE : this.imageUrl()
+  );
+
+  protected onImageError(): void {
+    this.imageFailed.set(true);
+  }
 }

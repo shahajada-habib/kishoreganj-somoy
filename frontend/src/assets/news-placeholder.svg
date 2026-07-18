@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="কিশোরগঞ্জ সময়">
+  <rect width="320" height="180" fill="#f2ede4"/>
+  <rect x="0" y="0" width="320" height="180" fill="url(#np-ph-grad)" opacity="0.5"/>
+  <defs>
+    <linearGradient id="np-ph-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ef"/>
+      <stop offset="1" stop-color="#e9e0d3"/>
+    </linearGradient>
+  </defs>
+  <rect x="132" y="58" width="56" height="56" rx="12" fill="#8B1E3F"/>
+  <text x="160" y="99" text-anchor="middle" font-family="'Noto Sans Bengali','Hind Siliguri',sans-serif" font-size="34" font-weight="700" fill="#ffffff">ক</text>
+  <text x="160" y="140" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="13" font-weight="600" fill="#8a7f70">কিশোরগঞ্জ সময়</text>
+</svg>
