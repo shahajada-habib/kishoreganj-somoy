@@ -121,6 +121,57 @@
 .np-scroller__item { scroll-snap-align: start; display: flex; }
 .np-scroller__item > np-news-card { flex: 1 1 auto; min-width: 0; }
 
+/* Most read as line-variant cards: wider fixed columns, a rank number, and
+   no bottom divider (they sit side by side, not stacked). */
+.np-scroller--line { grid-auto-columns: minmax(300px, 1fr); align-items: center; }
+.np-scroller--line .np-scroller__item { align-items: center; gap: var(--np-space-2); }
+.np-scroller--line .np-rank {
+  flex: 0 0 auto;
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h2);
+  font-weight: var(--np-weight-bold);
+  line-height: 1;
+  color: var(--np-border-strong);
+  min-width: 1.2em;
+  text-align: center;
+}
+.np-scroller--line .np-scroller__item :is(np-news-card) { min-width: 0; }
+.np-scroller--line .np-scroller__item ::ng-deep .np-news-card[data-variant="line"] { border-bottom: 0; padding-block: 0; }
+
+/* ---------- Combined mini-grid: Interview/Literature/Feature/Tips ---------- */
+.np-quad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--np-space-4);
+  align-items: start;
+}
+
+.np-quad__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-2);
+}
+
+.np-quad__heading {
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-body-lg);
+  font-weight: var(--np-weight-bold);
+  color: var(--np-text-primary);
+  text-decoration: none;
+  padding-bottom: var(--np-space-2);
+  border-bottom: 2px solid var(--np-badge-accent, var(--np-brand));
+}
+
+.np-quad__heading:hover { color: var(--np-badge-accent, var(--np-brand)); }
+
+/* ---------- Compact list sections (line variant, multi-column) ---------- */
+.np-list-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--np-space-5);
+  align-items: start;
+}
+
 /* ---------- Category section: lead + two lists ---------- */
 .np-category {
   display: grid;
@@ -171,6 +222,9 @@
   .np-category__lead { grid-column: span 2; }
 
   .np-hero__skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .np-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .np-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--np-space-4); }
 }
 
 /* ---------- Mobile: single column throughout ---------- */
@@ -181,10 +235,13 @@
   .np-hero__grid,
   .np-hero__rows,
   .np-category,
-  .np-hero__skeleton { grid-template-columns: 1fr; }
+  .np-hero__skeleton,
+  .np-quad,
+  .np-list-grid { grid-template-columns: 1fr; }
 
   .np-hero__lead,
   .np-category__lead { grid-column: auto; }
 
   .np-scroller { grid-auto-columns: minmax(78%, 1fr); }
+  .np-scroller--line { grid-auto-columns: minmax(85%, 1fr); }
 }
