@@ -21,10 +21,13 @@ public class PublicNewsController {
 
     private final NewsService newsService;
     private final ReactionService reactionService;
+    private final PublicViewService publicViewService;
 
-    public PublicNewsController(NewsService newsService, ReactionService reactionService) {
+    public PublicNewsController(NewsService newsService, ReactionService reactionService,
+            PublicViewService publicViewService) {
         this.newsService = newsService;
         this.reactionService = reactionService;
+        this.publicViewService = publicViewService;
     }
 
     @GetMapping
@@ -55,5 +58,19 @@ public class PublicNewsController {
             @RequestBody ReactionRequestDto request,
             HttpServletRequest servletRequest) {
         return reactionService.react(newsId, request, servletRequest);
+    }
+
+    /**
+     * Records an anonymous read. Debounced per client IP + article for an
+     * hour, so reloads do not inflate the count. Returns 204 on success,
+     * 404 if the article is not a published/visible story.
+     */
+    @PostMapping("/{newsId}/view")
+    public ResponseEntity<Void> recordView(
+            @PathVariable Long newsId,
+            HttpServletRequest servletRequest) {
+        return publicViewService.recordView(newsId, servletRequest)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
