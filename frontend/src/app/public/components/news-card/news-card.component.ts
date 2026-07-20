@@ -142,8 +142,11 @@ const NP_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
       overflow: hidden;
     }
 
-    /* Anchor the byline to the bottom of the grown body. */
-    .np-news-card__body > np-byline { margin-top: auto; }
+    /* Byline sits just under the content, not pushed to the bottom of a
+       stretched card -- a mid-card gap looks broken when there is no
+       excerpt. Equal row heights still come from the grid stretch; any
+       slack now falls at the card's bottom edge instead. */
+    .np-news-card__body > np-byline { margin-top: var(--np-space-2); }
 
     /* -------- featured -------- */
     .np-news-card[data-variant="featured"] .np-news-card__media { aspect-ratio: 21 / 9; }
@@ -216,11 +219,25 @@ const NP_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
     .np-news-card[data-variant="line"] .np-news-card__title {
       font-size: var(--np-size-body);
       font-weight: var(--np-weight-semibold);
-      -webkit-line-clamp: 2;
+      /* Wide list rows: allow up to 4 lines so even a very long headline
+         shows nearly in full instead of being cut short. Normal headlines
+         (1-2 lines) are unaffected. */
+      -webkit-line-clamp: 4;
     }
     .np-news-card[data-variant="line"] .np-news-card__body > np-byline {
       margin-top: 2px;
       font-size: var(--np-size-caption);
+    }
+
+    /* A larger line row: taller thumbnail, bigger headline — used as the
+       lead of a line-only section where no boxed hero is wanted. */
+    .np-news-card[data-variant="line"].np-news-card--lg .np-news-card__media,
+    :host-context(.np-line-lead) .np-news-card[data-variant="line"] .np-news-card__media {
+      width: 104px;
+      height: 104px;
+    }
+    :host-context(.np-line-lead) .np-news-card[data-variant="line"] .np-news-card__title {
+      font-size: var(--np-size-body-lg);
     }
   `]
 })
