@@ -7,14 +7,13 @@ import { NewsCardComponent } from '../../components/news-card/news-card.componen
 import { SectionHeaderComponent } from '../../components/section-header/section-header.component';
 import { NpStory, PublicNewsService } from '../../services/public-news.service';
 
-/** Boxed lead + two card lists — the main, high-visual-weight sections. */
+/** Boxed image-led lead + a line-style list of the rest (BBC-style). */
 interface NpMainSection {
   name: string;
   slug: string;
   link: string;
   lead: NpStory | null;
-  left: NpStory[];
-  right: NpStory[];
+  secondary: NpStory[];
 }
 
 /** One column of the combined Interview/Literature/Feature/Tips block. */
@@ -68,14 +67,16 @@ export class HomeV2Component implements OnInit {
   protected readonly loading = this.feed.loading;
   protected readonly skeletonCards = Array.from({ length: 6 });
 
-  /** Hero consumes the newest stories; index ranges mirror the wireframe. */
-  private readonly heroPool = computed(() => this.feed.stories().slice(0, 19));
+  /**
+   * Hero is BBC-style: one boxed, image-led lead, then everything else as
+   * borderless line rows — a side list next to the lead and a wider line
+   * grid below. Only the lead keeps a box.
+   */
+  private readonly heroPool = computed(() => this.feed.stories().slice(0, 18));
 
   protected readonly lead = computed<NpStory | null>(() => this.heroPool()[0] ?? null);
-  protected readonly heroMedium = computed(() => this.heroPool().slice(1, 3));
-  protected readonly heroGrid = computed(() => this.heroPool().slice(3, 9));
-  protected readonly heroCaptions = computed(() => this.heroPool().slice(9, 15));
-  protected readonly heroRows = computed(() => this.heroPool().slice(15, 19));
+  protected readonly heroSide = computed(() => this.heroPool().slice(1, 6));
+  protected readonly heroMore = computed(() => this.heroPool().slice(6, 18));
 
   protected readonly mostRead = computed(() =>
     [...this.feed.stories()].sort((a, b) => b.viewCount - a.viewCount).slice(0, 8)
@@ -99,8 +100,7 @@ export class HomeV2Component implements OnInit {
         slug,
         link: `/category/${category.name}`,
         lead: own[0] ?? null,
-        left: own.slice(1, 5),
-        right: own.slice(5, 9)
+        secondary: own.slice(1, 9)
       };
     }).filter((section): section is NpMainSection => section !== null)
   );

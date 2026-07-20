@@ -1,7 +1,7 @@
 /* =====================================================================
-   Public homepage (wireframe: Home Page, PC pages 1-2 / Mobile page 1-2)
-   The desktop hero is a four-column grid; every block collapses to a
-   single column on mobile, matching Design_Mobile_View.
+   Public homepage — BBC-style: one boxed, image-led lead per block, and
+   everything else as borderless line rows separated by thin dividers.
+   Everything collapses to a single column on mobile.
    ===================================================================== */
 
 /* Themed background comes from the app shell's .np-app-surface wrapper. */
@@ -37,95 +37,90 @@
   background: var(--np-bg-subtle);
 }
 
-/* ---------- Hero row 1: lead (2 cols) + two medium cards ---------- */
-.np-hero__top {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--np-space-4);
-  align-items: stretch;
+/* =====================================================================
+   Shared line-row primitives (used across hero, main, quad, list)
+   ===================================================================== */
+
+/* A single stacked column of line rows; drop the last divider. */
+.np-line-list {
+  display: flex;
+  flex-direction: column;
+}
+.np-line-list > np-news-card:last-child ::ng-deep .np-news-card[data-variant="line"] {
+  border-bottom: 0;
 }
 
-/* Flex wrapper so the featured card fills the stretched cell height. */
-.np-hero__lead { grid-column: span 2; display: flex; }
-.np-hero__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
-
-/* ---------- Hero rows 2-3: six cards + caption-only aside ---------- */
-.np-hero__mid {
-  display: grid;
-  grid-template-columns: 3fr 1fr;
-  gap: var(--np-space-4);
-  margin-top: var(--np-space-4);
-}
-
-.np-hero__grid {
+/* Multi-column grid of line rows. Each row is its natural height (no
+   stretch) so a short headline never leaves an awkward gap above its
+   divider; dividers simply follow each item's own height. */
+.np-line-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--np-space-4);
-  align-items: stretch;
+  column-gap: var(--np-space-5);
+  align-items: start;
 }
 
-.np-hero__aside {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-2);
-  padding: var(--np-space-3) var(--np-space-4);
-  border: 1px solid var(--np-border);
-  border-radius: var(--np-radius-lg);
-  background: var(--np-bg-subtle);
-  align-self: start;
-}
-
-.np-hero__aside-title {
-  margin: 0;
-  padding-bottom: var(--np-space-2);
-  border-bottom: 2px solid var(--np-border);
-  font-family: var(--np-font-heading);
-  font-size: var(--np-size-body-lg);
-  font-weight: var(--np-weight-bold);
-  color: var(--np-text-primary);
-}
-
-.np-hero__aside-list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.np-hero__aside-list li + li { border-top: 1px solid var(--np-border); }
-
-/* ---------- Hero row 4: two columns of caption + photo ---------- */
-.np-hero__rows {
+/* =====================================================================
+   Hero: boxed lead + a side list, then a wide line grid
+   ===================================================================== */
+.np-hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--np-space-4);
-  margin-top: var(--np-space-4);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--np-space-5);
+  align-items: start;
 }
 
-/* ---------- Most read: horizontal scroller ---------- */
+.np-hero__lead { display: flex; }
+.np-hero__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
+
+.np-hero__side { min-width: 0; }
+
+.np-line-grid--hero {
+  margin-top: var(--np-space-2);
+}
+
+/* =====================================================================
+   Main category sections: boxed image-led lead + line list
+   ===================================================================== */
+.np-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+  gap: var(--np-space-5);
+  align-items: start;
+}
+
+.np-main__lead { display: flex; }
+.np-main__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
+
+.np-main__list.np-line-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--np-space-4);
+}
+
+/* =====================================================================
+   Most read: line-variant horizontal scroller
+   ===================================================================== */
 .np-scroller {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(260px, 1fr);
+  grid-auto-columns: minmax(300px, 1fr);
   gap: var(--np-space-4);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: var(--np-space-2);
   scrollbar-width: thin;
-  align-items: stretch;
+  align-items: center;
 }
 
-/* Flex so the card fills the stretched track height (equal-height row). */
-.np-scroller__item { scroll-snap-align: start; display: flex; }
+.np-scroller__item {
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: var(--np-space-2);
+}
 .np-scroller__item > np-news-card { flex: 1 1 auto; min-width: 0; }
 
-/* Most read as line-variant cards: wider fixed columns, a rank number, and
-   no bottom divider (they sit side by side, not stacked). */
-.np-scroller--line { grid-auto-columns: minmax(300px, 1fr); align-items: center; }
-.np-scroller--line .np-scroller__item { align-items: center; gap: var(--np-space-2); }
-.np-scroller--line .np-rank {
+.np-rank {
   flex: 0 0 auto;
   font-family: var(--np-font-heading);
   font-size: var(--np-size-h2);
@@ -135,71 +130,48 @@
   min-width: 1.2em;
   text-align: center;
 }
-.np-scroller--line .np-scroller__item :is(np-news-card) { min-width: 0; }
-.np-scroller--line .np-scroller__item ::ng-deep .np-news-card[data-variant="line"] { border-bottom: 0; padding-block: 0; }
+.np-scroller--line .np-scroller__item ::ng-deep .np-news-card[data-variant="line"] {
+  border-bottom: 0;
+  padding-block: 0;
+}
 
-/* ---------- Combined mini-grid: Interview/Literature/Feature/Tips ---------- */
+/* =====================================================================
+   Combined mini block: Interview / Literature / Feature / Tips
+   ===================================================================== */
 .np-quad {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--np-space-4);
+  gap: var(--np-space-4) var(--np-space-5);
   align-items: start;
 }
 
-.np-quad__col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-2);
-}
+.np-quad__col { min-width: 0; }
 
 .np-quad__heading {
+  display: block;
+  margin-bottom: var(--np-space-2);
+  padding-bottom: var(--np-space-2);
+  border-bottom: 2px solid var(--np-badge-accent, var(--np-brand));
   font-family: var(--np-font-heading);
   font-size: var(--np-size-body-lg);
   font-weight: var(--np-weight-bold);
   color: var(--np-text-primary);
   text-decoration: none;
-  padding-bottom: var(--np-space-2);
-  border-bottom: 2px solid var(--np-badge-accent, var(--np-brand));
 }
-
 .np-quad__heading:hover { color: var(--np-badge-accent, var(--np-brand)); }
 
-/* ---------- Compact list sections (line variant, multi-column) ---------- */
-.np-list-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 var(--np-space-5);
-  align-items: start;
-}
-
-/* ---------- Category section: lead + two lists ---------- */
-.np-category {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: var(--np-space-4);
-  align-items: start;
-}
-
-.np-category__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-3);
-}
-
-/* ---------- Loading skeleton ---------- */
-.np-hero__skeleton {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--np-space-4);
-}
-
-.np-skeleton-card {
-  height: 220px;
+/* =====================================================================
+   Loading skeletons
+   ===================================================================== */
+.np-skeleton-card,
+.np-skeleton-line {
   border-radius: var(--np-radius-lg);
   background: linear-gradient(90deg, var(--np-bg-subtle) 25%, var(--np-bg-inset) 50%, var(--np-bg-subtle) 75%);
   background-size: 200% 100%;
   animation: np-skeleton-shimmer 1.4s ease-in-out infinite;
 }
+.np-skeleton-card--lead { min-height: 320px; }
+.np-skeleton-line { height: 72px; border-radius: var(--np-radius-md); margin-bottom: var(--np-space-3); }
 
 @keyframes np-skeleton-shimmer {
   from { background-position: 200% 0; }
@@ -207,41 +179,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .np-skeleton-card { animation: none; }
+  .np-skeleton-card,
+  .np-skeleton-line { animation: none; }
 }
 
-/* ---------- Tablet ---------- */
+/* =====================================================================
+   Tablet
+   ===================================================================== */
 @media (max-width: 1024px) {
-  .np-hero__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .np-hero__lead { grid-column: span 2; }
-
-  .np-hero__mid { grid-template-columns: 1fr; }
-  .np-hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-  .np-category { grid-template-columns: 1fr 1fr; }
-  .np-category__lead { grid-column: span 2; }
-
-  .np-hero__skeleton { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
+  .np-hero { grid-template-columns: minmax(0, 1fr); }
+  .np-main { grid-template-columns: minmax(0, 1fr); }
+  .np-line-grid,
+  .np-line-grid--hero,
+  .np-main__list.np-line-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--np-space-4); }
   .np-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .np-list-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--np-space-4); }
 }
 
-/* ---------- Mobile: single column throughout ---------- */
+/* =====================================================================
+   Mobile: single column throughout
+   ===================================================================== */
 @media (max-width: 767px) {
   .np-home { gap: var(--np-space-5); }
 
-  .np-hero__top,
-  .np-hero__grid,
-  .np-hero__rows,
-  .np-category,
-  .np-hero__skeleton,
-  .np-quad,
-  .np-list-grid { grid-template-columns: 1fr; }
+  .np-line-grid,
+  .np-line-grid--hero,
+  .np-main__list.np-line-grid,
+  .np-quad { grid-template-columns: 1fr; }
 
-  .np-hero__lead,
-  .np-category__lead { grid-column: auto; }
-
-  .np-scroller { grid-auto-columns: minmax(78%, 1fr); }
-  .np-scroller--line { grid-auto-columns: minmax(85%, 1fr); }
+  .np-scroller { grid-auto-columns: minmax(85%, 1fr); }
 }

@@ -25,14 +25,14 @@
     </div>
 
     @if (rest().length) {
-      <div class="np-category-page__grid">
+      <div class="np-category-page__list">
         @for (story of rest(); track story.id) {
           <np-news-card
+            variant="line"
             [title]="story.title"
             [href]="story.href"
             [imageUrl]="story.imageUrl"
             [imageAlt]="story.imageAlt"
-            [excerpt]="story.excerpt"
             [categoryLabel]="story.categoryName"
             [categoryKey]="story.categoryKey"
             [author]="story.author"
