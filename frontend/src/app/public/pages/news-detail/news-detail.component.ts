@@ -8,8 +8,10 @@ import { environment } from '../../../../environments/environment';
 import { ToastService } from '../../../admin/services/toast.service';
 import { News, NewsService, ReactionType } from '../../../admin/services/news.service';
 import { formatNewsDate, formatViewCount, getReadingTime, stripHtml } from '../../../shared/news-format.util';
-import { BanglaDatePipe } from '../../../shared/pipes/bangla-date.pipe';
-import { DeskLabelPipe } from '../../../shared/pipes/desk-label.pipe';
+import { AdSlotComponent } from '../../components/ad-slot/ad-slot.component';
+import { NewsCardComponent } from '../../components/news-card/news-card.component';
+import { CategoryBadgeComponent, NpCategoryKey } from '../../components/category-badge/category-badge.component';
+import { NpStory, PublicNewsService } from '../../services/public-news.service';
 
 const NEWS_PREVIEW_STORAGE_KEY = 'kishoreganj_news_preview';
 const SITE_NAME = 'কিশোরগঞ্জ সময়';
@@ -48,26 +50,17 @@ type ArticleView = {
   isPreview: boolean;
 };
 
-type RelatedArticle = {
-  title: string;
-  category: string;
-  image: string;
-  slug: string;
-  time: string;
-  readingTime: string;
-  viewLabel: string;
-};
-
 @Component({
   selector: 'app-news-detail',
   standalone: true,
-  imports: [RouterLink, BanglaDatePipe, DeskLabelPipe],
+  imports: [RouterLink, NewsCardComponent, AdSlotComponent, CategoryBadgeComponent],
   templateUrl: './news-detail.component.html',
   styleUrl: './news-detail.component.css'
 })
 export class NewsDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly newsService = inject(NewsService);
+  private readonly feed = inject(PublicNewsService);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
@@ -128,65 +121,67 @@ export class NewsDetailComponent {
     return match ? this.mapArticle(match) : null;
   });
 
-  protected readonly relatedNews = computed<RelatedArticle[]>(() => {
+  /** Category slug of the current article, for the family-colour badge. */
+  protected readonly articleCategorySlug = computed<NpCategoryKey | ''>(() => {
     const current = this.article();
     if (!current) {
-      return [];
+      return '';
     }
-
-    return this.newsService
-      .getAll()
-      .filter((item) => this.newsService.isPubliclyVisible(item))
-      .filter((item) => item.category === current.category)
-      .filter((item) => this.normalizeSlug(item.slug || item.title) !== this.normalizeSlug(current.slug))
-      .sort((left, right) => this.getSortValue(right) - this.getSortValue(left))
-      .slice(0, 5)
-      .map((item) => ({
-        title: item.title,
-        category: item.category,
-        image: item.imageUrl || this.getPlaceholderImage(item.id),
-        slug: this.cleanSlug(item.slug || item.title || `news-${item.id}`),
-        time: formatNewsDate(item.publishDate || item.scheduledAt || item.createdAt, 'bn') || item.createdAt || '',
-        readingTime: getReadingTime(item.content || item.subtitle || item.title, 'bn'),
-        viewLabel: formatViewCount(item.viewCount ?? 0, 'bn')
-      }));
+    return (this.feed.categories().find((category) => category.name === current.category)?.slug ?? '') as
+      | NpCategoryKey
+      | '';
   });
 
-  protected readonly latestNews = computed<RelatedArticle[]>(() => {
+  /** "আরও পড়ুন" — same-category stories from the public feed (line cards). */
+  protected readonly related = computed<NpStory[]>(() => {
     const current = this.article();
     if (!current) {
       return [];
     }
-
-    const excluded = new Set<string>([current.slug, ...this.relatedNews().map((item) => item.slug)]);
-
-    return this.buildEngagementCards({
-      excluded,
-      limit: 4,
-      sortBy: 'latest'
-    });
+    return this.feed
+      .stories()
+      .filter((story) => story.categoryName === current.category && story.slug !== current.slug)
+      .slice(0, 5);
   });
 
-  protected readonly trendingNews = computed<RelatedArticle[]>(() => {
+  /** Fallback "সর্বশেষ" list when there are few same-category stories. */
+  protected readonly moreNews = computed<NpStory[]>(() => {
     const current = this.article();
     if (!current) {
       return [];
     }
+    const used = new Set<string>([current.slug, ...this.related().map((story) => story.slug)]);
+    return this.feed
+      .stories()
+      .filter((story) => !used.has(story.slug))
+      .slice(0, 5);
+  });
 
-    const excluded = new Set<string>([
-      current.slug,
-      ...this.relatedNews().map((item) => item.slug),
-      ...this.latestNews().map((item) => item.slug)
-    ]);
-
-    return this.buildEngagementCards({
-      excluded,
-      limit: 4,
-      sortBy: 'trending'
-    });
+  /**
+   * Splits the article body after the third paragraph so an in-article ad
+   * can sit between the opening and the rest. Falls back to all-before when
+   * there are fewer than three paragraphs.
+   */
+  protected readonly contentParts = computed<{ before: string; after: string }>(() => {
+    const html = this.article()?.content ?? '';
+    if (!html) {
+      return { before: '', after: '' };
+    }
+    const re = /<\/p>/gi;
+    let count = 0;
+    let splitAt = -1;
+    let match: RegExpExecArray | null;
+    while ((match = re.exec(html)) !== null) {
+      if (++count === 3) {
+        splitAt = match.index + match[0].length;
+        break;
+      }
+    }
+    return splitAt === -1 ? { before: html, after: '' } : { before: html.slice(0, splitAt), after: html.slice(splitAt) };
   });
 
   constructor() {
+    this.feed.load();
     setTimeout(() => this.isLoading.set(false), 850);
     this.scheduleReadingProgressUpdate();
 
@@ -216,7 +211,8 @@ export class NewsDetailComponent {
 
       if (!article.isPreview && this.countedSlug !== article.slug) {
         this.countedSlug = article.slug;
-        this.newsService.incrementViewCount(article.id);
+        // Public, debounced endpoint so anonymous reads count too.
+        this.feed.recordView(article.id);
       }
     });
   }
@@ -224,6 +220,14 @@ export class NewsDetailComponent {
   @HostListener('window:scroll')
   protected updateReadingProgress(): void {
     this.scheduleReadingProgressUpdate();
+  }
+
+  /** Swap a broken featured image for the branded placeholder. */
+  protected onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    if (img && !img.src.endsWith(LOCAL_PLACEHOLDER_IMAGE)) {
+      img.src = LOCAL_PLACEHOLDER_IMAGE;
+    }
   }
 
   protected facebookShareUrl(article: ArticleView): string {
@@ -399,45 +403,6 @@ export class NewsDetailComponent {
 
   private getPlaceholderImage(seed: number): string {
     return LOCAL_PLACEHOLDER_IMAGE;
-  }
-
-  private buildEngagementCards(options: {
-    excluded: Set<string>;
-    limit: number;
-    sortBy: 'latest' | 'trending';
-  }): RelatedArticle[] {
-    const current = this.article();
-    if (!current) {
-      return [];
-    }
-
-    const sourceItems = this.newsService
-      .getAll()
-      .filter((item) => this.newsService.isPubliclyVisible(item))
-      .filter((item) => !options.excluded.has(this.normalizeSlug(item.slug || item.title)));
-
-    const sortedItems = sourceItems.sort((left, right) => {
-      if (options.sortBy === 'trending') {
-        const trendDiff = (right.viewCount ?? 0) - (left.viewCount ?? 0);
-        if (trendDiff !== 0) {
-          return trendDiff;
-        }
-      }
-
-      return this.getSortValue(right) - this.getSortValue(left);
-    });
-
-    return sortedItems
-      .slice(0, options.limit)
-      .map((item) => ({
-        title: item.title,
-        category: item.category,
-        image: item.imageUrl || this.getPlaceholderImage(item.id),
-        slug: this.cleanSlug(item.slug || item.title || `news-${item.id}`),
-        time: formatNewsDate(item.publishDate || item.scheduledAt || item.createdAt, 'bn') || item.createdAt || '',
-        readingTime: getReadingTime(item.content || item.subtitle || item.title, 'bn'),
-        viewLabel: formatViewCount(item.viewCount ?? 0, 'bn')
-      }));
   }
 
   private getSortValue(news: News): number {

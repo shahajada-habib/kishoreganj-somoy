@@ -115,6 +115,14 @@ export class PublicNewsService {
     });
   }
 
+  /**
+   * Records an anonymous read (fire-and-forget). The backend debounces per
+   * client IP + article for an hour, so calling it on every load is safe.
+   */
+  recordView(id: number): void {
+    this.http.post(`${NEWS_URL}/${id}/view`, {}).subscribe({ error: () => undefined });
+  }
+
   private loadStories(): void {
     this.http.get<unknown>(`${NEWS_URL}?page=0&size=${HOME_FEED_SIZE}`).subscribe({
       next: (response) => {
