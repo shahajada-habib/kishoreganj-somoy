@@ -73,7 +73,10 @@ import { RouterLink } from '@angular/router';
     }
 
     .np-section-header__link {
+      display: inline-flex;
+      align-items: center;
       flex: 0 0 auto;
+      min-height: 44px;
       font-family: var(--np-font-ui);
       font-size: var(--np-size-caption);
       font-weight: var(--np-weight-semibold);

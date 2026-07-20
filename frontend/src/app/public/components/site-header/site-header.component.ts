@@ -201,7 +201,8 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     .np-header__search input {
       width: 160px;
       min-width: 0;
-      padding: 9px var(--np-space-3);
+      min-height: 44px;
+      padding: 11px var(--np-space-3);
       border: 0;
       background: transparent;
       color: var(--np-text-primary);
@@ -213,7 +214,9 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
     .np-header__search button {
       flex: 0 0 auto;
-      padding: 9px var(--np-space-3);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 11px var(--np-space-3);
       border: 0;
       background: var(--np-brand);
       color: var(--np-brand-contrast);
@@ -225,7 +228,11 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     .np-header__search button:hover { background: var(--np-brand-dark); }
 
     .np-header__account {
+      display: inline-flex;
+      align-items: center;
       flex: 0 0 auto;
+      min-height: 44px;
+      padding-inline: var(--np-space-2);
       font-family: var(--np-font-ui);
       font-size: var(--np-size-caption);
       font-weight: var(--np-weight-semibold);
@@ -289,6 +296,9 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     .np-header__nav-links::-webkit-scrollbar { display: none; }
 
     .np-header__nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 12px var(--np-space-3);
       font-family: var(--np-font-ui);
       font-size: 0.9rem;
@@ -344,7 +354,10 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     }
 
     .np-header__more-link {
-      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 10px 12px;
       border-radius: var(--np-radius-sm);
       font-family: var(--np-font-ui);
       font-size: 0.875rem;

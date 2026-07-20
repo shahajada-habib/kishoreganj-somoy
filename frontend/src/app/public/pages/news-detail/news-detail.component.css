@@ -30,8 +30,10 @@
 }
 
 .np-article__back {
-  display: inline-block;
-  margin-bottom: var(--np-space-4);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: var(--np-space-2);
   font-family: var(--np-font-ui);
   font-size: var(--np-size-caption);
   font-weight: var(--np-weight-semibold);
