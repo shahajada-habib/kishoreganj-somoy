@@ -38,7 +38,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return;
         }
 
-        String key = request.getMethod() + ":" + request.getRequestURI() + ":" + clientIp(request);
+        String key = rule.keyDescriptor() + ":" + clientIp(request);
         if (rateLimitService.allow(key, rule.maxRequests(), rule.windowMillis())) {
             filterChain.doFilter(request, response);
             return;
@@ -54,15 +54,26 @@ public class RateLimitFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
 
         if (HttpMethod.POST.matches(method) && "/api/auth/login".equals(path)) {
-            return new LimitRule(loginPerMinute, ONE_MINUTE);
+            return new LimitRule(loginPerMinute, ONE_MINUTE, path);
         }
 
         if (HttpMethod.POST.matches(method) && path.matches("^/api/public/news/\\d+/comments$")) {
-            return new LimitRule(10, ONE_MINUTE);
+            return new LimitRule(10, ONE_MINUTE, path);
         }
 
         if (HttpMethod.PATCH.matches(method) && path.matches("^/api/news/\\d+/view$")) {
-            return new LimitRule(60, ONE_MINUTE);
+            return new LimitRule(60, ONE_MINUTE, path);
+        }
+
+        // Anonymous, unauthenticated endpoints: keyed by a fixed descriptor
+        // (not the per-article URI) so a client cannot dodge the limit by
+        // spreading requests across different article ids.
+        if (HttpMethod.POST.matches(method) && path.matches("^/api/public/news/\\d+/view$")) {
+            return new LimitRule(30, ONE_MINUTE, "public-view");
+        }
+
+        if (HttpMethod.POST.matches(method) && path.matches("^/api/public/news/\\d+/reaction$")) {
+            return new LimitRule(15, ONE_MINUTE, "public-reaction");
         }
 
         return null;
@@ -77,6 +88,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
         return request.getRemoteAddr();
     }
 
-    private record LimitRule(int maxRequests, long windowMillis) {
+    private record LimitRule(int maxRequests, long windowMillis, String keyDescriptor) {
     }
 }
