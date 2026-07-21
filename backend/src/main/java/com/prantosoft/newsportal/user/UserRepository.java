@@ -17,6 +17,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
             SELECT u FROM User u
             WHERE u.publicProfile = true
               AND u.role IN ('reporter', 'editor', 'admin')
+              AND u.displayName IS NOT NULL
+              AND TRIM(u.displayName) <> ''
             ORDER BY COALESCE(u.displayName, u.username) ASC, u.username ASC
             """)
     List<User> findPublicJournalists();
