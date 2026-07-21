@@ -1,210 +1,220 @@
 /* =====================================================================
-   Public homepage — BBC-style: one boxed, image-led lead per block, and
-   everything else as borderless line rows separated by thin dividers.
-   Everything collapses to a single column on mobile.
+   Homepage — BBC.com-style: persistent two-column layout, near-monochrome.
+   Main column flows all category groups; the right rail (most-read) is
+   sticky. No card boxes, no coloured pills — only hairline dividers.
    ===================================================================== */
 
-/* Themed background comes from the app shell's .np-app-surface wrapper. */
-:host {
-  display: block;
-}
+:host { display: block; }
 
-.np-home {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-6);
-  padding-block: var(--np-space-5);
-}
-
-.np-home__section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--np-space-4);
-}
-
-.np-home__ticker { margin-top: var(--np-space-3); }
-
-.np-home__ad { margin-block: var(--np-space-2); }
+.np-home__ad { margin-block: var(--np-space-3); }
 .np-home__ad--top { margin-top: var(--np-space-4); }
+.np-home__ticker { margin-top: var(--np-space-3); margin-bottom: var(--np-space-4); }
 
-.np-home__empty {
-  padding: var(--np-space-6);
-  text-align: center;
-  font-family: var(--np-font-body);
-  color: var(--np-text-muted);
-  border: 1px solid var(--np-border);
-  border-radius: var(--np-radius-lg);
-  background: var(--np-bg-subtle);
+/* ---------- two-column shell ---------- */
+.np-bbc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--np-space-6);
+  /* Rail column stretches to the main column's height so the sticky block
+     inside it can travel the full page scroll. */
+  align-items: stretch;
+  padding-bottom: var(--np-space-6);
 }
 
-/* =====================================================================
-   Shared line-row primitives (used across hero, main, quad, list)
-   ===================================================================== */
+.np-bbc__main { min-width: 0; }
 
-/* A single stacked column of line rows; drop the last divider. */
-.np-line-list {
+/* ---------- category group ---------- */
+.np-group {
   display: flex;
   flex-direction: column;
+  padding-top: var(--np-space-4);
+  margin-top: var(--np-space-4);
+  border-top: 2px solid var(--np-text-primary);
 }
-.np-line-list > np-news-card:last-child ::ng-deep .np-news-card[data-variant="line"] {
-  border-bottom: 0;
-}
+.np-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 
-/* Multi-column grid of line rows. Each row is its natural height (no
-   stretch) so a short headline never leaves an awkward gap above its
-   divider; dividers simply follow each item's own height. */
-.np-line-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--np-space-5);
-  align-items: start;
-}
-
-/* =====================================================================
-   Hero: boxed lead + a side list, then a wide line grid
-   ===================================================================== */
-.np-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: var(--np-space-5);
-  align-items: start;
-}
-
-.np-hero__lead { display: flex; }
-.np-hero__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
-
-.np-hero__side { min-width: 0; }
-
-.np-line-grid--hero {
-  margin-top: var(--np-space-2);
-}
-
-/* =====================================================================
-   Main category sections: boxed image-led lead + line list
-   ===================================================================== */
-.np-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
-  gap: var(--np-space-5);
-  align-items: start;
-}
-
-.np-main__lead { display: flex; }
-.np-main__lead > np-news-card { flex: 1 1 auto; min-width: 0; }
-
-.np-main__list.np-line-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--np-space-4);
-}
-
-/* =====================================================================
-   Most read: line-variant horizontal scroller
-   ===================================================================== */
-.np-scroller {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(300px, 1fr);
-  gap: var(--np-space-4);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: var(--np-space-2);
-  scrollbar-width: thin;
-  align-items: center;
-}
-
-.np-scroller__item {
-  scroll-snap-align: start;
-  display: flex;
-  align-items: center;
-  gap: var(--np-space-2);
-}
-.np-scroller__item > np-news-card { flex: 1 1 auto; min-width: 0; }
-
-.np-rank {
-  flex: 0 0 auto;
-  font-family: var(--np-font-heading);
-  font-size: var(--np-size-h2);
+.np-group__label {
+  align-self: flex-start;
+  margin-bottom: var(--np-space-3);
+  font-family: var(--np-font-ui);
+  font-size: 0.85rem;
   font-weight: var(--np-weight-bold);
-  line-height: 1;
-  color: var(--np-border-strong);
-  min-width: 1.2em;
-  text-align: center;
-}
-.np-scroller--line .np-scroller__item ::ng-deep .np-news-card[data-variant="line"] {
-  border-bottom: 0;
-  padding-block: 0;
-}
-
-/* =====================================================================
-   Combined mini block: Interview / Literature / Feature / Tips
-   ===================================================================== */
-.np-quad {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--np-space-4) var(--np-space-5);
-  align-items: start;
-}
-
-.np-quad__col { min-width: 0; }
-
-.np-quad__heading {
-  display: block;
-  margin-bottom: var(--np-space-2);
-  padding-bottom: var(--np-space-2);
-  border-bottom: 2px solid var(--np-badge-accent, var(--np-brand));
-  font-family: var(--np-font-heading);
-  font-size: var(--np-size-body-lg);
-  font-weight: var(--np-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--np-text-primary);
   text-decoration: none;
 }
-.np-quad__heading:hover { color: var(--np-badge-accent, var(--np-brand)); }
+.np-group__label:hover { color: var(--np-brand); }
 
-/* =====================================================================
-   Loading skeletons
-   ===================================================================== */
-.np-skeleton-card,
-.np-skeleton-line {
-  border-radius: var(--np-radius-lg);
+/* ---------- lead (image + big headline + deck) ---------- */
+.np-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--np-space-4);
+  padding-bottom: var(--np-space-4);
+  margin-bottom: var(--np-space-4);
+  border-bottom: 1px solid var(--np-border);
+}
+
+.np-lead__media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--np-radius-sm);
+  background: var(--np-bg-subtle);
+  aspect-ratio: 16 / 9;
+}
+.np-lead__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 240ms ease; }
+.np-lead:hover .np-lead__media img { transform: scale(1.03); }
+
+.np-lead__body { display: flex; flex-direction: column; gap: var(--np-space-2); min-width: 0; }
+
+.np-lead__title {
+  margin: 0;
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h3);
+  font-weight: var(--np-weight-bold);
+  line-height: var(--np-leading-snug);
+}
+.np-lead__title a { color: var(--np-text-primary); text-decoration: none; }
+.np-lead__title a:hover { color: var(--np-brand); }
+
+.np-lead__deck {
+  margin: 0;
+  font-family: var(--np-font-body);
+  font-size: var(--np-size-body);
+  line-height: var(--np-leading-normal);
+  color: var(--np-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* The very first lead on the page is larger (image on top, full width). */
+.np-lead--top { grid-template-columns: minmax(0, 1fr); }
+.np-lead--top .np-lead__media { aspect-ratio: 2 / 1; }
+.np-lead--top .np-lead__title { font-size: var(--np-size-h1); }
+.np-lead--top .np-lead__deck { font-size: var(--np-size-body-lg); -webkit-line-clamp: 2; }
+
+/* ---------- rows (secondary) ---------- */
+.np-row {
+  display: flex;
+  gap: var(--np-space-3);
+  padding-block: var(--np-space-3);
+  border-bottom: 1px solid var(--np-border);
+}
+.np-row:last-child { border-bottom: 0; }
+
+.np-row__media {
+  flex: 0 0 auto;
+  display: block;
+  width: 120px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--np-radius-sm);
+  background: var(--np-bg-subtle);
+}
+.np-row__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.np-row__body { display: flex; flex-direction: column; gap: var(--np-space-1); min-width: 0; }
+
+.np-row__title {
+  margin: 0;
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-body-lg);
+  font-weight: var(--np-weight-semibold);
+  line-height: var(--np-leading-snug);
+}
+.np-row__title a { color: var(--np-text-primary); text-decoration: none; }
+.np-row__title a:hover { color: var(--np-brand); }
+
+/* Text-only rows: headline sits directly on the page, no image slot. */
+.np-row--text { flex-direction: column; gap: var(--np-space-1); }
+
+.np-bbc__ad { border-bottom: 1px solid var(--np-border); padding-bottom: var(--np-space-3); }
+
+/* ---------- right rail (sticky) ---------- */
+.np-bbc__rail { min-width: 0; }
+
+.np-bbc__rail-sticky {
+  position: sticky;
+  top: var(--np-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--np-space-5);
+}
+
+.np-rail-block {
+  border-top: 3px solid var(--np-brand);
+  padding-top: var(--np-space-3);
+}
+
+.np-rail-block__title {
+  margin: 0 0 var(--np-space-2);
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-h3);
+  font-weight: var(--np-weight-bold);
+  color: var(--np-text-primary);
+}
+
+.np-rail-list { list-style: none; margin: 0; padding: 0; }
+
+.np-rail-item {
+  display: flex;
+  gap: var(--np-space-3);
+  padding-block: var(--np-space-3);
+  border-bottom: 1px solid var(--np-border);
+}
+.np-rail-item:last-child { border-bottom: 0; }
+
+.np-rail-item__rank {
+  flex: 0 0 auto;
+  font-family: var(--np-font-heading);
+  font-size: 1.6rem;
+  font-weight: var(--np-weight-bold);
+  line-height: 1;
+  color: var(--np-border-strong);
+  min-width: 1.1em;
+}
+
+.np-rail-item__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.np-rail-item__title {
+  margin: 0;
+  font-family: var(--np-font-heading);
+  font-size: var(--np-size-body);
+  font-weight: var(--np-weight-semibold);
+  line-height: var(--np-leading-snug);
+}
+.np-rail-item__title a { color: var(--np-text-primary); text-decoration: none; }
+.np-rail-item__title a:hover { color: var(--np-brand); }
+
+/* ---------- skeleton ---------- */
+.np-sk {
+  border-radius: var(--np-radius-sm);
   background: linear-gradient(90deg, var(--np-bg-subtle) 25%, var(--np-bg-inset) 50%, var(--np-bg-subtle) 75%);
   background-size: 200% 100%;
-  animation: np-skeleton-shimmer 1.4s ease-in-out infinite;
+  animation: np-bbc-sk 1.4s ease-in-out infinite;
 }
-.np-skeleton-card--lead { min-height: 320px; }
-.np-skeleton-line { height: 72px; border-radius: var(--np-radius-md); margin-bottom: var(--np-space-3); }
+.np-sk--lead { height: 320px; margin-bottom: var(--np-space-4); }
+.np-sk--row { height: 90px; margin-bottom: var(--np-space-3); }
+.np-sk--rail { height: 480px; }
+@keyframes np-bbc-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .np-sk { animation: none; } .np-lead:hover .np-lead__media img { transform: none; } }
 
-@keyframes np-skeleton-shimmer {
-  from { background-position: 200% 0; }
-  to   { background-position: -200% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .np-skeleton-card,
-  .np-skeleton-line { animation: none; }
-}
-
-/* =====================================================================
-   Tablet
-   ===================================================================== */
+/* ---------- tablet ---------- */
 @media (max-width: 1024px) {
-  .np-hero { grid-template-columns: minmax(0, 1fr); }
-  .np-main { grid-template-columns: minmax(0, 1fr); }
-  .np-line-grid,
-  .np-line-grid--hero,
-  .np-main__list.np-line-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--np-space-4); }
-  .np-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .np-bbc { grid-template-columns: minmax(0, 1fr); }
+  .np-bbc__rail-sticky { position: static; }
+  .np-rail-list { columns: 2; column-gap: var(--np-space-5); }
+  .np-rail-item { break-inside: avoid; }
 }
 
-/* =====================================================================
-   Mobile: single column throughout
-   ===================================================================== */
+/* ---------- mobile: single column ---------- */
 @media (max-width: 767px) {
-  .np-home { gap: var(--np-space-5); }
-
-  .np-line-grid,
-  .np-line-grid--hero,
-  .np-main__list.np-line-grid,
-  .np-quad { grid-template-columns: 1fr; }
-
-  .np-scroller { grid-auto-columns: minmax(85%, 1fr); }
+  .np-lead { grid-template-columns: minmax(0, 1fr); }
+  .np-lead__media { aspect-ratio: 16 / 9; }
+  .np-lead--top .np-lead__title { font-size: var(--np-size-h2); }
+  .np-row__media { width: 96px; }
+  .np-rail-list { columns: 1; }
 }

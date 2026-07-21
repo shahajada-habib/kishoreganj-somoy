@@ -3,61 +3,32 @@ import { RouterLink } from '@angular/router';
 
 import { AdSlotComponent } from '../../components/ad-slot/ad-slot.component';
 import { BreakingNewsTickerComponent, NpTickerItem } from '../../components/breaking-news-ticker/breaking-news-ticker.component';
-import { NewsCardComponent } from '../../components/news-card/news-card.component';
-import { SectionHeaderComponent } from '../../components/section-header/section-header.component';
+import { BylineComponent } from '../../components/byline/byline.component';
 import { NpStory, PublicNewsService } from '../../services/public-news.service';
 
-/** Boxed image-led lead + a line-style list of the rest (BBC-style). */
-interface NpMainSection {
+/** One category block in the main column: a label, a lead, and a mix of
+ *  small-image and text-only items. */
+interface NpGroup {
   name: string;
   slug: string;
   link: string;
   lead: NpStory | null;
-  secondary: NpStory[];
+  withImage: NpStory[];
+  textOnly: NpStory[];
 }
-
-/** One column of the combined Interview/Literature/Feature/Tips block. */
-interface NpQuadColumn {
-  name: string;
-  slug: string;
-  link: string;
-  lead: NpStory | null;
-  items: NpStory[];
-}
-
-/** A borderless line-variant list section (secondary categories). */
-interface NpListSection {
-  name: string;
-  slug: string;
-  link: string;
-  stories: NpStory[];
-}
-
-/** Main sections keep the boxed lead+grid pattern, in wireframe order. */
-const MAIN_SLUGS = ['national', 'politics', 'international', 'sports', 'entertainment'];
-
-/** Shown together as one four-column mini-grid (wireframe section 13-16). */
-const QUAD_SLUGS = ['interview', 'literature', 'feature', 'tips-tutorial'];
 
 /**
- * Public homepage, built to the client's wireframes. Sections now vary by
- * type instead of every category using the same lead+grid:
- *
- *  - hero            (wireframe items 1-19): four-column boxed grid
- *  - Most Read       : horizontal scroller of line-variant cards
- *  - main sections   (জাতীয়/রাজনীতি/আন্তর্জাতিক/খেলাধুলা/বিনোদন): boxed
- *                      lead + two card lists — the big-visual-weight blocks
- *  - quad block      (সাক্ষাৎকার/সাহিত্য/ফিচার/টিপস): one four-column mini
- *                      grid, a small card + caption-only items per column
- *  - list sections   (everything else): borderless line-variant lists in a
- *                      two/three-column layout
- *
- * The header/footer come from the app shell. Everything stacks on mobile.
+ * Homepage, BBC.com-style: a persistent two-column layout — a main column
+ * where every category flows continuously (a labelled group per category:
+ * an image lead, a couple of small-image items, then text-only headlines),
+ * and a sticky right rail of the most-read stories (text only). The page is
+ * near-monochrome: no coloured category pills, only hairline dividers and
+ * plain uppercase labels. Header/footer/ticker come from the app shell.
  */
 @Component({
   selector: 'app-home-v2',
   standalone: true,
-  imports: [RouterLink, AdSlotComponent, BreakingNewsTickerComponent, NewsCardComponent, SectionHeaderComponent],
+  imports: [RouterLink, AdSlotComponent, BreakingNewsTickerComponent, BylineComponent],
   templateUrl: './home-v2.component.html',
   styleUrl: './home-v2.component.css'
 })
@@ -65,70 +36,22 @@ export class HomeV2Component implements OnInit {
   private readonly feed = inject(PublicNewsService);
 
   protected readonly loading = this.feed.loading;
-  protected readonly skeletonCards = Array.from({ length: 6 });
-
-  /**
-   * Hero is BBC-style: one boxed, image-led lead, then everything else as
-   * borderless line rows — a side list next to the lead and a wider line
-   * grid below. Only the lead keeps a box.
-   */
-  private readonly heroPool = computed(() => this.feed.stories().slice(0, 18));
-
-  protected readonly lead = computed<NpStory | null>(() => this.heroPool()[0] ?? null);
-  protected readonly heroSide = computed(() => this.heroPool().slice(1, 6));
-  protected readonly heroMore = computed(() => this.heroPool().slice(6, 18));
-
-  protected readonly mostRead = computed(() =>
-    [...this.feed.stories()].sort((a, b) => b.viewCount - a.viewCount).slice(0, 8)
-  );
+  protected readonly skeletonRows = Array.from({ length: 6 });
 
   protected readonly ticker = computed<NpTickerItem[]>(() => {
     const items = this.feed.breaking().map((label) => ({ label }));
     return items.length ? items : [{ label: 'এই মুহূর্তে কোনো ব্রেকিং সংবাদ নেই' }];
   });
 
-  /** Boxed main sections, in MAIN_SLUGS order. */
-  protected readonly mainSections = computed<NpMainSection[]>(() =>
-    MAIN_SLUGS.map((slug): NpMainSection | null => {
-      const category = this.feed.categories().find((item) => item.slug === slug);
-      const own = category ? this.storiesOf(slug) : [];
-      if (!category || !own.length) {
-        return null;
-      }
-      return {
-        name: category.name,
-        slug,
-        link: `/category/${category.name}`,
-        lead: own[0] ?? null,
-        secondary: own.slice(1, 9)
-      };
-    }).filter((section): section is NpMainSection => section !== null)
-  );
-
-  /** The four columns of the combined Interview/Literature/Feature/Tips block. */
-  protected readonly quadColumns = computed<NpQuadColumn[]>(() =>
-    QUAD_SLUGS.map((slug): NpQuadColumn | null => {
-      const category = this.feed.categories().find((item) => item.slug === slug);
-      const own = category ? this.storiesOf(slug) : [];
-      if (!category || !own.length) {
-        return null;
-      }
-      return {
-        name: category.name,
-        slug,
-        link: `/category/${category.name}`,
-        lead: own[0] ?? null,
-        items: own.slice(1, 4)
-      };
-    }).filter((column): column is NpQuadColumn => column !== null)
-  );
-
-  /** Remaining categories as line-variant list sections, in category order. */
-  protected readonly listSections = computed<NpListSection[]>(() =>
+  /**
+   * One group per active category that has stories, in category order.
+   * lead = first story (image); withImage = next 2 (small image); textOnly
+   * = the rest (headline + time only).
+   */
+  protected readonly groups = computed<NpGroup[]>(() =>
     this.feed.categories()
-      .filter((category) => !MAIN_SLUGS.includes(category.slug) && !QUAD_SLUGS.includes(category.slug))
-      .map((category): NpListSection | null => {
-        const own = this.storiesOf(category.slug);
+      .map((category): NpGroup | null => {
+        const own = this.feed.stories().filter((story) => story.categorySlug === category.slug);
         if (!own.length) {
           return null;
         }
@@ -136,14 +59,30 @@ export class HomeV2Component implements OnInit {
           name: category.name,
           slug: category.slug,
           link: `/category/${category.name}`,
-          stories: own.slice(0, 6)
+          lead: own[0] ?? null,
+          withImage: own.slice(1, 3),
+          textOnly: own.slice(3, 7)
         };
       })
-      .filter((section): section is NpListSection => section !== null)
+      .filter((group): group is NpGroup => group !== null)
   );
 
-  private storiesOf(slug: string): NpStory[] {
-    return this.feed.stories().filter((story) => story.categorySlug === slug);
+  /** Right rail: most-read, text only. */
+  protected readonly mostRead = computed(() =>
+    [...this.feed.stories()].sort((a, b) => b.viewCount - a.viewCount).slice(0, 10)
+  );
+
+  protected readonly placeholder = '/assets/news-placeholder.svg';
+
+  protected img(story: NpStory): string {
+    return story.imageUrl || this.placeholder;
+  }
+
+  protected onImgError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    if (img && !img.src.endsWith(this.placeholder)) {
+      img.src = this.placeholder;
+    }
   }
 
   ngOnInit(): void {

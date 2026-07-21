@@ -7,220 +7,92 @@
   <np-breaking-news-ticker [items]="ticker()" />
 </div>
 
-<main class="np-container np-home">
-  <!-- ============ Hero: one boxed lead + line rows ============ -->
-  <section class="np-home__section" aria-label="প্রধান সংবাদ">
-    @if (loading()) {
-      <div class="np-hero">
-        <div class="np-skeleton-card np-skeleton-card--lead" aria-hidden="true"></div>
-        <div class="np-hero__side">
-          @for (card of skeletonCards; track $index) {
-            <div class="np-skeleton-line" aria-hidden="true"></div>
-          }
-        </div>
-      </div>
-    } @else if (lead()) {
-      <div class="np-hero">
-        <div class="np-hero__lead">
-          <np-news-card
-            variant="featured"
-            [title]="lead()!.title"
-            [href]="lead()!.href"
-            [imageUrl]="lead()!.imageUrl"
-            [imageAlt]="lead()!.imageAlt"
-            [excerpt]="lead()!.excerpt"
-            [categoryLabel]="lead()!.categoryName"
-            [categoryKey]="lead()!.categoryKey"
-            [categoryLink]="lead()!.categoryLink"
-            [author]="lead()!.author"
-            [authorLink]="lead()!.authorLink"
-            [date]="lead()!.publishDate"
-            [readTime]="lead()!.readTime" />
-        </div>
-
-        @if (heroSide().length) {
-          <aside class="np-hero__side np-line-list" aria-label="আরও প্রধান সংবাদ">
-            @for (story of heroSide(); track story.id) {
-              <np-news-card
-                variant="line"
-                [title]="story.title"
-                [href]="story.href"
-                [imageUrl]="story.imageUrl"
-                [imageAlt]="story.imageAlt"
-                [categoryLabel]="story.categoryName"
-                [categoryKey]="story.categoryKey"
-                [categoryLink]="story.categoryLink"
-                [author]="story.author"
-                [authorLink]="story.authorLink"
-                [date]="story.publishDate" />
-            }
-          </aside>
-        }
-      </div>
-
-      @if (heroMore().length) {
-        <div class="np-line-grid np-line-grid--hero">
-          @for (story of heroMore(); track story.id) {
-            <np-news-card
-              variant="line"
-              [title]="story.title"
-              [href]="story.href"
-              [imageUrl]="story.imageUrl"
-              [imageAlt]="story.imageAlt"
-              [categoryLabel]="story.categoryName"
-              [categoryKey]="story.categoryKey"
-              [categoryLink]="story.categoryLink"
-              [author]="story.author"
-              [authorLink]="story.authorLink"
-              [date]="story.publishDate" />
-          }
-        </div>
+<main class="np-container np-bbc">
+  @if (loading()) {
+    <div class="np-bbc__main">
+      <div class="np-sk np-sk--lead" aria-hidden="true"></div>
+      @for (row of skeletonRows; track $index) {
+        <div class="np-sk np-sk--row" aria-hidden="true"></div>
       }
-    } @else {
-      <p class="np-home__empty">এই মুহূর্তে প্রকাশিত কোনো সংবাদ নেই।</p>
-    }
-  </section>
+    </div>
+    <aside class="np-bbc__rail" aria-hidden="true">
+      <div class="np-sk np-sk--rail"></div>
+    </aside>
+  } @else {
+    <!-- ============ Main column: category groups flow ============ -->
+    <div class="np-bbc__main">
+      @for (group of groups(); track group.slug; let gi = $index) {
+        <section class="np-group" [attr.aria-label]="group.name">
+          <a class="np-group__label" [routerLink]="group.link">{{ group.name }}</a>
 
-  <!-- ============ Most read: line-variant horizontal scroller ============ -->
-  @if (mostRead().length) {
-    <section class="np-home__section" aria-label="সর্বাধিক পঠিত">
-      <np-section-header title="সর্বাধিক পঠিত" eyebrow="Most Read" seeAllLabel="সব দেখুন" seeAllLink="/news" />
-      <div class="np-scroller np-scroller--line">
-        @for (story of mostRead(); track story.id; let i = $index) {
-          <div class="np-scroller__item">
-            <span class="np-rank" aria-hidden="true">{{ i + 1 }}</span>
-            <np-news-card
-              variant="line"
-              [title]="story.title"
-              [href]="story.href"
-              [imageUrl]="story.imageUrl"
-              [imageAlt]="story.imageAlt"
-              [categoryLabel]="story.categoryName"
-              [categoryKey]="story.categoryKey"
-              [categoryLink]="story.categoryLink"
-              [author]="story.author"
-              [authorLink]="story.authorLink"
-              [date]="story.publishDate" />
+          @if (group.lead) {
+            <article class="np-lead" [class.np-lead--top]="gi === 0">
+              <a class="np-lead__media" [routerLink]="group.lead.href" tabindex="-1" aria-hidden="true">
+                <img [src]="img(group.lead)" [alt]="group.lead.imageAlt" loading="lazy" (error)="onImgError($event)">
+              </a>
+              <div class="np-lead__body">
+                <h3 class="np-lead__title"><a [routerLink]="group.lead.href">{{ group.lead.title }}</a></h3>
+                @if (group.lead.excerpt) {
+                  <p class="np-lead__deck">{{ group.lead.excerpt }}</p>
+                }
+                <np-byline [author]="group.lead.author" [authorLink]="group.lead.authorLink" [date]="group.lead.publishDate" [readTime]="group.lead.readTime" />
+              </div>
+            </article>
+          }
+
+          @for (story of group.withImage; track story.id) {
+            <article class="np-row np-row--img">
+              <a class="np-row__media" [routerLink]="story.href" tabindex="-1" aria-hidden="true">
+                <img [src]="img(story)" [alt]="story.imageAlt" loading="lazy" (error)="onImgError($event)">
+              </a>
+              <div class="np-row__body">
+                <h4 class="np-row__title"><a [routerLink]="story.href">{{ story.title }}</a></h4>
+                <np-byline [author]="story.author" [authorLink]="story.authorLink" [date]="story.publishDate" />
+              </div>
+            </article>
+          }
+
+          @for (story of group.textOnly; track story.id) {
+            <article class="np-row np-row--text">
+              <h4 class="np-row__title"><a [routerLink]="story.href">{{ story.title }}</a></h4>
+              <np-byline [author]="story.author" [authorLink]="story.authorLink" [date]="story.publishDate" />
+            </article>
+          }
+        </section>
+
+        <!-- In-feed ads woven into the flow -->
+        @if (gi === 1 || gi === 6) {
+          <div class="np-home__ad np-bbc__ad">
+            <np-ad-slot variant="in-feed" [slotId]="'home-infeed-' + gi" />
           </div>
         }
-      </div>
-    </section>
-  }
+      }
+    </div>
 
-  <!-- In-feed banner: between the hero and the first category section -->
-  <div class="np-home__ad">
-    <np-ad-slot variant="in-feed" slotId="home-infeed-1" />
-  </div>
-
-  <!-- ============ Main category sections: boxed lead + line list ============ -->
-  @for (section of mainSections(); track section.slug) {
-    <section class="np-home__section" [attr.aria-label]="section.name" [attr.data-category]="section.slug">
-      <np-section-header [title]="section.name" seeAllLabel="সব দেখুন" [seeAllLink]="section.link" />
-
-      <div class="np-main">
-        @if (section.lead) {
-          <div class="np-main__lead">
-            <np-news-card
-              variant="featured"
-              [title]="section.lead.title"
-              [href]="section.lead.href"
-              [imageUrl]="section.lead.imageUrl"
-              [imageAlt]="section.lead.imageAlt"
-              [excerpt]="section.lead.excerpt"
-              [categoryLabel]="section.lead.categoryName"
-              [categoryKey]="section.lead.categoryKey"
-              [categoryLink]="section.lead.categoryLink"
-              [author]="section.lead.author"
-              [authorLink]="section.lead.authorLink"
-              [date]="section.lead.publishDate"
-              [readTime]="section.lead.readTime" />
-          </div>
+    <!-- ============ Right rail: sticky most-read (text only) ============ -->
+    <aside class="np-bbc__rail" aria-label="সর্বাধিক পঠিত">
+      <div class="np-bbc__rail-sticky">
+        @if (mostRead().length) {
+          <section class="np-rail-block">
+            <h2 class="np-rail-block__title">সর্বাধিক পঠিত</h2>
+            <ol class="np-rail-list">
+              @for (story of mostRead(); track story.id; let i = $index) {
+                <li class="np-rail-item">
+                  <span class="np-rail-item__rank" aria-hidden="true">{{ i + 1 }}</span>
+                  <div class="np-rail-item__body">
+                    <h3 class="np-rail-item__title"><a [routerLink]="story.href">{{ story.title }}</a></h3>
+                    <np-byline [author]="story.author" [authorLink]="story.authorLink" [date]="story.publishDate" />
+                  </div>
+                </li>
+              }
+            </ol>
+          </section>
         }
 
-        @if (section.secondary.length) {
-          <div class="np-main__list np-line-grid">
-            @for (story of section.secondary; track story.id) {
-              <np-news-card
-                variant="line"
-                [title]="story.title"
-                [href]="story.href"
-                [imageUrl]="story.imageUrl"
-                [imageAlt]="story.imageAlt"
-                [categoryLabel]="story.categoryName"
-                [categoryKey]="story.categoryKey"
-                [categoryLink]="story.categoryLink"
-                [author]="story.author"
-                [authorLink]="story.authorLink"
-                [date]="story.publishDate" />
-            }
-          </div>
-        }
+        <div class="np-home__ad np-bbc__rail-ad">
+          <np-ad-slot variant="rectangle" slotId="home-rail" />
+        </div>
       </div>
-    </section>
-  }
-
-  <!-- ============ Combined mini block: Interview / Literature / Feature / Tips ============ -->
-  @if (quadColumns().length) {
-    <section class="np-home__section" aria-label="বিশেষ আয়োজন">
-      <np-section-header title="বিশেষ আয়োজন" eyebrow="সাক্ষাৎকার · সাহিত্য · ফিচার · টিপস" />
-      <div class="np-quad">
-        @for (column of quadColumns(); track column.slug) {
-          <div class="np-quad__col np-line-list" [attr.data-category]="column.slug">
-            <a class="np-quad__heading" [routerLink]="column.link">{{ column.name }}</a>
-            @if (column.lead) {
-              <np-news-card
-                variant="line"
-                [title]="column.lead.title"
-                [href]="column.lead.href"
-                [imageUrl]="column.lead.imageUrl"
-                [imageAlt]="column.lead.imageAlt"
-                [categoryLabel]="column.lead.categoryName"
-                [categoryKey]="column.lead.categoryKey"
-                [categoryLink]="column.lead.categoryLink"
-                [author]="column.lead.author"
-                [authorLink]="column.lead.authorLink"
-                [date]="column.lead.publishDate" />
-            }
-            @for (story of column.items; track story.id) {
-              <np-news-card
-                variant="line"
-                [title]="story.title"
-                [href]="story.href"
-                [imageUrl]="story.imageUrl"
-                [imageAlt]="story.imageAlt"
-                [categoryLabel]="story.categoryName"
-                [categoryKey]="story.categoryKey"
-                [categoryLink]="story.categoryLink"
-                [author]="story.author"
-                [authorLink]="story.authorLink"
-                [date]="story.publishDate" />
-            }
-          </div>
-        }
-      </div>
-    </section>
-  }
-
-  <!-- ============ Compact list sections (line variant, multi-column) ============ -->
-  @for (section of listSections(); track section.slug) {
-    <section class="np-home__section np-home__section--list" [attr.aria-label]="section.name" [attr.data-category]="section.slug">
-      <np-section-header [title]="section.name" seeAllLabel="সব দেখুন" [seeAllLink]="section.link" />
-      <div class="np-line-grid">
-        @for (story of section.stories; track story.id) {
-          <np-news-card
-            variant="line"
-            [title]="story.title"
-            [href]="story.href"
-            [imageUrl]="story.imageUrl"
-            [imageAlt]="story.imageAlt"
-            [categoryLabel]="story.categoryName"
-            [categoryKey]="story.categoryKey"
-            [categoryLink]="story.categoryLink"
-            [author]="story.author"
-            [authorLink]="story.authorLink"
-            [date]="story.publishDate" />
-        }
-      </div>
-    </section>
+    </aside>
   }
 </main>

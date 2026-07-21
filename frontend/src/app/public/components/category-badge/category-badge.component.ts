@@ -41,26 +41,25 @@ export type NpCategoryKey =
     }
   `,
   styles: [`
+    /* BBC-style: a plain uppercase text label, no coloured pill/box. Keeps
+       a subtle brand-ish accent via text colour only. */
     .np-category-badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
-      border-radius: var(--np-radius-pill);
+      padding: 0;
       font-family: var(--np-font-ui);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: var(--np-weight-bold);
       line-height: 1.4;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
-      /* Family colour comes from the [data-category] mapping in
-         np-colors.css; the fallbacks cover an unknown/blank category. */
-      background: var(--np-badge-bg, var(--np-bg-subtle));
-      color: var(--np-badge-text, var(--np-text-secondary));
-      transition: filter 160ms ease;
+      color: var(--np-text-secondary);
+      transition: color 160ms ease;
     }
 
-    a.np-category-badge:hover { filter: brightness(0.96); }
+    a.np-category-badge:hover { color: var(--np-brand); }
   `]
 })
 export class CategoryBadgeComponent {
