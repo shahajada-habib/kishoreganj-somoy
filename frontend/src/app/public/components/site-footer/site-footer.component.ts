@@ -183,6 +183,7 @@ import { NpCategory } from '../../services/public-news.service';
     .np-footer__social a {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
       gap: var(--np-space-2);
     }
 
@@ -201,7 +202,10 @@ import { NpCategory } from '../../services/public-news.service';
     }
 
     .np-footer__category-links a {
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--np-space-3);
       border: 1px solid var(--np-border);
       border-radius: var(--np-radius-pill);
       font-family: var(--np-font-ui);

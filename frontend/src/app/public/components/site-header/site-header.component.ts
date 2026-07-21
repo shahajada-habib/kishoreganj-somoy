@@ -147,6 +147,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     .np-header__brand {
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
       gap: var(--np-space-3);
       text-decoration: none;
       min-width: 0;
@@ -289,6 +290,7 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     .np-header__brand-mini {
       display: flex;
       align-items: center;
+      min-height: 44px;
       gap: var(--np-space-2);
       flex: 0 0 auto;
       margin-right: var(--np-space-2);
