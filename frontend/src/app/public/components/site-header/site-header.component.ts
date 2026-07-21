@@ -23,6 +23,14 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     <header class="np-header" [class.np-header--scrolled]="scrolled()">
       <div class="np-header__top">
         <div class="np-container np-header__top-inner">
+          <a class="np-header__brand" [routerLink]="['/']">
+            <img src="/assets/brand/logo.svg" alt="" width="46" height="46" aria-hidden="true">
+            <span class="np-header__brand-text">
+              <strong>কিশোরগঞ্জ সময়</strong>
+              <small>সবার আগে সত্য খবর</small>
+            </span>
+          </a>
+
           <div class="np-header__date" aria-label="আজকের তারিখ">
             <span class="np-header__date-main">{{ dateLine.gregorian }}</span>
             <span class="np-header__date-alt">
@@ -34,30 +42,23 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
             </span>
           </div>
 
-          <a class="np-header__brand" [routerLink]="['/']">
-            <img src="/assets/brand/logo.svg" alt="" width="46" height="46" aria-hidden="true">
-            <span class="np-header__brand-text">
-              <strong>কিশোরগঞ্জ সময়</strong>
-              <small>সবার আগে সত্য খবর</small>
-            </span>
-          </a>
+          <form class="np-header__search" (ngSubmit)="submitSearch()" role="search">
+            <label class="np-visually-hidden" for="np-header-search">সংবাদ খুঁজুন</label>
+            <input
+              id="np-header-search"
+              type="search"
+              name="npSearch"
+              [(ngModel)]="searchTerm"
+              placeholder="সংবাদ খুঁজুন">
+            <button type="submit" aria-label="খুঁজুন">
+              <span aria-hidden="true">⌕</span>
+            </button>
+          </form>
 
-          <div class="np-header__actions">
-            <form class="np-header__search" (ngSubmit)="submitSearch()" role="search">
-              <label class="np-visually-hidden" for="np-header-search">সংবাদ খুঁজুন</label>
-              <input
-                id="np-header-search"
-                type="search"
-                name="npSearch"
-                [(ngModel)]="searchTerm"
-                placeholder="সংবাদ খুঁজুন">
-              <button type="submit" aria-label="খুঁজুন">
-                <span aria-hidden="true">⌕</span>
-              </button>
-            </form>
+          <div class="np-header__tools">
             <np-theme-toggle />
             @if (auth.isAuthenticated()) {
-              <a class="np-header__account" routerLink="/admin">CMS →</a>
+              <a class="np-header__account" routerLink="/admin">CMS</a>
             } @else {
               <a class="np-header__account" routerLink="/login">লগইন</a>
             }
@@ -67,8 +68,8 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
       <nav class="np-header__nav" aria-label="সংবাদ বিভাগ">
         <div class="np-container np-header__nav-inner">
-          <a class="np-header__brand-mini" [routerLink]="['/']" aria-hidden="true" tabindex="-1">
-            <img src="/assets/brand/logo.svg" alt="" width="28" height="28">
+          <a class="np-header__brand-mini" [routerLink]="['/']" aria-label="কিশোরগঞ্জ সময় — প্রচ্ছদ">
+            <img src="/assets/brand/logo.svg" alt="" width="28" height="28" aria-hidden="true">
             <strong>কিশোরগঞ্জ সময়</strong>
           </a>
 
@@ -107,6 +108,11 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     </header>
   `,
   styles: [`
+    /* Host box dissolves so .np-header becomes a direct child of the tall
+       app shell — that is the sticky containing block, so the header can
+       stay pinned across the whole page scroll. */
+    :host { display: contents; }
+
     .np-visually-hidden {
       position: absolute;
       width: 1px; height: 1px;
@@ -117,52 +123,39 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       border: 0;
     }
 
-    .np-header {
+    /* .np-header dissolves too, so the nav's sticky containing block is the
+       tall app shell (not the short header box). The tall top row then just
+       scrolls away naturally while the compact nav stays pinned. */
+    .np-header { display: contents; }
+
+    /* -------- top row (scrolls away) --------
+       Flex so the search can wrap to its own full-width line on small
+       screens instead of overlapping the brand/tools. */
+    .np-header__top {
       background: var(--np-bg-primary);
       border-bottom: 1px solid var(--np-border);
     }
 
-    /* -------- top row -------- */
     .np-header__top-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      gap: var(--np-space-4);
+      flex-wrap: wrap;
+      gap: var(--np-space-3) var(--np-space-4);
       padding-block: var(--np-space-4);
     }
-
-    .np-header__date {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-family: var(--np-font-ui);
-      font-size: var(--np-size-caption);
-      color: var(--np-text-secondary);
-      min-width: 0;
-    }
-
-    .np-header__date-main { font-weight: var(--np-weight-semibold); }
-
-    .np-header__date-alt {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--np-space-1);
-      color: var(--np-text-muted);
-    }
-
-    .np-header__date-sep { color: var(--np-border-strong); }
 
     .np-header__brand {
       display: inline-flex;
       align-items: center;
       gap: var(--np-space-3);
       text-decoration: none;
-      justify-self: center;
+      min-width: 0;
+      margin-right: auto;
     }
 
-    .np-header__brand img { border-radius: var(--np-radius-md); }
+    .np-header__brand img { border-radius: var(--np-radius-md); flex: 0 0 auto; }
 
-    .np-header__brand-text { display: flex; flex-direction: column; }
+    .np-header__brand-text { display: flex; flex-direction: column; min-width: 0; }
 
     .np-header__brand-text strong {
       font-family: var(--np-font-heading);
@@ -177,19 +170,49 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       font-family: var(--np-font-ui);
       font-size: var(--np-size-caption);
       color: var(--np-text-muted);
+      white-space: nowrap;
     }
 
-    .np-header__actions {
+    /* Date: bangla prominent, english/bongabdo small + muted, right-aligned. */
+    .np-header__date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+      text-align: right;
+      font-family: var(--np-font-ui);
+      flex: 0 0 auto;
+    }
+
+    .np-header__date-main {
+      font-size: var(--np-size-caption);
+      font-weight: var(--np-weight-semibold);
+      color: var(--np-text-primary);
+      white-space: nowrap;
+    }
+
+    .np-header__date-alt {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--np-space-1);
+      font-size: 0.7rem;
+      color: var(--np-text-muted);
+    }
+
+    .np-header__date-sep { color: var(--np-border-strong); }
+
+    .np-header__tools {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: var(--np-space-3);
-      min-width: 0;
+      gap: var(--np-space-2);
+      flex: 0 0 auto;
     }
 
     .np-header__search {
       display: flex;
       align-items: center;
+      flex: 0 0 auto;
       border: 1px solid var(--np-border-strong);
       border-radius: var(--np-radius-pill);
       background: var(--np-bg-elevated);
@@ -243,13 +266,12 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
     .np-header__account:hover { color: var(--np-link-hover); text-decoration: underline; }
 
-    /* -------- nav row (sticky) -------- */
+    /* -------- nav row: the sticky compact bar (logo + categories) -------- */
     .np-header__nav {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: var(--np-bg-elevated);
-      border-top: 1px solid var(--np-border);
       border-bottom: 1px solid var(--np-border);
     }
 
@@ -262,28 +284,22 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       min-height: 48px;
     }
 
-    /* Compact brand slides in only once the tall header has scrolled away */
+    /* Compact brand — always visible in the sticky nav so the identity is
+       never lost on scroll. */
     .np-header__brand-mini {
       display: flex;
       align-items: center;
       gap: var(--np-space-2);
+      flex: 0 0 auto;
+      margin-right: var(--np-space-2);
       text-decoration: none;
       color: var(--np-brand);
       font-family: var(--np-font-heading);
       white-space: nowrap;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-width 220ms ease, opacity 160ms ease;
     }
 
-    .np-header--scrolled .np-header__brand-mini {
-      max-width: 240px;
-      opacity: 1;
-      margin-right: var(--np-space-2);
-    }
-
-    .np-header__brand-mini img { border-radius: var(--np-radius-sm); }
+    .np-header__brand-mini img { border-radius: var(--np-radius-sm); flex: 0 0 auto; }
+    .np-header__brand-mini strong { font-size: 0.95rem; font-weight: var(--np-weight-bold); }
 
     .np-header__nav-links {
       display: flex;
@@ -379,23 +395,35 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .np-header__brand-mini { transition: none; }
+      .np-header__top { transition: none; }
     }
 
-    /* -------- tablet / mobile -------- */
+    /* -------- tablet -------- */
     @media (max-width: 1024px) {
-      .np-header__top-inner {
-        grid-template-columns: 1fr auto;
-        row-gap: var(--np-space-3);
-      }
-      .np-header__date { grid-row: 2; grid-column: 1 / -1; }
-      .np-header__brand { justify-self: start; }
+      /* Search drops to its own full-width line; date sits with it. */
+      .np-header__search { order: 5; flex: 1 1 100%; }
+      .np-header__search input { width: 100%; }
     }
 
-    @media (max-width: 640px) {
-      .np-header__top-inner { padding-block: var(--np-space-3); }
+    /* -------- mobile: no overlap --------
+       Row 1: brand (left) + tools (right). Row 2: full-width search.
+       Date is hidden to save space. Every item is width-constrained so
+       nothing bleeds over its neighbour at 375/390/430px. */
+    @media (max-width: 767px) {
+      .np-header__top-inner { padding-block: var(--np-space-3); gap: var(--np-space-2) var(--np-space-3); }
+      .np-header__date { display: none; }
+      .np-header__brand { gap: var(--np-space-2); flex: 1 1 auto; }
+      .np-header__brand img { width: 38px; height: 38px; }
       .np-header__brand-text strong { font-size: var(--np-size-h3); }
-      .np-header__search input { width: 110px; }
+      .np-header__brand-text small { display: none; }
+      .np-header__tools { flex: 0 0 auto; }
+      .np-header__account { padding-inline: var(--np-space-1); }
+    }
+
+    /* On the smallest phones, drop the nav's compact brand *name* (keep the
+       icon) so category links get the room. */
+    @media (max-width: 560px) {
+      .np-header__brand-mini strong { display: none; }
     }
   `]
 })

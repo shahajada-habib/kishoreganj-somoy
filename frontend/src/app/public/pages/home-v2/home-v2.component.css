@@ -35,7 +35,9 @@
 
 .np-group__label {
   align-self: flex-start;
-  margin-bottom: var(--np-space-3);
+  /* Clear breathing room before the lead image below (some test images
+     carry an embedded caption bar that otherwise looks glued to the label). */
+  margin-bottom: var(--np-space-4);
   font-family: var(--np-font-ui);
   font-size: 0.85rem;
   font-weight: var(--np-weight-bold);
