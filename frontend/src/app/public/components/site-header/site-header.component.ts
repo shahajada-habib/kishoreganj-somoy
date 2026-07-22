@@ -461,10 +461,6 @@ export class SiteHeaderComponent {
     year: 'numeric'
   }).format(new Date());
 
-  constructor() {
-    this.siteSettings.load();
-  }
-
   @HostListener('window:scroll')
   protected onScroll(): void {
     this.scrolled.set(window.scrollY > 120);
