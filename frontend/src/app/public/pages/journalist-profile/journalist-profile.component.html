@@ -1,64 +1,61 @@
-<section class="page journalist-profile-page">
+<section class="np-container np-jprofile-page">
   @if (notFound()) {
-    <div class="profile-empty">সাংবাদিক পাওয়া যায়নি</div>
+    <p class="np-jprofile-page__empty">সাংবাদিক পাওয়া যায়নি</p>
   } @else if (profile(); as journalist) {
-    <header class="profile-card">
+    <header class="np-jprofile__header">
       @if (hasProfileImage(journalist)) {
-        <img [src]="journalist.profileImageUrl" [alt]="displayName()" (error)="markProfileImageFailed()">
+        <img class="np-jprofile__avatar" [src]="journalist.profileImageUrl" [alt]="displayName()" (error)="markProfileImageFailed()">
       } @else {
-        <div class="profile-initials">{{ initials() }}</div>
+        <span class="np-jprofile__avatar np-jprofile__avatar--initial" aria-hidden="true">{{ initials() }}</span>
       }
-      <div>
-        <h1>{{ displayName() }}</h1>
+      <div class="np-jprofile__body">
+        <h1 class="np-jprofile__name">{{ displayName() }}</h1>
         @if (journalist.designation) {
-          <span class="designation">{{ journalist.designation }}</span>
+          <span class="np-jprofile__designation">{{ journalist.designation }}</span>
         }
         @if (journalist.bio) {
-          <p>{{ journalist.bio }}</p>
+          <p class="np-jprofile__bio">{{ journalist.bio }}</p>
         }
-        <nav class="profile-links" aria-label="Journalist links">
+        <nav class="np-jprofile__links" aria-label="যোগাযোগ ও সোশ্যাল লিংক">
           @if (journalist.facebookUrl) {
-            <a [href]="journalist.facebookUrl" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="np-btn np-btn--share" [href]="journalist.facebookUrl" target="_blank" rel="noopener noreferrer">ফেসবুক</a>
           }
           @if (journalist.twitterUrl) {
-            <a [href]="journalist.twitterUrl" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="np-btn np-btn--share" [href]="journalist.twitterUrl" target="_blank" rel="noopener noreferrer">এক্স</a>
           }
           @if (journalist.emailPublic) {
-            <a [href]="'mailto:' + journalist.emailPublic">Email</a>
+            <a class="np-btn np-btn--share" [href]="'mailto:' + journalist.emailPublic">ইমেইল</a>
           }
         </nav>
       </div>
     </header>
 
-    <section class="journalist-articles">
-      <h2>এই সাংবাদিকের সংবাদ</h2>
-      @if (articles().length > 0) {
-        <div class="article-list">
-          @for (article of articles(); track article.id) {
-            <article class="article-card">
-              @if (article.imageUrl) {
-                <a class="article-card-thumb" [routerLink]="['/news', article.slug]" [attr.aria-label]="article.title">
-                  <img [src]="article.imageUrl" [alt]="article.imageAlt || article.title">
-                </a>
-              } @else {
-                <a class="article-card-thumb article-card-thumb-fallback" [routerLink]="['/news', article.slug]" [attr.aria-label]="article.title">
-                  <span>{{ article.category || 'সংবাদ' }}</span>
-                </a>
-              }
-              <div>
-                <h3><a [routerLink]="['/news', article.slug]">{{ article.title }}</a></h3>
-                <p>{{ excerpt(article) }}</p>
-                <time>{{ (article.publishDate || article.scheduledAt || article.createdAt) | banglaDate }}</time>
-              </div>
-            </article>
+    <section class="np-jprofile__articles">
+      <h2 class="np-jprofile__articles-title">এই সাংবাদিকের সংবাদ</h2>
+
+      @if (authoredCards().length > 0) {
+        <div class="np-jprofile__list">
+          @for (card of authoredCards(); track card.id) {
+            <np-news-card
+              variant="line"
+              [title]="card.title"
+              [href]="card.href"
+              [imageUrl]="card.imageUrl"
+              [imageAlt]="card.imageAlt"
+              [categoryLabel]="card.categoryLabel"
+              [categoryKey]="card.categoryKey"
+              [categoryLink]="card.categoryLink"
+              [author]="displayName()"
+              [date]="card.date" />
           }
         </div>
-        <div class="pagination-row">
-          <button type="button" [disabled]="page === 0" (click)="loadArticles(page - 1)">আগের পাতা</button>
-          <button type="button" [disabled]="last" (click)="loadArticles(page + 1)">পরের পাতা</button>
+
+        <div class="np-jprofile__pagination">
+          <button type="button" class="np-btn" [disabled]="page === 0" (click)="loadArticles(page - 1)">আগের পাতা</button>
+          <button type="button" class="np-btn" [disabled]="last" (click)="loadArticles(page + 1)">পরের পাতা</button>
         </div>
       } @else {
-        <div class="profile-empty">এই সাংবাদিকের প্রকাশিত সংবাদ নেই</div>
+        <p class="np-jprofile-page__empty">এই সাংবাদিকের প্রকাশিত সংবাদ নেই</p>
       }
     </section>
   }

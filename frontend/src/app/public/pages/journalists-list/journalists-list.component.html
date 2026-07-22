@@ -1,30 +1,30 @@
-<section class="page journalists-page">
-  <header class="journalists-header">
-    <span>নিউজরুম</span>
-    <h1>আমাদের সাংবাদিক দল</h1>
+<section class="np-container np-jlist-page">
+  <header class="np-jlist-page__header">
+    <span class="np-jlist-page__eyebrow">নিউজরুম</span>
+    <h1 class="np-jlist-page__title">আমাদের সাংবাদিক দল</h1>
   </header>
 
   @if (journalists().length > 0) {
-    <div class="journalists-grid">
+    <div class="np-jlist-grid">
       @for (journalist of journalists(); track journalist.username) {
-        <article class="journalist-card">
+        <a class="np-jcard" [routerLink]="['/journalist', journalist.username]">
           @if (hasProfileImage(journalist)) {
-            <img [src]="journalist.profileImageUrl" [alt]="displayName(journalist)" (error)="markImageBroken(journalist)">
+            <img class="np-jcard__avatar" [src]="journalist.profileImageUrl" [alt]="displayName(journalist)" loading="lazy" (error)="markImageBroken(journalist)">
           } @else {
-            <div class="journalist-initials">{{ initials(journalist) }}</div>
+            <span class="np-jcard__avatar np-jcard__avatar--initial" aria-hidden="true">{{ initials(journalist) }}</span>
           }
-          <h2>{{ displayName(journalist) }}</h2>
+          <span class="np-jcard__name">{{ displayName(journalist) }}</span>
           @if (journalist.designation) {
-            <span class="designation">{{ journalist.designation }}</span>
+            <span class="np-jcard__designation">{{ journalist.designation }}</span>
           }
           @if (journalist.bio) {
-            <p>{{ bioPreview(journalist) }}</p>
+            <p class="np-jcard__bio">{{ bioPreview(journalist) }}</p>
           }
-          <a [routerLink]="['/journalist', journalist.username]">আরও পড়ুন →</a>
-        </article>
+          <span class="np-jcard__link">প্রোফাইল দেখুন →</span>
+        </a>
       }
     </div>
   } @else {
-    <div class="journalists-empty">শীঘ্রই আসছে</div>
+    <p class="np-jlist-page__empty">শীঘ্রই আসছে</p>
   }
 </section>

@@ -1,37 +1,33 @@
-import { Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 
-import { News, NewsService } from '../../../admin/services/news.service';
-import { createExcerpt, formatNewsDate, formatViewCount, getReadingTime } from '../../../shared/news-format.util';
+import { NewsCardComponent } from '../../components/news-card/news-card.component';
+import { SectionHeaderComponent } from '../../components/section-header/section-header.component';
+import { NpStory, PublicNewsService } from '../../services/public-news.service';
 
-const LOCAL_PLACEHOLDER_IMAGE = '/assets/news-placeholder.svg';
-
-type NewsCard = {
-  title: string;
-  category: string;
-  summary: string;
-  image: string;
-  slug: string;
-  time: string;
-  readingTime: string;
-  viewLabel: string;
-};
-
+/**
+ * "সর্বশেষ" listing, rebuilt on the np-* design system (same lead + line-list
+ * pattern as the category page). With no search query it shows the full
+ * public feed, newest first; with a query it shows the /search results
+ * instead, both mapped through PublicNewsService so category colours and
+ * author profile links stay consistent with the rest of the site.
+ */
 @Component({
   selector: 'app-news-list',
   standalone: true,
-  imports: [RouterLink],
+  imports: [NewsCardComponent, SectionHeaderComponent],
   templateUrl: './news-list.component.html',
   styleUrl: './news-list.component.css'
 })
-export class NewsListComponent {
+export class NewsListComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly newsService = inject(NewsService);
+  private readonly feed = inject(PublicNewsService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly searchResults = signal<News[]>([]);
-  protected readonly isLoading = signal(true);
+
+  private readonly searchResults = signal<NpStory[] | null>(null);
+  protected readonly searching = signal(false);
   protected readonly skeletonCards = Array.from({ length: 6 });
 
   protected readonly searchQuery = toSignal(
@@ -39,85 +35,43 @@ export class NewsListComponent {
     { initialValue: '' }
   );
 
-  protected readonly news = computed<NewsCard[]>(() => {
-    const source = this.searchQuery()
-      ? this.searchResults()
-      : this.newsService.getAll().filter((item) => this.newsService.isPubliclyVisible(item));
+  protected readonly loading = computed(() => this.feed.loading() || this.searching());
 
-    return source
-      .sort((left, right) => this.getSortValue(right) - this.getSortValue(left))
-      .map((item) => this.mapCard(item));
-  });
+  protected readonly stories = computed<NpStory[]>(() =>
+    this.searchQuery() ? this.searchResults() ?? [] : this.feed.stories()
+  );
+
+  protected readonly lead = computed<NpStory | null>(() => this.stories()[0] ?? null);
+  protected readonly rest = computed(() => this.stories().slice(1, 31));
 
   constructor() {
-    setTimeout(() => this.isLoading.set(false), 850);
+    this.feed.load();
+  }
 
-    effect(() => {
-      if (this.newsService.news().length > 0) {
-        this.isLoading.set(false);
-      }
-    });
+  ngOnInit(): void {
+    this.route.queryParamMap
+      .pipe(
+        map((params) => params.get('q')?.trim() ?? ''),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe((query) => {
+        if (!query) {
+          this.searchResults.set(null);
+          this.searching.set(false);
+          return;
+        }
 
-    effect(() => {
-      const query = this.searchQuery();
-      if (!query) {
-        this.searchResults.set([]);
-        return;
-      }
-
-      this.isLoading.set(true);
-      this.newsService
-        .searchPublic(query, 0, 30)
-        .pipe(takeUntilDestroyed(this.destroyRef))
-        .subscribe({
-          next: (response) => {
-            if (this.searchQuery() !== query) {
-              return;
-            }
-
-            this.searchResults.set(response.content);
-            this.isLoading.set(false);
+        this.searching.set(true);
+        this.feed.search(query).subscribe({
+          next: (results) => {
+            this.searchResults.set(results);
+            this.searching.set(false);
           },
           error: () => {
-            if (this.searchQuery() === query) {
-              this.searchResults.set([]);
-              this.isLoading.set(false);
-            }
+            this.searchResults.set([]);
+            this.searching.set(false);
           }
         });
-    });
+      });
   }
-
-  private mapCard(news: News): NewsCard {
-    const summary = createExcerpt(news.subtitle || news.content || news.title, 150);
-
-    return {
-      title: news.title,
-      category: news.category,
-      summary: summary || news.title,
-      image: news.imageUrl || this.getPlaceholderImage(news.id),
-      slug: this.cleanSlug(news.slug || news.title || `news-${news.id}`),
-      time: formatNewsDate(news.publishDate || news.scheduledAt || news.createdAt, 'bn') || news.createdAt || '',
-      readingTime: getReadingTime(news.content || news.subtitle || news.title, 'bn'),
-      viewLabel: formatViewCount(news.viewCount ?? 0, 'bn')
-    };
-  }
-
-  private getPlaceholderImage(seed: number): string {
-    return LOCAL_PLACEHOLDER_IMAGE;
-  }
-
-  private getSortValue(news: News): number {
-    const source = news.publishDate || news.scheduledAt || news.createdAt;
-    const parsed = Date.parse(source.replace(' ', 'T'));
-    return Number.isNaN(parsed) ? 0 : parsed;
-  }
-
-  private cleanSlug(value: string): string {
-    return value
-      .toLowerCase()
-      .replace(/[^a-z0-9\u0980-\u09ff]+/g, '-')
-      .replace(/^-+|-+$/g, '');
-  }
-
 }

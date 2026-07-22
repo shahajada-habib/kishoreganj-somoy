@@ -1,12 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Meta, Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { environment } from '../../../../environments/environment';
 import { News, PageResponse } from '../../../admin/services/news.service';
-import { createExcerpt } from '../../../shared/news-format.util';
-import { BanglaDatePipe } from '../../../shared/pipes/bangla-date.pipe';
+import { createExcerpt, formatNewsDate } from '../../../shared/news-format.util';
+import { NewsCardComponent } from '../../components/news-card/news-card.component';
+import { NpCategoryKey } from '../../components/category-badge/category-badge.component';
+import { PublicNewsService } from '../../services/public-news.service';
 
 type Journalist = {
   username: string;
@@ -19,10 +21,31 @@ type Journalist = {
   emailPublic: string;
 };
 
+/** An authored article, shaped for np-news-card (line variant). */
+type AuthoredCard = {
+  id: number;
+  title: string;
+  href: string;
+  imageUrl: string;
+  imageAlt: string;
+  excerpt: string;
+  categoryLabel: string;
+  categoryKey: NpCategoryKey | '';
+  categoryLink: string;
+  date: string;
+};
+
+const BADGE_KEYS: readonly NpCategoryKey[] = [
+  'national', 'politics', 'international', 'capital', 'sports', 'campus-politics',
+  'entertainment', 'literature', 'economy', 'job-news', 'agriculture-environment',
+  'religion', 'technology', 'education', 'law-court', 'crimes', 'opinion',
+  'interview', 'feature', 'tips-tutorial'
+];
+
 @Component({
   selector: 'app-journalist-profile',
   standalone: true,
-  imports: [RouterLink, BanglaDatePipe],
+  imports: [NewsCardComponent],
   templateUrl: './journalist-profile.component.html',
   styleUrl: './journalist-profile.component.css'
 })
@@ -31,6 +54,7 @@ export class JournalistProfileComponent {
   private readonly http = inject(HttpClient);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly feed = inject(PublicNewsService);
 
   protected readonly profile = signal<Journalist | null>(null);
   protected readonly articles = signal<News[]>([]);
@@ -43,7 +67,29 @@ export class JournalistProfileComponent {
     environment.apiBaseUrl ||
     (typeof process !== 'undefined' ? process.env['API_ORIGIN'] || 'http://localhost:8080' : '');
 
+  /** Authored articles mapped to what np-news-card (line variant) renders. */
+  protected readonly authoredCards = computed<AuthoredCard[]>(() =>
+    this.articles().map((article) => {
+      const slug = article.slug || `news-${article.id}`;
+      const category = this.feed.categories().find((item) => item.name === article.category);
+      const categorySlug = category?.slug ?? '';
+      return {
+        id: article.id,
+        title: article.title,
+        href: `/news/${slug}`,
+        imageUrl: article.imageUrl || '',
+        imageAlt: article.imageAlt || article.title,
+        excerpt: createExcerpt(article.subtitle || article.content || '', 140),
+        categoryLabel: article.category || '',
+        categoryKey: BADGE_KEYS.includes(categorySlug as NpCategoryKey) ? (categorySlug as NpCategoryKey) : '',
+        categoryLink: categorySlug ? `/category/${encodeURIComponent(article.category)}` : '',
+        date: formatNewsDate(article.publishDate || article.scheduledAt || article.createdAt, 'bn') || article.createdAt || ''
+      };
+    })
+  );
+
   constructor() {
+    this.feed.load();
     this.loadProfile();
     this.loadArticles(0);
   }
@@ -63,10 +109,6 @@ export class JournalistProfileComponent {
 
   protected markProfileImageFailed(): void {
     this.profileImageFailed.set(true);
-  }
-
-  protected excerpt(news: News): string {
-    return createExcerpt(news.subtitle || news.content || news.title, 120);
   }
 
   protected loadArticles(page: number): void {

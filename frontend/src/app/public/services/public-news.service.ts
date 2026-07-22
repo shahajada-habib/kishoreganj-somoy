@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
+import { map, Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { News } from '../../admin/services/news.service';
+import { News, PageResponse } from '../../admin/services/news.service';
 import { NpCategoryKey } from '../components/category-badge/category-badge.component';
 import { createExcerpt, stripHtml } from '../../shared/news-format.util';
 
@@ -121,6 +122,18 @@ export class PublicNewsService {
    */
   recordView(id: number): void {
     this.http.post(`${NEWS_URL}/${id}/view`, {}).subscribe({ error: () => undefined });
+  }
+
+  /**
+   * Full-text search against the public feed, mapped through the same
+   * story shape as the rest of the site (categories must already be
+   * loaded -- call load() first, as every np-* page does on init).
+   */
+  search(query: string, page = 0, size = 30): Observable<NpStory[]> {
+    const params = `q=${encodeURIComponent(query)}&page=${page}&size=${size}`;
+    return this.http.get<PageResponse<News>>(`${NEWS_URL}/search?${params}`).pipe(
+      map((response) => (response.content ?? []).map((row) => this.toStory(row)))
+    );
   }
 
   private loadStories(): void {
