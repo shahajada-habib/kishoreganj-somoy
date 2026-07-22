@@ -22,8 +22,15 @@
         <option value="active">active</option>
         <option value="inactive">inactive</option>
       </select>
+      <input type="text" name="memberDisplayName" [(ngModel)]="form.displayName" placeholder="বাংলা নাম">
+      <input type="text" name="memberDesignation" [(ngModel)]="form.designation" placeholder="পদবি, যেমন: স্টাফ রিপোর্টার" list="designationSuggestions">
       <button type="submit" class="admin-btn">{{ t('add') }}</button>
     </form>
+    <datalist id="designationSuggestions">
+      @for (designation of designationOptions; track designation) {
+        <option [value]="designation"></option>
+      }
+    </datalist>
   </section>
 
   <section class="cms-panel table-panel">
@@ -85,11 +92,7 @@
                 </label>
                 <label>
                   <span>পদবি</span>
-                  <select name="designation{{ member.id }}" [(ngModel)]="profileForm.designation">
-                    @for (designation of designationOptions; track designation) {
-                      <option [value]="designation">{{ designation }}</option>
-                    }
-                  </select>
+                  <input type="text" name="designation{{ member.id }}" [(ngModel)]="profileForm.designation" placeholder="যেমন: স্টাফ রিপোর্টার" list="designationSuggestions">
                 </label>
                 <label class="full-width">
                   <span>জীবনী</span>

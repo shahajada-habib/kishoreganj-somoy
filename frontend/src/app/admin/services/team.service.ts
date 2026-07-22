@@ -48,6 +48,8 @@ export interface TeamMember {
 
 export type TeamMemberFormValue = Pick<TeamMember, 'name' | 'role' | 'email' | 'status'> & {
   password?: string;
+  displayName?: string;
+  designation?: string;
 };
 
 @Injectable({ providedIn: 'root' })
@@ -86,7 +88,9 @@ export class TeamService {
       username: member.name,
       password: member.password,
       role: this.toApiRole(member.role),
-      status: member.status
+      status: member.status,
+      displayName: member.displayName || '',
+      designation: member.designation || ''
     }).pipe(
       map((created) => this.toTeamMember(created)),
       tap((created) => this.membersSignal.update((items) => [created, ...items]))

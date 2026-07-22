@@ -203,7 +203,9 @@ export class TeamComponent {
       role: 'Reporter',
       email: '',
       status: 'active',
-      password: ''
+      password: '',
+      displayName: '',
+      designation: ''
     };
   }
 
