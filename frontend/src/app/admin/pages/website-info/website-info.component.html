@@ -12,28 +12,47 @@
         <p>{{ t('logoPreviewHelp') }}</p>
       </div>
       <div class="logo-preview">
-        <span>ক</span>
+        @if (form.logoUrl) {
+          <img [src]="form.logoUrl" alt="" width="54" height="54" style="border-radius:12px;object-fit:cover">
+        } @else {
+          <span>{{ (form.siteName || 'ক').charAt(0) }}</span>
+        }
         <div>
-          <strong>{{ t('siteName') }}</strong>
-          <small>সবার আগে সত্য খবর</small>
+          <strong>{{ form.siteName || t('siteName') }}</strong>
+          <small>{{ form.tagline }}</small>
         </div>
       </div>
     </section>
 
-    <form class="cms-panel cms-form website-form">
+    <form class="cms-panel cms-form website-form" (ngSubmit)="save()">
       <label>
         <span>{{ t('siteName') }}</span>
-        <input type="text" [value]="t('siteName')">
+        <input type="text" name="siteName" [(ngModel)]="form.siteName" [disabled]="loading()">
       </label>
 
       <label>
         <span>{{ t('tagline') }}</span>
-        <input type="text" value="সবার আগে সত্য খবর">
+        <input type="text" name="tagline" [(ngModel)]="form.tagline" [disabled]="loading()">
       </label>
 
       <label class="full-width">
         <span>{{ t('logoUrl') }}</span>
-        <input type="url" placeholder="/assets/brand/logo.svg">
+        <input type="text" name="logoUrl" [(ngModel)]="form.logoUrl" placeholder="/assets/brand/logo.svg" [disabled]="loading()">
+      </label>
+
+      <label>
+        <span>{{ t('phone') }}</span>
+        <input type="tel" name="phone" [(ngModel)]="form.phone" placeholder="+৮৮০১xxxxxxxxx" [disabled]="loading()">
+      </label>
+
+      <label>
+        <span>{{ t('email') }}</span>
+        <input type="email" name="email" [(ngModel)]="form.email" placeholder="info@example.com" [disabled]="loading()">
+      </label>
+
+      <label class="full-width">
+        <span>{{ t('address') }}</span>
+        <input type="text" name="address" [(ngModel)]="form.address" [disabled]="loading()">
       </label>
 
       <div class="social-links-section full-width">
@@ -43,16 +62,26 @@
         </div>
         <label>
           <span>{{ t('facebookLink') }}</span>
-          <input type="url" placeholder="https://facebook.com/kishoregonjsomoy">
+          <input type="url" name="facebookUrl" [(ngModel)]="form.facebookUrl" placeholder="https://facebook.com/kishoregonjsomoy" [disabled]="loading()">
         </label>
         <label>
           <span>{{ t('youtubeLink') }}</span>
-          <input type="url" placeholder="https://youtube.com/@kishoregonjsomoy">
+          <input type="url" name="youtubeUrl" [(ngModel)]="form.youtubeUrl" placeholder="https://youtube.com/@kishoregonjsomoy" [disabled]="loading()">
+        </label>
+        <label>
+          <span>{{ t('twitterLink') }}</span>
+          <input type="url" name="twitterUrl" [(ngModel)]="form.twitterUrl" placeholder="https://x.com/kishoregonjsomoy" [disabled]="loading()">
+        </label>
+        <label>
+          <span>{{ t('instagramLink') }}</span>
+          <input type="url" name="instagramUrl" [(ngModel)]="form.instagramUrl" placeholder="https://instagram.com/kishoregonjsomoy" [disabled]="loading()">
         </label>
       </div>
 
       <div class="form-actions full-width">
-        <button type="button" class="admin-btn">{{ t('save') }}</button>
+        <button type="submit" class="admin-btn" [disabled]="loading() || saving()">
+          {{ saving() ? t('saving') : t('save') }}
+        </button>
       </div>
     </form>
   </div>

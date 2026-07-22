@@ -773,6 +773,8 @@ export const BN_TRANSLATIONS = {
   logoUrl: 'লোগো URL',
   facebookLink: 'ফেসবুক লিংক',
   youtubeLink: 'YouTube লিংক',
+  twitterLink: 'এক্স (X) লিংক',
+  instagramLink: 'ইনস্টাগ্রাম লিংক',
   socialLinks: 'সোশ্যাল লিংক',
   socialLinksHelp: 'পাবলিক ওয়েবসাইটের ফুটার ও শেয়ারিং সেকশনে ব্যবহার হবে।'
   , articleBody: 'সংবাদ বিস্তারিত',

@@ -5,6 +5,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../auth/auth.service';
 import { buildPublicDateLine } from '../../../shared/bangla-date.util';
 import { NpCategory } from '../../services/public-news.service';
+import { SiteSettingsService } from '../../services/site-settings.service';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
 /**
@@ -24,10 +25,10 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
       <div class="np-header__top">
         <div class="np-container np-header__top-inner">
           <a class="np-header__brand" [routerLink]="['/']">
-            <img src="/assets/brand/logo.svg" alt="" width="46" height="46" aria-hidden="true">
+            <img [src]="settings().logoUrl" alt="" width="46" height="46" aria-hidden="true">
             <span class="np-header__brand-text">
-              <strong>কিশোরগঞ্জ সময়</strong>
-              <small>সবার আগে সত্য খবর</small>
+              <strong>{{ settings().siteName }}</strong>
+              <small>{{ settings().tagline }}</small>
             </span>
           </a>
 
@@ -68,9 +69,9 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 
       <nav class="np-header__nav" aria-label="সংবাদ বিভাগ">
         <div class="np-container np-header__nav-inner">
-          <a class="np-header__brand-mini" [routerLink]="['/']" aria-label="কিশোরগঞ্জ সময় — প্রচ্ছদ">
-            <img src="/assets/brand/logo.svg" alt="" width="28" height="28" aria-hidden="true">
-            <strong>কিশোরগঞ্জ সময়</strong>
+          <a class="np-header__brand-mini" [routerLink]="['/']" [attr.aria-label]="settings().siteName + ' — প্রচ্ছদ'">
+            <img [src]="settings().logoUrl" alt="" width="28" height="28" aria-hidden="true">
+            <strong>{{ settings().siteName }}</strong>
           </a>
 
           <div class="np-header__nav-links">
@@ -432,7 +433,10 @@ import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 export class SiteHeaderComponent {
   private readonly router = inject(Router);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly siteSettings = inject(SiteSettingsService);
   protected readonly auth = inject(AuthService);
+
+  protected readonly settings = this.siteSettings.settings;
 
   readonly categories = input<NpCategory[]>([]);
 
@@ -456,6 +460,10 @@ export class SiteHeaderComponent {
     month: 'long',
     year: 'numeric'
   }).format(new Date());
+
+  constructor() {
+    this.siteSettings.load();
+  }
 
   @HostListener('window:scroll')
   protected onScroll(): void {

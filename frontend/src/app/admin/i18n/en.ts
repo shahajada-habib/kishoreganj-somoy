@@ -773,6 +773,8 @@ export const EN_TRANSLATIONS = {
   logoUrl: 'Logo URL',
   facebookLink: 'Facebook link',
   youtubeLink: 'YouTube link',
+  twitterLink: 'X (Twitter) link',
+  instagramLink: 'Instagram link',
   socialLinks: 'Social Links',
   socialLinksHelp: 'Used in the public website footer and sharing sections.',
   articleBody: 'Article Body',
