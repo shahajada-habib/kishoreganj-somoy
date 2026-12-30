@@ -1,0 +1,22 @@
+# ---- Build outputs ----
+*/build/
+build/
+.gradle/
+.kotlin/
+
+# ---- Local machine-specific config (never commit) ----
+local.properties
+
+# ---- Signing / secrets ----
+*.jks
+*.keystore
+keystore.properties
+
+# ---- IDE ----
+.idea/
+*.iml
+.DS_Store
+
+# ---- Android Studio captures ----
+captures/
+.navigation/
