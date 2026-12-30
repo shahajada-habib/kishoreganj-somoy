@@ -1,5 +1,6 @@
 package com.prantosoft.newsportal.news;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
@@ -29,6 +30,11 @@ public class NewsController {
             @RequestParam(required = false) Integer page,
             @RequestParam(required = false) Integer size) {
         return newsService.getAllNews(page, size);
+    }
+
+    @GetMapping("/my")
+    public List<NewsResponseDto> getMyNews() {
+        return newsService.getMyNews();
     }
 
     @GetMapping("/{id}")

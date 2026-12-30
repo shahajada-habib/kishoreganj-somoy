@@ -132,6 +132,33 @@ public interface NewsRepository extends JpaRepository<News, Long> {
             @Param("username") String username,
             Pageable pageable);
 
+    @Query("""
+            SELECT n FROM News n
+            WHERE n.status = :status
+              AND n.category.id = :categoryId
+              AND COALESCE(n.publishDate, n.scheduledAt, n.createdAt) <= :now
+            ORDER BY COALESCE(n.publishDate, n.scheduledAt, n.createdAt) DESC, n.id DESC
+            """)
+    List<News> findVisiblePublishedByCategory(
+            @Param("status") String status,
+            @Param("now") LocalDateTime now,
+            @Param("categoryId") Long categoryId);
+
+    @Query("""
+            SELECT n FROM News n
+            JOIN n.tagEntities t
+            WHERE n.status = :status
+              AND (LOWER(t.name) = LOWER(:name) OR LOWER(t.slug) = LOWER(:name))
+              AND COALESCE(n.publishDate, n.scheduledAt, n.createdAt) <= :now
+            ORDER BY COALESCE(n.publishDate, n.scheduledAt, n.createdAt) DESC, n.id DESC
+            """)
+    List<News> findVisiblePublishedByTag(
+            @Param("status") String status,
+            @Param("now") LocalDateTime now,
+            @Param("name") String name);
+
+    List<News> findByCreatedByOrderByIdDesc(String createdBy);
+
     Optional<News> findBySlug(String slug);
 
     Optional<News> findBySlugAndStatus(String slug, String status);

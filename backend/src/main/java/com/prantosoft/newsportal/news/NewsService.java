@@ -168,6 +168,23 @@ public class NewsService {
                 .map(this::toResponseDto);
     }
 
+    public List<NewsResponseDto> getPublishedNewsByCategory(String categoryValue) {
+        Category category = resolvePublicCategory(categoryValue);
+        return newsRepository.findVisiblePublishedByCategory(NewsStatus.PUBLISHED, LocalDateTime.now(), category.getId())
+                .stream().map(this::toResponseDto).toList();
+    }
+
+    public List<NewsResponseDto> getPublishedNewsByTag(String tagValue) {
+        return newsRepository.findVisiblePublishedByTag(NewsStatus.PUBLISHED, LocalDateTime.now(), tagValue)
+                .stream().map(this::toResponseDto).toList();
+    }
+
+    public List<NewsResponseDto> getMyNews() {
+        String username = currentUserService.username();
+        return newsRepository.findByCreatedByOrderByIdDesc(username)
+                .stream().map(this::toResponseDto).toList();
+    }
+
     public PageResponse<NewsResponseDto> getPublishedNewsByJournalist(String username, Integer page, Integer size) {
         User author = userRepository.findByUsernameAndPublicProfileTrue(username.toLowerCase())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "journalist not found"));
@@ -502,6 +519,28 @@ public class NewsService {
                 .or(() -> categoryRepository.findBySlug(value.toLowerCase()))
                 .or(() -> categoryRepository.findByNameIgnoreCase(value))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "category does not exist"));
+    }
+
+    // Accepts either a numeric category id or a slug/name, so one public route
+    // can serve both the id-based and slug-based lookups mobile clients use.
+    private Category resolvePublicCategory(String value) {
+        requireText(value, "category is required");
+        String trimmed = value.trim();
+
+        return tryParseLong(trimmed)
+                .flatMap(categoryRepository::findById)
+                .or(() -> categoryRepository.findBySlug(trimmed))
+                .or(() -> categoryRepository.findBySlug(trimmed.toLowerCase()))
+                .or(() -> categoryRepository.findByNameIgnoreCase(trimmed))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "category not found"));
+    }
+
+    private Optional<Long> tryParseLong(String value) {
+        try {
+            return Optional.of(Long.parseLong(value));
+        } catch (NumberFormatException exception) {
+            return Optional.empty();
+        }
     }
 
     private Set<Tag> resolveTags(List<String> tagNames) {

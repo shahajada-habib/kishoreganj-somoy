@@ -3,6 +3,8 @@ package com.prantosoft.newsportal.news;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class NewsResponseDto {
 
     private Long id;
@@ -209,6 +211,20 @@ public class NewsResponseDto {
 
     public void setFeatured(boolean featured) {
         this.featured = featured;
+    }
+
+    // Extra "isBreaking"/"isFeatured" JSON keys alongside "breaking"/"featured"
+    // (kept for the existing Angular frontend) so mobile clients whose model
+    // fields are literally named isBreaking/isFeatured can deserialize without
+    // needing a serializer alias on their end.
+    @JsonProperty("isBreaking")
+    public boolean isBreakingAlias() {
+        return breaking;
+    }
+
+    @JsonProperty("isFeatured")
+    public boolean isFeaturedAlias() {
+        return featured;
     }
 
     public String getScheduledAt() {

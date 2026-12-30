@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -64,8 +65,11 @@ public class PublicNewsController {
      * Records an anonymous read. Debounced per client IP + article for an
      * hour, so reloads do not inflate the count. Returns 204 on success,
      * 404 if the article is not a published/visible story.
+     *
+     * Accepts both POST and PATCH: the web frontend calls this with POST,
+     * while the Android client calls it with PATCH.
      */
-    @PostMapping("/{newsId}/view")
+    @RequestMapping(value = "/{newsId}/view", method = { RequestMethod.POST, RequestMethod.PATCH })
     public ResponseEntity<Void> recordView(
             @PathVariable Long newsId,
             HttpServletRequest servletRequest) {
